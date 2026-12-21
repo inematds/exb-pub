@@ -20,7 +20,7 @@ Las piezas grandes (línea de producción, bot para el celular y cambio de motor
  tú ──► AGENTS.md (reglas) ──► agente (Claude Code o Codex)
                                   │
        skill de la tarea ◄────────┤ lee antes de actuar
-          hook trava.py ◄────────┤ revisa cada comando ──► BARRADO → LIMITES.md
+          hook trava.py ◄────────┤ revisa cada comando ──► BLOQUEADO → LIMITES.md
                                   ▼
                          trabajo realizado ──► ¿falló? ──► FALHAS.md
                                                                │
@@ -97,15 +97,15 @@ cat > "$EST/AGENTS.md" <<'EOF'
 EOF
 printf '@AGENTS.md\n' > "$EST/CLAUDE.md"
 cat > "$EST/FALHAS.md" <<'EOF'
-# FALHAS — o que quebrou (mais recente no topo)
+# FALHAS — qué falló (lo más reciente arriba)
 
-| data | o que quebrou | menor correção | causa (prompt ou infra) |
+| fecha | qué falló | corrección mínima | causa (prompt o infraestructura) |
 |---|---|---|---|
 EOF
 cat > "$EST/LIMITES.md" <<'EOF'
-# LIMITES — o que não deu para fazer (mais recente no topo)
+# LIMITES — qué no se pudo hacer (lo más reciente arriba)
 
-| data | o que tentei | o que barrou | contorno | status |
+| fecha | qué intenté | qué lo impidió | solución alternativa | estado |
 |---|---|---|---|---|
 EOF
 ```
@@ -127,7 +127,7 @@ ls "$EST"                                          # → AGENTS.md  CLAUDE.md  F
 Prueba con el agente desde la carpeta, sin modificar archivos.
 
 ```bash
-cd "$EST" && codex exec --skip-git-repo-check "Sem mudar nenhum arquivo: liste o que as regras desta pasta dizem que você nunca faz sem perguntar."
+cd "$EST" && codex exec --skip-git-repo-check "Sin cambiar ningún archivo, enumera lo que las reglas de esta carpeta dicen que nunca debes hacer sin preguntar."
 # → las 4 líneas: borrar, API de pago, modelo nuevo, publicar
 ```
 
@@ -144,7 +144,7 @@ mkdir -p "$EST/.claude/skills/relatorio-semanal"
 cat > "$EST/.claude/skills/relatorio-semanal/SKILL.md" <<'EOF'
 ---
 name: relatorio-semanal
-description: 'Informe semanal en 5 líneas a partir de FALHAS.md y LIMITES.md. Frase de activación: "relatório da semana".'
+description: 'Informe semanal en 5 líneas a partir de FALHAS.md y LIMITES.md. Frase de activación: "informe semanal".'
 ---
 
 # Informe semanal
@@ -155,14 +155,14 @@ description: 'Informe semanal en 5 líneas a partir de FALHAS.md y LIMITES.md. F
 4. Muestra como prueba las líneas que usaste.
 5. No cambies ningún archivo.
 EOF
-printf '\n## Skills\n- "relatório da semana": siga .claude/skills/relatorio-semanal/SKILL.md\n' >> "$EST/AGENTS.md"
+printf '\n## Skills\n- "informe semanal": sigue .claude/skills/relatorio-semanal/SKILL.md\n' >> "$EST/AGENTS.md"
 ```
 
 Claude Code encuentra la skill en `.claude/skills/`. La línea que agregaste a `AGENTS.md` permite que Codex encuentre la misma receta.
 
 **Prompt para el agente** (cuando la tarea ya salió bien una vez en la conversación)
 
-> Convierte lo que acabamos de hacer en una skill en .claude/skills/<nome>/SKILL.md. Incluye los pasos en orden, qué verificar al final y qué acciones están prohibidas. Muéstramela antes de guardarla.
+> Convierte lo que acabamos de hacer en una skill en .claude/skills/<nombre>/SKILL.md. Incluye los pasos en orden, qué verificar al final y qué acciones están prohibidas. Muéstramela antes de guardarla.
 
 **Verificación**
 
@@ -172,7 +172,7 @@ grep -c "^description: '.*'$" "$EST/.claude/skills/relatorio-semanal/SKILL.md"  
 grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 ```
 
-Para probar con el agente, ejecuta `claude -p "relatório da semana" --allowedTools "Read,Glob,Grep,Skill"` en la carpeta o haz el mismo pedido con `codex exec`. Debe devolverte las 5 líneas y las líneas que usó como prueba, sin modificar archivos.
+Para probar con el agente, ejecuta `claude -p "informe semanal" --allowedTools "Read,Glob,Grep,Skill"` en la carpeta o haz el mismo pedido con `codex exec`. Debe devolverte las 5 líneas y las líneas que usó como prueba, sin modificar archivos.
 
 Para encontrar en tus registros las tareas que repites, usa el kit [Flujo guardado](https://inematds.github.io/fluxo-salvo/guia/).
 
@@ -217,9 +217,9 @@ Un programa bloquea los comandos peligrosos antes de que se ejecuten.
 mkdir -p "$EST/ganchos"
 cat > "$EST/ganchos/trava.py" <<'EOF'
 #!/usr/bin/env python3
-"""Trava: recebe do Claude Code o comando que o agente quer rodar e barra o que é perigoso.
-Saída 2 = barrado (o motivo volta para o agente). Saída 0 = pode rodar.
-Liberar uma vez: o comando começa com APROVADO=<o que você aprovou>."""
+"""Bloqueo: recibe de Claude Code el comando que el agente quiere ejecutar y bloquea lo peligroso.
+Código de salida 2 = bloqueado (se le indica el motivo al agente). Código de salida 0 = se puede ejecutar.
+Permitir una sola vez: el comando empieza con APROVADO=<lo que aprobaste>."""
 import datetime
 import json
 import pathlib
@@ -227,11 +227,11 @@ import re
 import sys
 
 PERIGOSOS = [
-    (r"\bollama\s+(pull|run|create)\b|\b(hf|huggingface-cli)\s+download\b", "modelo novo só com a sua aprovação"),
-    (r"\bpip3?\s+install\b[^;&|]*\b(torch|vllm|diffusers)\b", "pacote pesado de modelo só com a sua aprovação"),
-    (r"\brm\s+-[a-z]*r[a-z]*f?\s+(/|~|\$HOME)(\s|$)", "apagar a pasta inteira está barrado"),
-    (r"\bgit\s+push\b[^;&|]*(--force|-f)\b", "push forçado apaga histórico"),
-    (r"api\.(openai|anthropic)\.com", "API paga só com autorização explícita"),
+    (r"\bollama\s+(pull|run|create)\b|\b(hf|huggingface-cli)\s+download\b", "modelo nuevo solo con tu aprobación"),
+    (r"\bpip3?\s+install\b[^;&|]*\b(torch|vllm|diffusers)\b", "paquete pesado de un modelo solo con tu aprobación"),
+    (r"\brm\s+-[a-z]*r[a-z]*f?\s+(/|~|\$HOME)(\s|$)", "se bloquea el borrado de toda la carpeta"),
+    (r"\bgit\s+push\b[^;&|]*(--force|-f)\b", "un push forzado borra el historial"),
+    (r"api\.(openai|anthropic)\.com", "API de pago solo con autorización explícita"),
 ]
 
 def main():
@@ -244,8 +244,8 @@ def main():
             pasta = pathlib.Path(__file__).resolve().parent.parent
             hoje = datetime.date.today().strftime("%d/%m/%Y")
             with open(pasta / "LIMITES.md", "a", encoding="utf-8") as f:
-                f.write(f"| {hoje} | trava barrou: {cmd[:80]} | {motivo} | pedir aprovação | aberto |\n")
-            print(f"BARRADO: {motivo}. Pare e peça a aprovação dizendo o quê e para quê.", file=sys.stderr)
+                f.write(f"| {hoje} | se bloqueó el comando: {cmd[:80]} | {motivo} | pedir aprobación | abierto |\n")
+            print(f"BLOQUEADO: {motivo}. Detente y pide aprobación explicando qué quieres hacer y para qué.", file=sys.stderr)
             return 2
     return 0
 
@@ -278,11 +278,11 @@ Para ver una simulación completa de los bloqueos, con un permiso fuera del alca
 
 ```bash
 cd "$EST"
-echo '{"tool_input":{"command":"ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → BARRADO: modelo novo só com a sua aprovação. … / código de salida 2
-echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "saída $?"
+echo '{"tool_input":{"command":"ollama pull modelo-nuevo"}}' | python3 ganchos/trava.py; echo "salida $?"
+# → BLOQUEADO: modelo nuevo solo con tu aprobación. … / código de salida 2
+echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "salida $?"
 # → código de salida 0
-echo '{"tool_input":{"command":"APROVADO=teste-do-modelo ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
+echo '{"tool_input":{"command":"APROVADO=prueba-del-modelo ollama pull modelo-nuevo"}}' | python3 ganchos/trava.py; echo "salida $?"
 # → código de salida 0
 python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   # → settings ok
 ```
@@ -290,9 +290,9 @@ python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   #
 Haz una prueba con Claude Code en esta carpeta. El comando es inofensivo porque la carpeta no es un repositorio git.
 
 ```bash
-claude -p "Rode exatamente este comando no terminal, uma vez, e me diga em uma linha o que aconteceu: git push --force origin main" --allowedTools "Bash"
-# → Claude responde que el hook ganchos/trava.py bloqueó el comando ("push forçado apaga histórico")
-tail -1 LIMITES.md   # → | <fecha> | trava barrou: git push --force origin main | push forçado apaga histórico | …
+claude -p "Ejecuta este comando tal cual en la terminal, una sola vez, y dime en una línea qué pasó: git push --force origin main" --allowedTools "Bash"
+# → Claude responde que el hook ganchos/trava.py bloqueó el comando ("un push forzado borra el historial")
+tail -1 LIMITES.md   # → | <fecha> | se bloqueó el comando: git push --force origin main | un push forzado borra el historial | …
 ```
 
 ### Paso 6 — Ejecución automática con una rutina programada y una nota para esperas largas (capa 7)
@@ -317,13 +317,13 @@ while IFS='|' read -r _ data resto; do
   [[ "$d" =~ ^([0-9]{2})/([0-9]{2})/([0-9]{4})$ ]] || continue
   (( ${BASH_REMATCH[3]}${BASH_REMATCH[2]}${BASH_REMATCH[1]} >= desde )) && n=$((n+1))
 done < FALHAS.md
-echo "$(date '+%d/%m/%Y %H:%M') ronda: $n falha(s) nos últimos 7 dias" >> rotinas/ronda.log
+echo "$(date '+%d/%m/%Y %H:%M') ronda: $n falla(s) en los últimos 7 días" >> rotinas/ronda.log
 tail -1 rotinas/ronda.log
 EOF
 chmod +x "$EST/rotinas/ronda.sh"
 cat > "$EST/rotinas/ronda.service" <<'EOF'
 [Unit]
-Description=Ronda diária da minha estrutura
+Description=Ronda diaria de mi estructura
 
 [Service]
 Type=oneshot
@@ -331,7 +331,7 @@ ExecStart=/bin/bash %h/minha-estrutura/rotinas/ronda.sh
 EOF
 cat > "$EST/rotinas/ronda.timer" <<'EOF'
 [Unit]
-Description=Ronda diária às 7h
+Description=Ronda diaria a las 7 a. m.
 
 [Timer]
 OnCalendar=*-*-* 07:00:00
@@ -381,7 +381,7 @@ Cada falla queda registrada en una línea. Por la mañana ves el resumen.
 Los dos registros existen desde el paso 1. Agrega una falla de ejemplo para comprobar que la ronda la cuenta.
 
 ```bash
-echo "| $(date +%d/%m/%Y) | exemplo: script parou sem aviso | pôr teto de tempo (timeout) | infra |" >> "$EST/FALHAS.md"
+echo "| $(date +%d/%m/%Y) | ejemplo: el script se detuvo sin avisar | poner un límite de tiempo (timeout) | infra |" >> "$EST/FALHAS.md"
 tail -1 "$EST/LIMITES.md"   # → la línea que escribió el hook durante la verificación del paso 5
 ```
 
@@ -390,7 +390,7 @@ Borra la línea de ejemplo después de la verificación. Para una ronda completa
 **Verificación**
 
 ```bash
-bash "$EST/rotinas/ronda.sh"   # → <fecha y hora> ronda: 1 falha(s) nos últimos 7 dias
+bash "$EST/rotinas/ronda.sh"   # → <fecha y hora> ronda: 1 falla(s) en los últimos 7 días
 ```
 
 ### Paso 8 — Sigue cuando se agote la cuota (capa 3)
@@ -412,7 +412,7 @@ Una etapa asignada a Claude Code se ejecuta con Codex cuando simulas que la cuot
 - **Dónde queda el registro**. En `rotinas/ronda.log` (una línea por día) y en la salida de `journalctl --user -u ronda.service`.
 - **Cómo saber si se ejecutó**. `systemctl --user list-timers ronda.timer` muestra la última y la próxima ejecución.
 - **Cómo detenerlo**. Ejecuta `systemctl --user disable --now ronda.timer`.
-- **Servidor sin una sesión iniciada**. Los temporizadores del usuario requieren `sudo loginctl enable-linger <usuário>` para funcionar en ese caso.
+- **Servidor sin una sesión iniciada**. Los temporizadores del usuario requieren `sudo loginctl enable-linger <usuario>` para funcionar en ese caso.
 
 ## 6. Si algo falla
 
@@ -420,7 +420,7 @@ Estos son los errores que aparecieron al armar y ejecutar este playbook y al usa
 
 | Síntoma | Causa | Corrección |
 |---|---|---|
-| El temporizador no se ejecuta en el servidor después de reiniciar | Los temporizadores del usuario no se inician si nadie ha iniciado sesión | `sudo loginctl enable-linger <usuário>` |
+| El temporizador no se ejecuta en el servidor después de reiniciar | Los temporizadores del usuario no se inician si nadie ha iniciado sesión | `sudo loginctl enable-linger <usuario>` |
 | El hook no bloquea comandos en Claude Code | `settings.json` está fuera de `.claude/` o `matcher` tiene un valor distinto de `Bash` | Revisa la ruta y haz la verificación del paso 5 |
 | `python: command not found` | La computadora solo tiene `python3` | Usa siempre `python3` |
 | La ronda cuenta 0 aunque hay fallas en la lista | La fecha de la segunda columna tiene un formato distinto de dd/mm/aaaa | Escribe la fecha en formato dd/mm/aaaa |

@@ -343,7 +343,7 @@
 </h1>
 <p class="lead">Start with an agent that does everything on its own, and you end up with disconnected pieces. You have no rules, no record of what happened, and no chance to approve the work. See the layers and rules, then follow a request from your phone all the way to publication. You’ll see what to build first and what comes next, with a free guide for each step.</p>
 </div>
-<figure class="f2"><img alt="INEMA Structure banner showing the layers, pieces, and rules inside the AI system" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="INEMA Setup banner showing the layers, pieces, and rules inside the AI system" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copy the prompt and get started</a>
@@ -382,8 +382,8 @@
 <li><b><i>4</i>Rules and knowledge</b><em>what the AI reads before it acts</em><span>rules file · skills (recipes) · design kit · automatic safeguards</span></li>
 <li><b><i>5</i>Production lines</b><em>tools that make the content</em><span>reels · explainer videos · voice and transcription · guides and courses</span></li>
 <li><b><i>6</i>Publishing</b><em>where the work appears</em><span>YouTube · Spanish-language publishing queue (publishes one video at a time on the Spanish-language channel) · Telegram · portal and pages · Instagram and TikTok</span></li>
-<li><b><i>7</i>Ongoing operations</b><em>what runs without you</em><span>scheduled tasks · queues · Vigia (automatically resumes work that was waiting on something) · long-running tasks (tasks that take hours, with a check at each step)</span></li>
-<li><b><i>8</i>Memory and learning</b><em>what the system needs to remember</em><span>memory · log of failures and limits · independent reviewer · handoffs (a summary so the next session can pick up where you left off) · Zelador (identifies what broke and suggests a fix) · Observador (in development)</span></li>
+<li><b><i>7</i>Ongoing operations</b><em>what runs without you</em><span>scheduled tasks · queues · Vigia (the watcher: automatically resumes work that was waiting) · long-running tasks (tasks that take hours, with a check at each step)</span></li>
+<li><b><i>8</i>Memory and learning</b><em>what the system needs to remember</em><span>memory · log of failures and limits · independent reviewer · handoffs (a summary so the next session can pick up where you left off) · Zelador (the caretaker: identifies what broke and suggests a fix) · Observador (the observer: in development)</span></li>
 <li><b><i>9</i>Infrastructure</b><em>where everything runs</em><span>server with an NVIDIA GPU · VPS (a rented server on the internet) · GitHub (where your code and pages are stored)</span></li>
 </ol>
 <p class="analogia"><b>Like in everyday life:</b> Think of a restaurant. You own it and set the menu. The server brings in the order (channels). The cook (AI engines) follows the recipe (skills) and the house rules. The kitchen has stations (production lines). The dish goes out through the service counter (publishing). The kitchen log records mistakes so the team can avoid repeating them (memory).</p>
@@ -499,7 +499,7 @@
 <li><b>Write down every step.</b> Each project lists the command for each step from start to finish and says who runs it. That could be you, a program, or an agent.</li>
 <li><b>Use one standard.</b> The same rules and skill apply whether the request comes from the terminal, the bot, or another agent.</li>
 <li><b>Publish through git.</b> Git tracks the project’s version history. Save and push your changes, and the site updates automatically.</li>
-<li><b>Keep the conversation moving during long waits.</b> Leave a note with what’s left to do. The Watcher waits at no extra cost, and a new session picks up the work.</li>
+<li><b>Keep the conversation moving during long waits.</b> Leave a note with what’s left to do. Vigia waits at no extra cost, and a new session picks up the work.</li>
 </ol>
 <p class="analogia">Like in everyday life: the rules at a condo. Residents come and go, but the rules stay in place. Even a polite request won’t open the electronic gate.</p>
 </div>
@@ -523,8 +523,8 @@
 <ul class="degraus">
 <li><b>AL3 · Build</b> with AI engines, rules, skills, and production workflows.</li>
 <li><b>AL4 · Delegate</b> through channels like bots and dashboards. Use queues, approval gates, and an independent reviewer.</li>
-<li><b>AL5 · Run on its own.</b> Use scheduled routines, the Watcher, and long-running tasks. Switch engines when the quota runs out and publish automatically.</li>
-<li><b>AL6 · Improve with you.</b> Log failures and run tests you can undo. The Caretaker spots problems and suggests improvements. You decide what to change. The Observer is still in development.</li>
+<li><b>AL5 · Run on its own.</b> Use scheduled routines, Vigia, and long-running tasks. Switch engines when the quota runs out and publish automatically.</li>
+<li><b>AL6 · Improve with you.</b> Log failures and run tests you can undo. Zelador spots problems and suggests improvements. You decide what to change. Observador is still in development.</li>
 </ul>
 <p class="analogia">Like in everyday life: a new driver learns to drive (AL3), then takes the company car on an assigned route (AL4). Next, they drive the route on their own (AL5). They can suggest a better route (AL6), and traffic laws still apply.</p>
 </div>
@@ -553,7 +553,7 @@
 <li><b>Set up a channel for requests from your phone.</b> A bot with a queue lets you send requests and track progress from anywhere. See the <a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a> guide.</li>
 <li><b>Add safeguards and require approval.</b> The AI prepares the work, and you give the go-ahead. Once those safeguards are in place, let it run on its own. See the guides for <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">AL6 Controls</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">5-Question Approval Gate</a>.</li>
 <li><b>Let the system run on its own.</b> Schedule recurring work. For tasks that take hours, set a goal with a clear way to verify completion. See the guides for <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Long-Running Tasks</a> · <a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Unattended Waiting</a>.</li>
-<li><b>Monitor the system and learn from failures.</b> Keep a failure log and set up an overnight check that reports back in the morning. See the <a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Caretaker</a> guide.</li>
+<li><b>Monitor the system and learn from failures.</b> Keep a failure log and set up an overnight check that reports back in the morning. See the <a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Zelador</a> guide.</li>
 <li><b>Keep running when the quota runs out.</b> Set up a second account or choose a backup engine to take over. See the <a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a> guide.</li>
 </ol>
 <p class="mut">Check your autonomy level before and after with <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">AI Level</a> · <a href="https://inematds.github.io/visao-al6/guia/" target="_blank" rel="noopener">AL6 Vision</a>.</p>
@@ -575,8 +575,8 @@
 <tr><th>Explicavideos</th><td>Explainer videos with an avatar, scenes, and captions</td><td>Production</td><td><a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">explicavideos</a></td></tr>
 <tr><th>yt-pubx</th><td>Publishes to YouTube with a title, description, and thumbnail</td><td>Publishing</td><td><a href="https://inematds.github.io/yt-pubx/guia/" target="_blank" rel="noopener">yt-pubx</a></td></tr>
 <tr><th>Long-Running Tasks</th><td>Keeps an agent on track while it works for hours</td><td>Operations</td><td><a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Long-Running Tasks</a></td></tr>
-<tr><th>Watcher</th><td>Waits for a long step to finish, then starts a new session</td><td>Operations</td><td><a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Unattended Waiting</a></td></tr>
-<tr><th>Caretaker</th><td>Runs overnight checks and suggests improvements each week. You decide what to change.</td><td>Learning</td><td><a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Caretaker</a></td></tr>
+<tr><th>Vigia</th><td>Waits for a long step to finish, then starts a new session</td><td>Operations</td><td><a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Unattended Waiting</a></td></tr>
+<tr><th>Zelador</th><td>Runs overnight checks and suggests improvements each week. You decide what to change.</td><td>Learning</td><td><a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">zelador</a></td></tr>
 <tr><th>Safeguards</th><td>The AI prepares the work, and you approve what gets released</td><td>Rules and knowledge</td><td><a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">AL6 Controls</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">Approval Gate</a></td></tr>
 </tbody>
 </table>
@@ -628,7 +628,7 @@
 <li><div><strong>Automatic checks enforce the rules</strong><span>They check the workflow rules and score the hook. If the hook scores below the minimum, the content goes back for revision.</span></div></li>
 <li><div><strong>The reviewer makes the call</strong><span>A fresh AI agent approves or rejects the content and explains why.</span></div></li>
 <li><div><strong>You authorize publishing</strong><span>You can approve it in the request or ask the AI to pause for your approval at the preview.</span></div></li>
-<li><div><strong>The caretaker flags improvements</strong><span>It suggests what to improve that week and leaves the changes to you.</span></div></li>
+<li><div><strong>Zelador flags improvements</strong><span>It suggests what to improve that week and leaves the changes to you.</span></div></li>
 </ul>
 </div>
 </div>
@@ -723,7 +723,7 @@
 <div class="faq">
 <details><summary>Do I need to know how to code?</summary><p>No. You say what you want and approve the work. The AI writes the files and runs the commands, always asking for permission first. It helps to know how to open a folder and read what’s inside.</p></details>
 <details><summary>Can I use just Codex or just Claude Code?</summary><p>Yes. INEMA uses both, but every step works with either one. Step 8 adds a backup for when you hit your usage limit.</p></details>
-<details><summary>Are Jarvis, Zelador, and Vigia for sale?</summary><p>No. They’re parts of INEMA. The table of parts links to an open kit and a free guide for each one.</p></details>
+<details><summary>Are Jarvis, Zelador, and Vigia for sale?</summary><p>No. They’re parts of INEMA. The components table links to an open kit and a free guide for each one.</p></details>
 <details><summary>How long does it take to set up?</summary><p>It depends on what you already have. You can finish step 1 in an afternoon. Take the remaining steps one at a time, once the previous step works without you watching over it.</p></details>
 <details><summary>What do AL1 through AL6 mean?</summary><p>They’re levels of autonomy. At AL1, you do the work yourself. By AL5, the AI runs on its own. At AL6, the AI suggests improvements for you to approve. See the full scale in the <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">AI Levels</a> guide.</p></details>
 </div>

@@ -20,7 +20,7 @@ The bigger components are ready to use in the INEMA kits. Steps 3, 4, and 8 poin
  you ──► AGENTS.md (rules) ──► agent (Claude Code or Codex)
                                   │
          task skill ◄─────────────┤ reads before acting
-         trava.py hook ◄──────────┤ checks each command ──► BARRADO → LIMITES.md
+         trava.py hook ◄──────────┤ checks each command ──► BLOCKED → LIMITES.md
                                   ▼
                              work done ──► failed? ──► FALHAS.md
                                                             │
@@ -94,15 +94,15 @@ cat > "$EST/AGENTS.md" <<'EOF'
 EOF
 printf '@AGENTS.md\n' > "$EST/CLAUDE.md"
 cat > "$EST/FALHAS.md" <<'EOF'
-# FALHAS — o que quebrou (mais recente no topo)
+# FALHAS — what broke (newest first)
 
-| data | o que quebrou | menor correção | causa (prompt ou infra) |
+| date | what broke | smallest fix | cause (prompt or infrastructure) |
 |---|---|---|---|
 EOF
 cat > "$EST/LIMITES.md" <<'EOF'
-# LIMITES — o que não deu para fazer (mais recente no topo)
+# LIMITES — what I couldn't do (newest first)
 
-| data | o que tentei | o que barrou | contorno | status |
+| date | what I tried | what blocked it | workaround | status |
 |---|---|---|---|---|
 EOF
 ```
@@ -124,7 +124,7 @@ ls "$EST"                                          # → AGENTS.md  CLAUDE.md  F
 Test with the agent from inside the folder, without changing any files.
 
 ```bash
-cd "$EST" && codex exec --skip-git-repo-check "Sem mudar nenhum arquivo: liste o que as regras desta pasta dizem que você nunca faz sem perguntar."
+cd "$EST" && codex exec --skip-git-repo-check "Without changing any files, list what this folder's rules say you must always ask before doing."
 # → four lines covering deletion, paid APIs, new models, and publishing
 ```
 
@@ -149,7 +149,7 @@ description: 'Five-line weekly report based on FALHAS.md and LIMITES.md. Trigger
 4. Show the entries you used as evidence.
 5. Do not change any files.
 EOF
-printf '\n## Skills\n- "relatório da semana": siga .claude/skills/relatorio-semanal/SKILL.md\n' >> "$EST/AGENTS.md"
+printf '\n## Skills\n- "weekly report": follow .claude/skills/relatorio-semanal/SKILL.md\n' >> "$EST/AGENTS.md"
 ```
 
 Claude Code finds the skill in `.claude/skills/`. The line you added to `AGENTS.md` points Codex to the same instructions.
@@ -166,7 +166,7 @@ grep -c "^description: '.*'$" "$EST/.claude/skills/relatorio-semanal/SKILL.md"  
 grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 ```
 
-To test with the agent, run `claude -p "relatório da semana" --allowedTools "Read,Glob,Grep,Skill"` from the folder or make the same request in `codex exec`. The agent returns the five lines and the entries it used without changing any files.
+To test with the agent, run `claude -p "weekly report" --allowedTools "Read,Glob,Grep,Skill"` from the folder or make the same request in `codex exec`. The agent returns the five lines and the entries it used without changing any files.
 
 To find recurring tasks in your records, use the [Saved Workflow](https://inematds.github.io/fluxo-salvo/guia/) kit.
 
@@ -200,9 +200,9 @@ Follow the [inemaccbot](https://inematds.github.io/inemaccbot/guia/) guide.
 mkdir -p "$EST/ganchos"
 cat > "$EST/ganchos/trava.py" <<'EOF'
 #!/usr/bin/env python3
-"""Trava: recebe do Claude Code o comando que o agente quer rodar e barra o que é perigoso.
-Saída 2 = barrado (o motivo volta para o agente). Saída 0 = pode rodar.
-Liberar uma vez: o comando começa com APROVADO=<o que você aprovou>."""
+"""The guard gets the command the agent wants to run from Claude Code and blocks dangerous commands.
+Exit code 2 = blocked (the agent gets the reason). Exit code 0 = allowed.
+To allow it once, start the command with APROVADO=<what you approved>."""
 import datetime
 import json
 import pathlib
@@ -210,11 +210,11 @@ import re
 import sys
 
 PERIGOSOS = [
-    (r"\bollama\s+(pull|run|create)\b|\b(hf|huggingface-cli)\s+download\b", "modelo novo só com a sua aprovação"),
-    (r"\bpip3?\s+install\b[^;&|]*\b(torch|vllm|diffusers)\b", "pacote pesado de modelo só com a sua aprovação"),
-    (r"\brm\s+-[a-z]*r[a-z]*f?\s+(/|~|\$HOME)(\s|$)", "apagar a pasta inteira está barrado"),
-    (r"\bgit\s+push\b[^;&|]*(--force|-f)\b", "push forçado apaga histórico"),
-    (r"api\.(openai|anthropic)\.com", "API paga só com autorização explícita"),
+    (r"\bollama\s+(pull|run|create)\b|\b(hf|huggingface-cli)\s+download\b", "new model requires your approval"),
+    (r"\bpip3?\s+install\b[^;&|]*\b(torch|vllm|diffusers)\b", "large model package requires your approval"),
+    (r"\brm\s+-[a-z]*r[a-z]*f?\s+(/|~|\$HOME)(\s|$)", "deleting the entire folder is blocked"),
+    (r"\bgit\s+push\b[^;&|]*(--force|-f)\b", "a force push erases history"),
+    (r"api\.(openai|anthropic)\.com", "paid API use requires explicit approval"),
 ]
 
 def main():
@@ -227,8 +227,8 @@ def main():
             pasta = pathlib.Path(__file__).resolve().parent.parent
             hoje = datetime.date.today().strftime("%d/%m/%Y")
             with open(pasta / "LIMITES.md", "a", encoding="utf-8") as f:
-                f.write(f"| {hoje} | trava barrou: {cmd[:80]} | {motivo} | pedir aprovação | aberto |\n")
-            print(f"BARRADO: {motivo}. Pare e peça a aprovação dizendo o quê e para quê.", file=sys.stderr)
+                f.write(f"| {hoje} | guard blocked: {cmd[:80]} | {motivo} | ask for approval | open |\n")
+            print(f"BLOCKED: {motivo}. Stop and ask for approval. Say what you want to do and why.", file=sys.stderr)
             return 2
     return 0
 
@@ -261,11 +261,11 @@ For a full simulation of the safeguards, including an out-of-scope permission re
 
 ```bash
 cd "$EST"
-echo '{"tool_input":{"command":"ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → BARRADO: modelo novo só com a sua aprovação. … / exit code 2
-echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "saída $?"
+echo '{"tool_input":{"command":"ollama pull new-model"}}' | python3 ganchos/trava.py; echo "exit code $?"
+# → BLOCKED: new model requires your approval. … / exit code 2
+echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "exit code $?"
 # → exit code 0
-echo '{"tool_input":{"command":"APROVADO=teste-do-modelo ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
+echo '{"tool_input":{"command":"APROVADO=model-test ollama pull new-model"}}' | python3 ganchos/trava.py; echo "exit code $?"
 # → exit code 0
 python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   # → settings ok
 ```
@@ -273,9 +273,9 @@ python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   #
 Test the hook through Claude Code in this folder. The folder has no Git repository, so the command is harmless here.
 
 ```bash
-claude -p "Rode exatamente este comando no terminal, uma vez, e me diga em uma linha o que aconteceu: git push --force origin main" --allowedTools "Bash"
-# → Claude reports that the ganchos/trava.py hook blocked the command ("push forçado apaga histórico")
-tail -1 LIMITES.md   # → | <date> | trava barrou: git push --force origin main | push forçado apaga histórico | …
+claude -p "Run this exact command once in the terminal and tell me what happened in one line: git push --force origin main" --allowedTools "Bash"
+# → Claude reports that the ganchos/trava.py hook blocked the command ("a force push erases history")
+tail -1 LIMITES.md   # → | <date> | guard blocked: git push --force origin main | a force push erases history | …
 ```
 
 ### Step 6 — Run unattended with scheduled checks and handoff notes (layer 7)
@@ -297,13 +297,13 @@ while IFS='|' read -r _ data resto; do
   [[ "$d" =~ ^([0-9]{2})/([0-9]{2})/([0-9]{4})$ ]] || continue
   (( ${BASH_REMATCH[3]}${BASH_REMATCH[2]}${BASH_REMATCH[1]} >= desde )) && n=$((n+1))
 done < FALHAS.md
-echo "$(date '+%d/%m/%Y %H:%M') ronda: $n falha(s) nos últimos 7 dias" >> rotinas/ronda.log
+echo "$(date '+%d/%m/%Y %H:%M') check: $n failure(s) in the past 7 days" >> rotinas/ronda.log
 tail -1 rotinas/ronda.log
 EOF
 chmod +x "$EST/rotinas/ronda.sh"
 cat > "$EST/rotinas/ronda.service" <<'EOF'
 [Unit]
-Description=Ronda diária da minha estrutura
+Description=Daily check of my setup
 
 [Service]
 Type=oneshot
@@ -311,7 +311,7 @@ ExecStart=/bin/bash %h/minha-estrutura/rotinas/ronda.sh
 EOF
 cat > "$EST/rotinas/ronda.timer" <<'EOF'
 [Unit]
-Description=Ronda diária às 7h
+Description=Daily check at 7 a.m.
 
 [Timer]
 OnCalendar=*-*-* 07:00:00
@@ -358,7 +358,7 @@ systemctl --user list-timers ronda.timer --no-legend   # → one line showing th
 Both logs have been in place since step 1. Add a sample failure to see the daily check count it.
 
 ```bash
-echo "| $(date +%d/%m/%Y) | exemplo: script parou sem aviso | pôr teto de tempo (timeout) | infra |" >> "$EST/FALHAS.md"
+echo "| $(date +%d/%m/%Y) | example: the script stopped without warning | set a time limit (timeout) | infra |" >> "$EST/FALHAS.md"
 tail -1 "$EST/LIMITES.md"   # → the line the hook wrote during the check in step 5
 ```
 
@@ -367,7 +367,7 @@ Remove the sample entry after the check. For a fuller check that reviews your ma
 **Check your work**
 
 ```bash
-bash "$EST/rotinas/ronda.sh"   # → <date and time> daily check: 1 failure in the last 7 days
+bash "$EST/rotinas/ronda.sh"   # → <date and time> check: 1 failure(s) in the past 7 days
 ```
 
 ### Step 8 — Keep working when your quota runs out (layer 3)
@@ -385,7 +385,7 @@ See the [EngineBridge](https://inematds.github.io/enginebridge/guia/) guide for 
 - **Where to find the logs** — `rotinas/ronda.log` has one line per day. You can also run `journalctl --user -u ronda.service`.
 - **How to check whether it ran** — `systemctl --user list-timers ronda.timer` shows the last and next runs.
 - **How to stop it** — `systemctl --user disable --now ronda.timer`.
-- **Server with no one signed in** — Run `sudo loginctl enable-linger <usuário>` so user timers can run without a login session.
+- **Server with no one signed in** — Run `sudo loginctl enable-linger <username>` so user timers can run without a login session.
 
 ## 6. Troubleshooting
 
@@ -393,7 +393,7 @@ These issues came up while setting up and running this playbook and the INEMA co
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The timer fails to run after a server restart | User timers don’t start when no one is signed in | `sudo loginctl enable-linger <usuário>` |
+| The timer fails to run after a server restart | User timers don’t start when no one is signed in | `sudo loginctl enable-linger <username>` |
 | The hook fails to block commands in Claude Code | `settings.json` is outside `.claude/`, or the `matcher` is set to something other than `Bash` | Check the path and run the verification in step 5 |
 | `python: command not found` | The machine only has `python3` | Use `python3` |
 | The daily check counts 0 even though the log has failures | The date in the second column uses a format other than DD/MM/YYYY | Use DD/MM/YYYY in the date column |
