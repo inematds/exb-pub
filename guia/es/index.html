@@ -320,6 +320,23 @@
 .monte8 li{font-size:.95rem}
 @media (max-width:820px){.camadas9 li{grid-template-columns:1fr}.camadas9 em{margin-left:1.6em}.camadas9 span{margin-left:1.6em}}
 @media (max-width:480px){.trilha8{grid-template-columns:1fr}.escada4 li:nth-child(n){margin-left:0;margin-right:0}}
+.dias7{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.dias7 li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dias7 .dia{font:800 .8rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amb)}
+.dias7 h3{font-size:1.08rem;margin:0}
+.dias7 p{margin:0;font-size:.95rem;color:var(--mut)}
+.dias7 .passo-ref{margin-top:auto;font-size:.85rem;color:var(--txt)}
+.dias7 li.fim{border-color:var(--fill)}
+.dias7+.mut{margin-top:16px}
+.cinco{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cinco li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.cinco b{display:block;font:800 1.05rem Sora,sans-serif;color:var(--amb-t);margin-bottom:6px}
+.cinco span{font-size:.92rem;color:var(--mut)}
+.frase{margin:34px 0 0;padding:28px 30px;border-left:4px solid var(--fill);background:var(--card);border-radius:0 14px 14px 0;font:600 1.3rem/1.5 Sora,sans-serif}
+.frase p{margin:0}
+.frase cite{display:block;margin-top:12px;font:400 .9rem Inter,sans-serif;color:var(--mut);font-style:normal}
+@media (max-width:900px){.cinco{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cinco{grid-template-columns:1fr}.frase{padding:20px;font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -331,7 +348,7 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Secciones"><a href="#visao">Vista general</a><a href="#jeitos">Arma la tuya</a><a href="#importantes">Temas clave</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Secciones"><a href="#visao">Vista general</a><a href="#jeitos">Arma la tuya</a><a href="#semana">En 7 días</a><a href="#importantes">Temas clave</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
 </div></div>
 
@@ -582,6 +599,22 @@
 </table>
 </div>
 </div></section>
+<section id="semana"><div class="wrap">
+<p class="kicker">En 7 días</p>
+<h2>De cero a tu propia estructura en siete días</h2>
+<p class="sub">La próxima demostración de INEMA: una persona empieza de cero y monta su propia estructura de IA, una pieza por día. Los ocho pasos anteriores caben en esta semana.</p>
+<ol class="dias7">
+<li><span class="dia">Día 1</span><h3>Reglas y entorno</h3><p>Una carpeta solo para esto, el agente en la terminal y el archivo de reglas: qué puede hacer, qué no puede hacer y cómo prefieres que trabaje.</p><span class="passo-ref">Paso 1 · <a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Agente por piezas</a></span></li>
+<li><span class="dia">Día 2</span><h3>Conocimientos y skills</h3><p>Lo que sabes queda en archivos que la IA lee antes de empezar, y la tarea que repites se convierte en una skill.</p><span class="passo-ref">Paso 2 · <a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">Flujo guardado</a></span></li>
+<li><span class="dia">Día 3</span><h3>Primer motor de producción</h3><p>Tu primera línea de producción: una entrega de la semana hecha de principio a fin, desde la petición hasta el archivo final.</p><span class="passo-ref">Paso 3 · <a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">Explicavideos</a> · <a href="https://inematds.github.io/r7ex/guia/" target="_blank" rel="noopener">r7ex</a></span></li>
+<li><span class="dia">Día 4</span><h3>Comunicación desde el celular</h3><p>Un bot con cola de tareas: haces peticiones desde donde estés y sigues el progreso sin abrir la computadora.</p><span class="passo-ref">Paso 4 · <a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a></span></li>
+<li><span class="dia">Día 5</span><h3>Delegación y aprobación</h3><p>La IA prepara y tú das el visto bueno: un bloqueo para las acciones de riesgo y un revisor que no ha escrito la pieza.</p><span class="passo-ref">Paso 5 · <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">Control AL6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">Control de 5 preguntas</a></span></li>
+<li><span class="dia">Día 6</span><h3>Ejecución autónoma y recuperación</h3><p>Rutinas programadas, tareas de varias horas con una comprobación de que han terminado y un motor de reserva para cuando se agote la cuota.</p><span class="passo-ref">Pasos 6 y 8 · <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Ejecución prolongada</a> · <a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a></span></li>
+<li><span class="dia">Día 7</span><h3>Seguimiento y mejora continua</h3><p>El registro de fallas, una ronda de supervisión que te avisa por la mañana y una lista semanal de mejoras.</p><span class="passo-ref">Paso 7 · <a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Zelador</a></span></li>
+<li class="fim"><span class="dia">Después</span><h3>Medir y contarlo todo</h3><p>Medir el nivel antes del día 1 y después del día 7, y publicar toda la experiencia, incluidas las dificultades del camino.</p><span class="passo-ref">Medida · <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">Nivel de IA</a></span></li>
+</ol>
+<p class="mut">Esta semana es el guion de la demostración, que aún no se ha grabado. Cuando se publique, el video aparecerá en la sección de videos de esta página.</p>
+</div></section>
 
 
 
@@ -714,6 +747,21 @@
 </div></section>
 
 
+
+<section id="porque"><div class="wrap">
+<p class="kicker">Por qué vale la pena</p>
+<h2>Las herramientas cambian. Saber montar la estructura sigue siendo útil.</h2>
+<p class="sub">Los modelos cambiarán. Los agentes evolucionarán. Muchas de las herramientas de esta página se sustituirán. Hay cinco capacidades que seguirán siendo útiles, y la estructura te permite practicar cada una.</p>
+<ol class="cinco">
+<li><b>Organizar</b><span>reglas, conocimientos y skills en archivos que cualquier motor puede leer.</span></li>
+<li><b>Delegar</b><span>colas, canales y líneas de producción que funcionan sin que tengas que estar pendiente.</span></li>
+<li><b>Medir</b><span>el nivel de autonomía, las puntuaciones del revisor y lo que se ha entregado.</span></li>
+<li><b>Supervisar</b><span>bloqueos, puntos de control y tu aprobación antes de la entrega.</span></li>
+<li><b>Perfeccionar</b><span>fallas registradas, pruebas que permiten dar marcha atrás y una lista semanal de mejoras.</span></li>
+</ol>
+<p class="sub">Por eso la estructura puede convertirse en la columna vertebral de todo lo que hace INEMA: puedes cambiar de motor y de herramienta, y tu forma de trabajar sigue en pie.</p>
+<blockquote class="frase"><p>Aprende a construir tu propia estructura de inteligencia artificial. Ten la libertad de elegir las herramientas, la autonomía para crear y la capacidad de evolucionar con la tecnología.</p><cite>La idea detrás de la Estructura INEMA</cite></blockquote>
+</div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
