@@ -39,6 +39,8 @@ Guia completo (landing + visão geral + a ordem de montar): **https://inematds.g
 | — | INEMA Design · yt-pubx | Regras · Publicação | https://inematds.github.io/inema-design/guia/ · https://inematds.github.io/yt-pubx/guia/ |
 | antes e depois | Nível de IA · Visão AL6 | medir o degrau | https://inematds.github.io/nivel-ia/guia/ · https://inematds.github.io/visao-al6/guia/ |
 
+**Aplicado a negócios:** a mesma estrutura em sete negócios, com o Comércio testado de ponta a ponta: [Estrutura INEMA nos negócios](https://inematds.github.io/exb-negocios/guia/).
+
 **Onde baixar?** Não há instalador: a estrutura é feita de peças, cada uma no seu repositório. Este repositório é https://github.com/inematds/exb-pub e traz o mapa (o guia) e o playbook.
 
 ---

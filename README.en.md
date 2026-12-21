@@ -39,6 +39,8 @@ Full guide (landing page, overview, and build steps) **https://inematds.github.i
 | — | INEMA Design · yt-pubx | Rules · Publishing | https://inematds.github.io/inema-design/guia/ · https://inematds.github.io/yt-pubx/guia/ |
 | before and after | AI Level · AL6 Overview | measure your autonomy level | https://inematds.github.io/nivel-ia/guia/ · https://inematds.github.io/visao-al6/guia/ |
 
+**Applied to business:** the same framework in seven businesses, with retail tested end to end: [INEMA framework for business](https://inematds.github.io/exb-negocios/guia/en/).
+
 **Where can I download it?** Each component lives in its own repository. This repository, https://github.com/inematds/exb-pub, contains the guide and the playbook.
 
 ---
