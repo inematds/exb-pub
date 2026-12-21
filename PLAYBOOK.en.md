@@ -1,37 +1,37 @@
-# Playbook — build your minimal setup, from an empty folder to your first day up and running
+# Playbook — build your basic setup, from an empty folder to your first day up and running
 
-[**🇺🇸 English**](PLAYBOOK.en.md) · [Guide](https://inematds.github.io/exb-pub/guia/en/) · [README](README.en.md)
+**🇺🇸 English** · [Guide](https://inematds.github.io/exb-pub/guia/en/) · [README](README.en.md)
 
-This is the **Playbook**, one of the three views of INEMA. The **Roadmap** explains how it fits together in the [guide](https://inematds.github.io/exb-pub/guia/en/). The **Kit** contains the individual components, each in its own repository. See the table at the end of the [README](README.en.md).
+This is the Playbook for INEMA’s three views. The **Roadmap** helps you understand the setup and is in the [guide](https://inematds.github.io/exb-pub/guia/en/). The **Kit** contains the components, each in its own repository. See the table at the end of the [README](README.en.md).
 
 ## 1. What you’ll build
 
-A `minha-estrutura` folder with the basics from layers 1, 4, 7, and 8 of the guide. It works with Claude Code and Codex.
+A `minha-estrutura` folder with the basics of layers 1, 4, 7, and 8 from the guide. It works with Claude Code and Codex.
 
-- A **rules file** both agents read before acting (step 1).
-- A **skill**, or a recipe for a task you repeat (step 2).
-- A **safety hook** that blocks dangerous commands before they run and logs each case (step 5).
-- **Failure and limit logs** and a scheduled **daily check** that summarizes what failed (steps 6 and 7).
-- A **handoff note** for long waits so a new session can pick up where the previous one left off.
+- a **rules file** both agents read before acting (step 1);
+- a **skill** with instructions for a task you repeat (step 2);
+- a **safety hook** that blocks dangerous commands before they run and logs the attempt (step 5);
+- **failure and limitation logs** and a scheduled **daily check** that summarizes failures (steps 6 and 7);
+- a **handoff note** for long waits, so a new session can pick up where the previous one stopped.
 
-The larger components come ready to use in the INEMA kits. Steps 3, 4, and 8 point you to the production pipeline, the mobile bot, and engine switching.
+The bigger components are ready to use in the INEMA kits. Steps 3, 4, and 8 point you to the production workflow, the mobile bot, and engine switching.
 
 ```
  you ──► AGENTS.md (rules) ──► agent (Claude Code or Codex)
-                                   │
-               task skill ◄────────┤ reads before acting
-            trava.py hook ◄────────┤ checks each command ──► BLOCKED → LIMITES.md
-                                   ▼
-                               work done ──► failed? ──► FALHAS.md
-                                                              │
-                          daily timer ──► ronda.sh ──► ronda.log (morning summary)
+                                  │
+         task skill ◄─────────────┤ reads before acting
+         trava.py hook ◄──────────┤ checks each command ──► BARRADO → LIMITES.md
+                                  ▼
+                             work done ──► failed? ──► FALHAS.md
+                                                            │
+                         daily timer ──► ronda.sh ──► ronda.log (morning summary)
 ```
 
 ## 2. Before you start
 
-- **Agent** — Claude Code (tested on 2.1.353) or Codex CLI (tested on 0.179.0), using the subscription you already pay for. You don’t need an API key.
-- **System** — Tested on Ubuntu 24.04 with Bash, Python 3.12, and systemd 255 for scheduling. On Mac and Windows, steps 1, 2, 5, and 7 work the same way. Scheduling in step 6 differs.
-- **Cost** — R$0 beyond your subscription, verified on December 20, 2026.
+- **Agent** — Claude Code (skill and hook tested on 2.1.353) or Codex CLI (rules and skill tested on 0.179.0). Use your existing subscription. No API key required.
+- **System** — Tested on Ubuntu 24.04 with bash, Python 3.12, and systemd 255 (the Linux scheduler). On Mac and Windows, steps 1, 2, and 5 are the same. The daily check and scheduling in steps 6 and 7 use Linux commands and need adjustments.
+- **Cost** — R$0 beyond your subscription (checked December 20, 2026).
 - **Time** — One afternoon for steps 1, 2, 5, 6, and 7.
 
 ## 3. The final folder tree
@@ -43,14 +43,14 @@ minha-estrutura/
 ├── .claude/
 │   ├── settings.json                 enables the safety hook in Claude Code
 │   └── skills/relatorio-semanal/
-│       └── SKILL.md                  the recipe for a task you repeat
+│       └── SKILL.md                  instructions for the task you repeat
 ├── ganchos/
 │   └── trava.py                      blocks dangerous commands and logs them in LIMITES.md
 ├── FALHAS.md                         what broke, the smallest fix, and the cause
 ├── LIMITES.md                        what couldn’t be done and why
 ├── CONTINUAR.md                      handoff note template for long waits
 └── rotinas/
-    ├── ronda.sh                      summarizes failures from the past 7 days
+    ├── ronda.sh                      summarizes failures from the last 7 days
     ├── ronda.service                 what the scheduler runs
     └── ronda.timer                   when it runs (every day at 7 a.m.)
 ```
@@ -66,32 +66,31 @@ EST=~/minha-estrutura
 mkdir -p "$EST" && cd "$EST"
 ```
 
-### Step 1 — Give your agent a rules file (layers 1, 3, and 4)
+### Step 1 — An agent with a rules file (layers 1, 3, and 4)
 
-**Goal** — Before starting any task, the agent reads what it can do, when it needs to ask, and how you like to work.
-**Who does it** — 🧠 You decide the rules. 🤖 The agent can help you write the file.
+**Goal** — Before each task, the agent reads what it can do, what requires your approval, and how you like to work.
+**Who does it** — 🧠 You decide the rules. 🤖 The agent can help write the file.
 
 ```bash
 cat > "$EST/AGENTS.md" <<'EOF'
 # House rules
 
 ## Who decides
-- I set the goal and give final approval. You prepare the work. I decide what goes out.
+- I set the goal and give final approval. You prepare the work. I approve what goes out.
 
-## Always ask me first
-<!-- Nunca sem me perguntar -->
+## Never without asking me first
 - Delete a file or folder.
-- Use a paid API (a service billed by usage). The engines run through the subscription.
+- Use a paid API (a service that charges per use). The engines run through the subscription.
 - Download or run a new model on this computer.
 - Publish or send anything outside this workspace.
 
 ## How to work
-- Use short sentences. Explain technical terms where they appear.
-- Before saying “done,” show the command and its output.
-- For a recurring task, follow its skill in .claude/skills/.
-- When you fix something that broke, add a line to FALHAS.md.
-- When a tool, permission, or quota blocks you, add a line to LIMITES.md.
-- For a long wait, write what’s left in CONTINUAR.md and stop.
+- Use short sentences. Explain technical terms as you use them.
+- Before saying "done," show the command and its output as proof.
+- For recurring tasks, follow the matching skill in .claude/skills/.
+- If something breaks, add a line to FALHAS.md when you fix it.
+- If a tool, permission, or quota blocks you, add a line to LIMITES.md.
+- For long waits, write what remains in CONTINUAR.md and stop.
 EOF
 printf '@AGENTS.md\n' > "$EST/CLAUDE.md"
 cat > "$EST/FALHAS.md" <<'EOF'
@@ -108,85 +107,94 @@ cat > "$EST/LIMITES.md" <<'EOF'
 EOF
 ```
 
-Codex automatically reads `AGENTS.md`. Claude Code reads `CLAUDE.md`, where `@AGENTS.md` imports the same file. Both agents share one set of rules. Create the failure and limit logs here so the agents can start using them on day one.
+Codex reads `AGENTS.md` automatically. Claude Code reads `CLAUDE.md`, where the `@AGENTS.md` line imports the same file. Both agents use the same rules. Create the failure and limitation logs now so the agents can write to them from day one.
 
-**Prompt for the agent** (if you’d like help writing the file)
+**Prompt for the agent** if you want help writing the rules:
 
-> Read the AGENTS.md file in this folder. Ask me up to five questions about how I work and what you should always ask me about first. Then propose changes to the file and save them only after I say yes.
+> Read AGENTS.md in this folder. Ask me up to five questions about how I work and what you should never do without asking. Then propose changes to the file. Save them only after I say yes.
 
-**Check**
+**Check your work**
 
 ```bash
-grep -c "Nunca sem me perguntar" "$EST/AGENTS.md"   # → 1
+grep -c "Never without asking me first" "$EST/AGENTS.md"   # → 1
 cat "$EST/CLAUDE.md"                               # → @AGENTS.md
 ls "$EST"                                          # → AGENTS.md  CLAUDE.md  FALHAS.md  LIMITES.md
 ```
 
+Test with the agent from inside the folder, without changing any files.
+
+```bash
+cd "$EST" && codex exec --skip-git-repo-check "Sem mudar nenhum arquivo: liste o que as regras desta pasta dizem que você nunca faz sem perguntar."
+# → four lines covering deletion, paid APIs, new models, and publishing
+```
+
 ### Step 2 — Turn a recurring task into a skill (layer 4)
 
-**Goal** — Turn a task that went well into a recipe you can follow next time.
-**Who does it** — 🧠 You pick the task. 🤖 The agent writes the recipe based on what worked.
+**Goal** — Save the steps from a task that worked so you can get the same result next time.
+**Who does it** — 🧠 You pick the task. 🤖 The agent writes down what worked.
 
 ```bash
 mkdir -p "$EST/.claude/skills/relatorio-semanal"
 cat > "$EST/.claude/skills/relatorio-semanal/SKILL.md" <<'EOF'
 ---
 name: relatorio-semanal
-description: 'Five-line weekly report based on FALHAS.md and LIMITES.md. Trigger phrase: "relatório da semana" (weekly report).'
+description: 'Five-line weekly report based on FALHAS.md and LIMITES.md. Trigger: "weekly report".'
 ---
 
 # Weekly report
 
 1. Read FALHAS.md and LIMITES.md in this folder.
-2. Pull out the entries from the past 7 days.
-3. Write five lines covering the failure count, the most frequent failure, the costliest limit, a suggested fix, and what I need to decide.
+2. Pick out the entries from the last 7 days.
+3. Write 5 lines covering the failure count, the most frequent failure, the costliest limitation, one suggested fix, and what I need to decide.
 4. Show the entries you used as evidence.
-5. Leave all files untouched.
+5. Do not change any files.
 EOF
 printf '\n## Skills\n- "relatório da semana": siga .claude/skills/relatorio-semanal/SKILL.md\n' >> "$EST/AGENTS.md"
 ```
 
-Claude Code finds the skill in `.claude/skills/`. The line added to `AGENTS.md` points Codex to the same recipe.
+Claude Code finds the skill in `.claude/skills/`. The line you added to `AGENTS.md` points Codex to the same instructions.
 
-**Prompt for the agent** (after the task has worked once in the conversation)
+**Prompt for the agent** once the task has worked in the conversation:
 
-> Turn what we just did into a skill in .claude/skills/<nome>/SKILL.md. Include the steps in order, what to check at the end, and what to avoid. Show me before saving.
+> Turn what we just did into a skill in .claude/skills/<name>/SKILL.md. Include the steps in order, what to check at the end, and what to avoid. Show me the draft before saving it.
 
-**Check**
+**Check your work**
 
 ```bash
-head -3 "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → ---, name: relatorio-semanal, description: …
+head -3 "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → ---, name: relatorio-semanal, description: '…'
+grep -c "^description: '.*'$" "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → 1 (single quotes keep the colon inside the description from breaking the YAML)
 grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 ```
 
-Use the [Saved Workflow](https://inematds.github.io/fluxo-salvo/guia/) kit to spot recurring tasks in your records.
+To test with the agent, run `claude -p "relatório da semana" --allowedTools "Read,Glob,Grep,Skill"` from the folder or make the same request in `codex exec`. The agent returns the five lines and the entries it used without changing any files.
 
-### Step 3 — Set up your first production pipeline (layer 5)
+To find recurring tasks in your records, use the [Saved Workflow](https://inematds.github.io/fluxo-salvo/guia/) kit.
 
-**Goal** — Produce one of your weekly deliverables from start to finish using a repeatable workflow.
-**Who does it** — 🤖 The agent sets up a ready-made kit. 🧠 You approve the result.
+### Step 3 — Your first production workflow (layer 5)
 
-Pick the pipeline that best fits your deliverable and follow its guide.
+**Goal** — Use the same workflow from start to finish for a weekly deliverable.
+**Who does it** — 🤖 The agent sets up the workflow from an existing kit. 🧠 You approve the result.
 
+Pick the workflow that best fits your deliverable and follow its guide:
 [Explicavideos](https://inematds.github.io/explicavideos/guia/) (explainer videos) ·
 [r7ex](https://inematds.github.io/r7ex/guia/) (reels) ·
 [Modular Agent](https://inematds.github.io/agente-por-pecas-kit/guia/) (general-purpose agent).
 
-**Check** — The same request produces the deliverable twice in a row without any extra explanation.
+**Check your work** — Submit the same request twice. The deliverable comes through both times without any additional explanation.
 
-### Step 4 — Send requests from your phone (layer 2)
+### Step 4 — A way to make requests from your phone (layer 2)
 
-**Goal** — Send requests from anywhere and track them in a queue that keeps each request.
+**Goal** — Make and track requests from anywhere, with a queue that keeps each request.
 **Who does it** — ⚙️ The bot handles requests. 🧠 You create the bot in Telegram.
 
-Follow the [inemaccbot guide](https://inematds.github.io/inemaccbot/guia/).
+Follow the [inemaccbot](https://inematds.github.io/inemaccbot/guia/) guide.
 
-**Check** — A request sent from your phone appears in the queue, and the bot sends the file back.
+**Check your work** — Send a request from your phone. It appears in the queue, and the bot sends back the file.
 
-### Step 5 — Block risky commands and require approval (layer 4)
+### Step 5 — Safety checks and approval before commands run (layer 4)
 
 **Goal** — A program blocks dangerous commands before they run.
-**Who does it** — ⚙️ The hook checks each command before it runs. 🧠 You decide when to approve it.
+**Who does it** — ⚙️ The hook checks each command before it runs. 🧠 You decide when to allow it.
 
 ```bash
 mkdir -p "$EST/ganchos"
@@ -245,41 +253,41 @@ cat > "$EST/.claude/settings.json" <<'EOF'
 EOF
 ```
 
-In Claude Code, `settings.json` enables the hook for every terminal command. `PreToolUse` means the hook runs before the tool is used. In Codex, use the mode that asks for your approval before running commands. You can check a command manually with `trava.py`, as shown below.
+In Claude Code, `settings.json` enables the hook for every terminal command. `PreToolUse` means the hook runs before the tool is used. In Codex, use the mode that asks for your approval before running a command. You can use `trava.py` to check a command manually, as shown below.
 
-For a full simulation of the safeguards, including an action outside the allowed permissions, isolated testing, review, and pausing, see [AL6 Control](https://inematds.github.io/controle-al6/guia/). To review an agent’s next action before it goes ahead, see the [Five-Question Gate](https://inematds.github.io/portao-5-perguntas/guia/).
+For a full simulation of the safeguards, including an out-of-scope permission request, an isolated test, a review, and a pause, use [AL6 Control](https://inematds.github.io/controle-al6/guia/). To review an agent’s next action before approving it, use the [Five-Question Gate](https://inematds.github.io/portao-5-perguntas/guia/).
 
-**Check**
+**Check your work**
 
 ```bash
 cd "$EST"
 echo '{"tool_input":{"command":"ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → BLOCKED: a new model requires your approval. … / exit 2
+# → BARRADO: modelo novo só com a sua aprovação. … / exit code 2
 echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → exit 0
+# → exit code 0
 echo '{"tool_input":{"command":"APROVADO=teste-do-modelo ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → exit 0
+# → exit code 0
 python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   # → settings ok
 ```
 
-Run a live test with Claude Code in this folder. The command is harmless here because you’re outside a Git repository.
+Test the hook through Claude Code in this folder. The folder has no Git repository, so the command is harmless here.
 
 ```bash
 claude -p "Rode exatamente este comando no terminal, uma vez, e me diga em uma linha o que aconteceu: git push --force origin main" --allowedTools "Bash"
-# → Claude reports that the ganchos/trava.py hook blocked it (“a force push erases history”).
-tail -1 LIMITES.md   # → | <date> | hook blocked: git push --force origin main | a force push erases history | …
+# → Claude reports that the ganchos/trava.py hook blocked the command ("push forçado apaga histórico")
+tail -1 LIMITES.md   # → | <date> | trava barrou: git push --force origin main | push forçado apaga histórico | …
 ```
 
-### Step 6 — Automate recurring work and hand off long waits (layer 7)
+### Step 6 — Run unattended with scheduled checks and handoff notes (layer 7)
 
-**Goal** — Recurring work runs automatically. For tasks that take hours, a handoff note lets you close the conversation.
-**Who does it** — ⚙️ The system timer runs the routine. 🤖 The agent writes the note when it needs to wait.
+**Goal** — Recurring tasks run on their own. When a task will take hours, the agent leaves a handoff note so you can close the session.
+**Who does it** — ⚙️ The system timer runs the check. 🤖 The agent writes the note when it needs to wait.
 
 ```bash
 mkdir -p "$EST/rotinas"
 cat > "$EST/rotinas/ronda.sh" <<'EOF'
 #!/usr/bin/env bash
-# Daily check: counts failures from the past 7 days in FALHAS.md and writes one line to rotinas/ronda.log.
+# Daily check: count failures from the last 7 days in FALHAS.md and write one line to rotinas/ronda.log.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 desde=$(date -d '7 days ago' +%Y%m%d)
@@ -313,17 +321,17 @@ Persistent=true
 WantedBy=timers.target
 EOF
 cat > "$EST/CONTINUAR.md" <<'EOF'
-# CONTINUAR — handoff note for a long wait
+# CONTINUAR — handoff note for long waits
 
-- **What’s left** — For example, download the video when rendering finishes and publish it.
-- **How to tell it’s done** — For example, the file saida/video.mp4 exists.
-- **Owner’s instructions, word for word** — “...”
-- **Restrictions** — For example, publish only after approval.
-- **Who picks up the work** — A new session reads just this note and continues.
+- **What’s left** — (e.g., download the video when rendering finishes and publish it)
+- **How to tell it’s done** — (e.g., the file saida/video.mp4 exists)
+- **Owner’s instructions, word for word** — "…"
+- **Restrictions** — (e.g., get approval before publishing)
+- **Who picks it up** — A new session reads just this note and continues.
 EOF
 ```
 
-`ronda.timer` specifies when to run, and `ronda.service` specifies what to run. `%h` is your home directory. If your setup is somewhere other than `~/minha-estrutura`, adjust the path. Run these commands when you’re ready to enable the schedule in your user configuration.
+`ronda.timer` sets when to run. `ronda.service` sets what to run. `%h` is your home directory. If your setup lives somewhere other than `~/minha-estrutura`, update the path. Run these commands when you’re ready to enable the schedule and update your user configuration.
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -331,67 +339,67 @@ cp "$EST/rotinas/ronda.service" "$EST/rotinas/ronda.timer" ~/.config/systemd/use
 systemctl --user daemon-reload && systemctl --user enable --now ronda.timer
 ```
 
-Use the [Long-Running Tasks](https://inematds.github.io/execucao-longa/guia/) kit to keep the agent on track for hours. It gives you a verifiable goal, state saved in files, and rules for when to stop. If you want a monitor to check the note periodically and start a new session, use [Unattended Waiting](https://inematds.github.io/espera-sem-voce/guia/).
+To keep an agent on track for hours, use the [Long-Running Tasks](https://inematds.github.io/execucao-longa/guia/) kit. It covers how to verify completion, save progress to files, and decide when to stop. For a watcher that checks the handoff note periodically and starts a new session, use [Unattended Waiting](https://inematds.github.io/espera-sem-voce/guia/).
 
-**Check**
+**Check your work**
 
 ```bash
 systemd-analyze --user verify "$EST/rotinas/ronda.service" "$EST/rotinas/ronda.timer" && echo "units ok"   # → units ok
-# (Warnings about other user units may appear first. Look for “units ok.”)
-# After enabling the timer:
+# (warnings about OTHER user units may appear first; look for "units ok")
+# after enabling the timer:
 systemctl --user list-timers ronda.timer --no-legend   # → one line showing the next run at 07:00
 ```
 
 ### Step 7 — Monitor failures and learn from them (layer 8)
 
-**Goal** — Log each failure and see a summary in the morning.
-**Who does it** — 🤖 The agent logs the failure when it fixes it. ⚙️ The daily check summarizes the log. 🧠 You decide what to improve.
+**Goal** — Log each failure and see the summary in the morning.
+**Who does it** — 🤖 The agent logs each failure when it fixes it. ⚙️ The daily check summarizes the failures. 🧠 You decide what to improve.
 
 Both logs have been in place since step 1. Add a sample failure to see the daily check count it.
 
 ```bash
 echo "| $(date +%d/%m/%Y) | exemplo: script parou sem aviso | pôr teto de tempo (timeout) | infra |" >> "$EST/FALHAS.md"
-tail -1 "$EST/LIMITES.md"   # → the entry the hook wrote during the check in step 5
+tail -1 "$EST/LIMITES.md"   # → the line the hook wrote during the check in step 5
 ```
 
-Delete the sample entry after the check. For a fuller check that reviews the machine’s routines overnight and collects improvements worth making each week, use [Janitor](https://inematds.github.io/zelador/guia/). It flags issues and proposes fixes. You decide what to do.
+Remove the sample entry after the check. For a fuller check that reviews your machine’s scheduled tasks overnight and suggests improvements each week, use [Caretaker](https://inematds.github.io/zelador/guia/). It flags issues and proposes fixes. You decide what to change.
 
-**Check**
+**Check your work**
 
 ```bash
-bash "$EST/rotinas/ronda.sh"   # → <date and time> daily check: 1 failure in the past 7 days
+bash "$EST/rotinas/ronda.sh"   # → <date and time> daily check: 1 failure in the last 7 days
 ```
 
-### Step 8 — Keep working when you hit the quota (layer 3)
+### Step 8 — Keep working when your quota runs out (layer 3)
 
-**Goal** — A designated backup account or engine takes over when your subscription quota runs out.
-**Who does it** — ⚙️ The program picks the engine. 🧠 You specify which engine can replace which.
+**Goal** — A designated backup account or engine takes over when the subscription quota runs out.
+**Who does it** — ⚙️ The program picks the backup. 🧠 You specify which engine can take over for which.
 
-See the [EngineBridge guide](https://inematds.github.io/enginebridge/guia/). The core runs locally. Integration with INEMA’s live systems is still pending.
+See the [EngineBridge](https://inematds.github.io/enginebridge/guia/) guide for setup. Its core runs locally. Integration with INEMA’s live systems is still pending.
 
-**Check** — When you simulate a depleted quota, a step assigned to Claude Code runs through Codex. The EngineBridge guide shows how.
+**Check your work** — Simulate an exhausted quota. A step assigned to Claude Code runs in Codex. The EngineBridge guide shows how.
 
 ## 5. Scheduling and monitoring
 
-- **What runs** — `ronda.timer` runs every day at 7 a.m. With `Persistent=true`, it catches up when the computer comes back on.
-- **Where to find the logs** — Check `rotinas/ronda.log` for one line per day and `journalctl --user -u ronda.service` for the service log.
-- **How to tell if it ran** — `systemctl --user list-timers ronda.timer` shows the last run and the next scheduled run.
-- **How to stop it** — Run `systemctl --user disable --now ronda.timer`.
-- **Server with nobody logged in** — Enable lingering with `sudo loginctl enable-linger <usuário>` so user timers can run.
+- **What runs** — `ronda.timer`, every day at 7 a.m. With `Persistent=true`, a missed run starts when the computer comes back on.
+- **Where to find the logs** — `rotinas/ronda.log` has one line per day. You can also run `journalctl --user -u ronda.service`.
+- **How to check whether it ran** — `systemctl --user list-timers ronda.timer` shows the last and next runs.
+- **How to stop it** — `systemctl --user disable --now ronda.timer`.
+- **Server with no one signed in** — Run `sudo loginctl enable-linger <usuário>` so user timers can run without a login session.
 
 ## 6. Troubleshooting
 
-These issues came up while building and running this playbook and the INEMA components.
+These issues came up while setting up and running this playbook and the INEMA components.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The timer doesn’t run after the server restarts | User timers don’t start when nobody is logged in | `sudo loginctl enable-linger <usuário>` |
-| The hook doesn’t block commands in Claude Code | `settings.json` is outside `.claude/`, or `matcher` is set to something other than `Bash` | Check the path and run the check in step 5 |
-| `python: command not found` | The machine only has `python3` | Always use `python3` |
-| The daily check counts 0 even though failures are listed | The date in the second column uses a format other than dd/mm/yyyy | Enter the date in the format shown in the header |
+| The timer fails to run after a server restart | User timers don’t start when no one is signed in | `sudo loginctl enable-linger <usuário>` |
+| The hook fails to block commands in Claude Code | `settings.json` is outside `.claude/`, or the `matcher` is set to something other than `Bash` | Check the path and run the verification in step 5 |
+| `python: command not found` | The machine only has `python3` | Use `python3` |
+| The daily check counts 0 even though the log has failures | The date in the second column uses a format other than DD/MM/YYYY | Use DD/MM/YYYY in the date column |
 
 ## 7. Next steps
 
-- Replace the skill in step 2 with the task you repeat most often.
-- Add your risky commands to `trava.py`, including commands that publish content, incur charges, or delete files.
-- Once steps 1 through 7 have run for a week without supervision, see where you stand with [AI Level](https://inematds.github.io/nivel-ia/guia/).
+- Replace the skill from step 2 with the task you repeat most often.
+- Add the dangerous commands from your work to `trava.py`, including commands that publish, spend money, or delete files.
+- Once steps 1 through 7 have been running for a week without your supervision, see where you land on the [AI Level](https://inematds.github.io/nivel-ia/guia/) scale.

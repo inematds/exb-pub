@@ -1,6 +1,6 @@
 # Estructura INEMA — la IA que trabaja todos los días, vista desde adentro
 
-[![Estructura INEMA: así se ve por dentro](guia/assets/banner.jpg)](https://inematds.github.io/exb-pub/guia/es/)
+[![Estructura INEMA: así se ve por dentro](guia/assets/banner-es.jpg)](https://inematds.github.io/exb-pub/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

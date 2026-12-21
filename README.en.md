@@ -1,6 +1,6 @@
 # INEMA Setup — inside the AI system that works every day
 
-[![INEMA Setup: a look inside](guia/assets/banner.jpg)](https://inematds.github.io/exb-pub/guia/en/)
+[![INEMA Setup: a look inside](guia/assets/banner-en.jpg)](https://inematds.github.io/exb-pub/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

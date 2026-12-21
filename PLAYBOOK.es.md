@@ -1,44 +1,44 @@
-# Playbook — arma tu estructura mínima, desde la carpeta vacía hasta el primer día en marcha
+# Playbook — arma tu estructura mínima, desde una carpeta vacía hasta el primer día de funcionamiento
 
-**🇪🇸 Español** · [Guía](https://inematds.github.io/exb-pub/guia/es/) · [README](README.es.md)
+**🌎 Español** · [Guía](https://inematds.github.io/exb-pub/guia/es/) · [README](README.es.md)
 
-Este es el «Playbook» de las tres visiones de INEMA. El **Roadmap** (para entender) está en la [guía](https://inematds.github.io/exb-pub/guia/es/). El **Kit** reúne las piezas, cada una en su propio repositorio. La tabla está al final del [README](README.es.md).
+Este es el «Playbook» de las tres visiones de INEMA. El **Roadmap** (para entender) está en la [guía](https://inematds.github.io/exb-pub/guia/es/). El **Kit** reúne las piezas, cada una en su repositorio (consulta la tabla al final del [README](README.es.md)).
 
 ## 1. Lo que vas a construir
 
-Una carpeta `minha-estrutura` con la base de las capas 1, 4, 7 y 8 de la guía. Funciona con Claude Code y Codex:
+Una carpeta `minha-estrutura` con la base de las capas 1, 4, 7 y 8 de la guía. Funciona con Claude Code y con Codex e incluye lo siguiente:
 
 - un **archivo de reglas** que ambos agentes leen antes de actuar (paso 1);
-- una **skill**, la receta de una tarea que repites (paso 2);
-- un **bloqueo técnico**: un hook que bloquea los comandos peligrosos antes de ejecutarlos y registra el caso (paso 5);
+- una **skill**, la receta para una tarea que repites (paso 2);
+- un **bloqueo técnico**, con un hook que detiene comandos peligrosos antes de ejecutarlos y registra el caso (paso 5);
 - los **registros de fallas y límites** y una **ronda diaria** programada que resume lo que falló (pasos 6 y 7);
-- la **nota** para las esperas largas, para que una sesión nueva retome el trabajo donde quedó la anterior.
+- la **nota** para esperas largas, que permite que una sesión nueva retome el trabajo donde quedó.
 
-Las piezas más grandes (la línea de producción, el bot para el celular y el cambio de motor) ya vienen listas en los kits de INEMA. Los pasos 3, 4 y 8 te llevan a ellos.
+Las piezas grandes (línea de producción, bot para el celular y cambio de motor) ya están listas en los kits de INEMA. Los pasos 3, 4 y 8 te indican dónde encontrarlas.
 
 ```
  tú ──► AGENTS.md (reglas) ──► agente (Claude Code o Codex)
                                   │
-      skill de la tarea ◄─────────┤ lee antes de actuar
-      hook trava.py ◄─────────────┤ revisa cada comando ──► BLOQUEADO → LIMITES.md
+       skill de la tarea ◄────────┤ lee antes de actuar
+          hook trava.py ◄────────┤ revisa cada comando ──► BARRADO → LIMITES.md
                                   ▼
-                          trabajo hecho ──► ¿falló? ──► FALHAS.md
-                                                            │
-                   temporizador diario ──► ronda.sh ──► ronda.log (resumen de la mañana)
+                         trabajo realizado ──► ¿falló? ──► FALHAS.md
+                                                               │
+                temporizador diario ──► ronda.sh ──► ronda.log (resumen de la mañana)
 ```
 
 ## 2. Antes de empezar
 
-- **Agente:** Claude Code (probado en la versión 2.1.353) o Codex CLI (probado en la versión 0.179.0), con la suscripción que ya pagas. Sin clave de API.
-- **Sistema:** probado en Ubuntu 24.04, con Bash, Python 3.12 y systemd 255 (el planificador de Linux). En Mac y Windows, los pasos 1, 2, 5 y 7 son iguales. La programación del paso 6 cambia.
-- **Costo:** R$ 0 adicionales a la suscripción (verificado el 20/12/2026).
-- **Tiempo:** una tarde para los pasos 1, 2, 5, 6 y 7.
+- **Agente**. Usa Claude Code (versión 2.1.353 probada con la skill y el hook) o Codex CLI (versión 0.179.0 probada con las reglas y la skill), con la suscripción que ya pagas. No necesitas una clave de API.
+- **Sistema**. Se probó en Ubuntu 24.04 con bash, Python 3.12 y systemd 255 (el programador de tareas de Linux). En Mac y Windows, los pasos 1, 2 y 5 se aplican igual. La ronda y la programación (pasos 6 y 7) usan comandos de Linux y requieren ajustes.
+- **Costo**. R$ 0 adicionales a la suscripción (verificado el 20/12/2026).
+- **Tiempo**. Una tarde para los pasos 1, 2, 5, 6 y 7.
 
-## 3. La estructura final
+## 3. El árbol final
 
 ```
 minha-estrutura/
-├── AGENTS.md                         reglas de la casa que lee Codex
+├── AGENTS.md                         reglas de la casa, que Codex lee directamente
 ├── CLAUDE.md                         una línea que indica a Claude Code que lea AGENTS.md
 ├── .claude/
 │   ├── settings.json                 activa el hook de bloqueo en Claude Code
@@ -47,19 +47,19 @@ minha-estrutura/
 ├── ganchos/
 │   └── trava.py                      bloquea comandos peligrosos y los registra en LIMITES.md
 ├── FALHAS.md                         qué falló, la corrección mínima y la causa
-├── LIMITES.md                        qué no se pudo hacer y por qué
+├── LIMITES.md                        qué quedó sin hacer y por qué
 ├── CONTINUAR.md                      nota para esperas largas (plantilla)
 └── rotinas/
     ├── ronda.sh                      resume las fallas de los últimos 7 días
-    ├── ronda.service                 qué ejecuta el planificador
+    ├── ronda.service                 qué ejecuta el programador
     └── ronda.timer                   cuándo lo ejecuta (todos los días a las 7:00)
 ```
 
 ## 4. Pasos
 
-Leyenda: 🧠 tú · ⚙️ script o temporizador · 🤖 Claude Code o Codex.
+**Leyenda** · 🧠 tú · ⚙️ script o temporizador · 🤖 Claude Code o Codex.
 
-Todos los comandos usan la variable `EST`. Defínela una sola vez en la terminal:
+Todos los comandos usan la variable `EST`. Defínela una vez en la terminal.
 
 ```bash
 EST=~/minha-estrutura
@@ -68,29 +68,32 @@ mkdir -p "$EST" && cd "$EST"
 
 ### Paso 1 — Un agente con un archivo de reglas (capas 1, 3 y 4)
 
-**Objetivo:** antes de cada tarea, el agente lee qué puede hacer, qué debe consultarte y cómo prefieres trabajar.
-**Quién lo hace:** 🧠 tú decides las reglas. 🤖 El agente puede escribir el archivo contigo.
+**Objetivo**  
+Antes de cada tarea, el agente lee qué puede hacer, qué requiere tu permiso y cómo prefieres trabajar.
+
+**Quién lo hace**  
+🧠 Tú decides las reglas. 🤖 El agente puede escribir el archivo contigo.
 
 ```bash
 cat > "$EST/AGENTS.md" <<'EOF'
 # Reglas de la casa
 
 ## Quién decide
-- El objetivo y la aprobación final son míos. Tú preparas el trabajo. Yo autorizo lo que se envía o publica.
+- El objetivo y la aprobación final son míos. Tú preparas el trabajo y yo autorizo lo que sale.
 
 ## Nunca sin preguntarme antes
-- Borrar un archivo o una carpeta.
-- Usar una API de pago (un servicio que cobra por uso). Los motores funcionan con la suscripción.
+- Borrar archivos o carpetas.
+- Usar una API de pago (servicio que cobra por uso). Los motores funcionan con la suscripción.
 - Descargar o ejecutar un modelo nuevo en la computadora.
-- Publicar algo o enviarlo fuera del proyecto.
+- Publicar o enviar algo fuera de la sesión.
 
 ## Cómo trabajar
 - Usa frases cortas. Explica cada término técnico cuando lo uses.
-- Antes de decir «listo», muestra la prueba: el comando y su salida.
-- Si la tarea se repite, sigue su skill en .claude/skills/.
-- Si algo falla, escribe una línea en FALHAS.md cuando lo corrijas.
-- Si algo te impide completar la tarea (herramienta, permiso o cuota), escribe una línea en LIMITES.md.
-- Si la espera es larga, anota lo que falta en CONTINUAR.md y detente.
+- Antes de decir «listo», muestra el comando y su salida como prueba.
+- Para una tarea que se repite, sigue su skill en .claude/skills/.
+- Si algo falla, escribe una línea en FALHAS.md al corregirlo.
+- Si una herramienta, un permiso o una cuota te impiden avanzar, escribe una línea en LIMITES.md.
+- Si la espera es larga, escribe en CONTINUAR.md lo que falta y detente.
 EOF
 printf '@AGENTS.md\n' > "$EST/CLAUDE.md"
 cat > "$EST/FALHAS.md" <<'EOF'
@@ -103,88 +106,112 @@ cat > "$EST/LIMITES.md" <<'EOF'
 # LIMITES — o que não deu para fazer (mais recente no topo)
 
 | data | o que tentei | o que barrou | contorno | status |
-|---|---|---|---|
+|---|---|---|---|---|
 EOF
 ```
 
-Codex lee `AGENTS.md` automáticamente. Claude Code lee `CLAUDE.md`, y la línea `@AGENTS.md` le indica que importe ese mismo archivo. Así, ambos usan las mismas reglas. Los registros de fallas y límites se crean aquí porque las reglas indican que se usen desde el primer día.
+Codex lee `AGENTS.md` directamente. Claude Code lee `CLAUDE.md` y la línea `@AGENTS.md` hace que importe el mismo archivo. Así ambos siguen las mismas reglas. Crea aquí los registros de fallas y límites, porque las reglas indican que debes usarlos desde el primer día.
 
-**Prompt para el agente** (si prefieres que escriba el archivo contigo):
+**Prompt para el agente** (si prefieres que escriba el archivo contigo)
 
-> Lee el AGENTS.md de esta carpeta. Hazme hasta cinco preguntas sobre cómo trabajo y qué debes consultarme antes de hacerlo. Después, propón los cambios en el archivo y guárdalos solo cuando te dé mi aprobación.
+> Lee el AGENTS.md de esta carpeta. Hazme hasta cinco preguntas sobre cómo trabajo y qué acciones requieren que me preguntes primero. Luego propón los cambios al archivo. Guárdalos solo si te doy el visto bueno.
 
-**Verificación:**
+**Verificación**
 
 ```bash
-grep -c "Nunca sem me perguntar" "$EST/AGENTS.md"   # → 1
+grep -c "Nunca sin preguntarme antes" "$EST/AGENTS.md"   # → 1
 cat "$EST/CLAUDE.md"                               # → @AGENTS.md
 ls "$EST"                                          # → AGENTS.md  CLAUDE.md  FALHAS.md  LIMITES.md
 ```
 
-### Paso 2 — Convierte lo que repites en una skill (capa 4)
+Prueba con el agente desde la carpeta, sin modificar archivos.
 
-**Objetivo:** convertir una tarea que salió bien en una receta para obtener el mismo resultado la próxima vez.
-**Quién lo hace:** 🧠 tú eliges la tarea. 🤖 El agente escribe la receta a partir de lo que funcionó.
+```bash
+cd "$EST" && codex exec --skip-git-repo-check "Sem mudar nenhum arquivo: liste o que as regras desta pasta dizem que você nunca faz sem perguntar."
+# → las 4 líneas: borrar, API de pago, modelo nuevo, publicar
+```
+
+### Paso 2 — Convierte una tarea repetida en una skill (capa 4)
+
+**Objetivo**  
+Deja una receta para que la tarea salga igual la próxima vez.
+
+**Quién lo hace**  
+🧠 Tú eliges la tarea. 🤖 El agente escribe la receta a partir de lo que funcionó.
 
 ```bash
 mkdir -p "$EST/.claude/skills/relatorio-semanal"
 cat > "$EST/.claude/skills/relatorio-semanal/SKILL.md" <<'EOF'
 ---
 name: relatorio-semanal
-description: Informe semanal en 5 líneas a partir de FALHAS.md y LIMITES.md. Frase de activación: "relatório da semana".
+description: 'Informe semanal en 5 líneas a partir de FALHAS.md y LIMITES.md. Frase de activación: "relatório da semana".'
 ---
 
 # Informe semanal
 
 1. Lee FALHAS.md y LIMITES.md en esta carpeta.
 2. Separa las líneas de los últimos 7 días.
-3. Escribe 5 líneas: cuántas fallas hubo, cuál se repitió más, cuál fue el límite más costoso, qué corrección sugieres y qué me toca decidir.
-4. Muestra las líneas que usaste como evidencia.
+3. Escribe 5 líneas. Incluye cuántas fallas hubo, cuál se repitió más, cuál fue el límite más costoso, qué corrección sugieres y qué tengo que decidir.
+4. Muestra como prueba las líneas que usaste.
 5. No cambies ningún archivo.
 EOF
 printf '\n## Skills\n- "relatório da semana": siga .claude/skills/relatorio-semanal/SKILL.md\n' >> "$EST/AGENTS.md"
 ```
 
-Claude Code encuentra la skill en la carpeta `.claude/skills/`. La línea que agregaste a `AGENTS.md` ayuda a Codex a encontrar la misma receta.
+Claude Code encuentra la skill en `.claude/skills/`. La línea que agregaste a `AGENTS.md` permite que Codex encuentre la misma receta.
 
-**Prompt para el agente** (cuando la tarea ya salió bien una vez en la conversación):
+**Prompt para el agente** (cuando la tarea ya salió bien una vez en la conversación)
 
-> Convierte lo que acabamos de hacer en una skill en .claude/skills/<nome>/SKILL.md. Incluye los pasos en orden, qué revisar al final y qué debes evitar siempre. Muéstramela antes de guardarla.
+> Convierte lo que acabamos de hacer en una skill en .claude/skills/<nome>/SKILL.md. Incluye los pasos en orden, qué verificar al final y qué acciones están prohibidas. Muéstramela antes de guardarla.
 
-**Verificación:**
+**Verificación**
 
 ```bash
-head -3 "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → ---, name: relatorio-semanal, description: …
+head -3 "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → ---, name: relatorio-semanal, description: '…'
+grep -c "^description: '.*'$" "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → 1 (descripción entre comillas simples para que los dos puntos del texto no rompan el YAML)
 grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 ```
 
-Para detectar en tus registros qué tareas repites, usa el kit [Fluxo salvo](https://inematds.github.io/fluxo-salvo/guia/).
+Para probar con el agente, ejecuta `claude -p "relatório da semana" --allowedTools "Read,Glob,Grep,Skill"` en la carpeta o haz el mismo pedido con `codex exec`. Debe devolverte las 5 líneas y las líneas que usó como prueba, sin modificar archivos.
+
+Para encontrar en tus registros las tareas que repites, usa el kit [Flujo guardado](https://inematds.github.io/fluxo-salvo/guia/).
 
 ### Paso 3 — Tu primera línea de producción (capa 5)
 
-**Objetivo:** hacer una entrega de la semana de principio a fin con el mismo proceso.
-**Quién lo hace:** 🤖 el agente la arma a partir de un kit listo. 🧠 Tú apruebas el resultado.
+**Objetivo**  
+Completa una entrega de la semana de principio a fin con el mismo flujo.
 
-Elige la línea que más se parezca a lo que quieres entregar y sigue su guía:
+**Quién lo hace**  
+🤖 El agente arma la línea a partir de un kit listo. 🧠 Tú apruebas el resultado.
+
+Elige la línea que más se parezca a tu entrega y sigue su guía.
 [Explicavideos](https://inematds.github.io/explicavideos/guia/) (video explicativo) ·
 [r7ex](https://inematds.github.io/r7ex/guia/) (reels) ·
-[Agente por peças](https://inematds.github.io/agente-por-pecas-kit/guia/) (agente de uso general).
+[Agente por piezas](https://inematds.github.io/agente-por-pecas-kit/guia/) (agente de uso general).
 
-**Verificación:** obtienes la entrega dos veces seguidas con el mismo pedido, sin tener que explicarlo de nuevo.
+**Verificación**  
+El mismo pedido produce la entrega dos veces seguidas sin que tengas que volver a explicarlo.
 
 ### Paso 4 — Un canal para hacer pedidos desde el celular (capa 2)
 
-**Objetivo:** hacer pedidos desde cualquier lugar y seguir su estado en una cola que conserva cada pedido.
-**Quién lo hace:** ⚙️ el bot se encarga de los pedidos. 🧠 Tú creas el bot en Telegram.
+**Objetivo**  
+Haz pedidos desde cualquier lugar y sigue su avance en una cola que los conserva.
 
-Para montarlo, sigue la guía de [inemaccbot](https://inematds.github.io/inemaccbot/guia/).
+**Quién lo hace**  
+🧠 Tú creas el bot en Telegram. ⚙️ El bot recibe y gestiona los pedidos.
 
-**Verificación:** un pedido que envías desde el celular aparece en la cola y recibes el archivo de vuelta.
+Sigue la guía de [inemaccbot](https://inematds.github.io/inemaccbot/guia/).
+
+**Verificación**  
+Un pedido que envías desde el celular aparece en la cola y recibes el archivo de vuelta.
 
 ### Paso 5 — Bloqueos y aprobación antes de ejecutar (capa 4)
 
-**Objetivo:** un programa bloquea los comandos peligrosos antes de que se ejecuten.
-**Quién lo hace:** ⚙️ el hook revisa cada comando antes de ejecutarlo. 🧠 Tú decides cuándo autorizarlo.
+**Objetivo**  
+Un programa bloquea los comandos peligrosos antes de que se ejecuten.
+
+**Quién lo hace**  
+⚙️ El hook revisa cada comando antes de ejecutarlo. 🧠 Tú decides cuándo autorizarlo.
 
 ```bash
 mkdir -p "$EST/ganchos"
@@ -243,24 +270,24 @@ cat > "$EST/.claude/settings.json" <<'EOF'
 EOF
 ```
 
-En Claude Code, `settings.json` activa el hook para cada comando de terminal (`PreToolUse` significa «antes de usar la herramienta»). En Codex, usa el modo que pide tu aprobación antes de ejecutar un comando. Puedes usar `trava.py` para revisar un comando manualmente, como en la verificación de abajo.
+En Claude Code, `settings.json` activa el hook para cada comando de terminal. `PreToolUse` significa que se ejecuta antes de usar la herramienta. En Codex, usa el modo que te pide aprobación antes de ejecutar comandos. Puedes usar `trava.py` para revisar un comando a mano, como en la verificación de abajo.
 
-Para ver una simulación completa de los bloqueos (permisos fuera del alcance, prueba aislada, revisión y pausa), usa [Controle AL6](https://inematds.github.io/controle-al6/guia/). Para revisar la próxima acción de un agente antes de hacer clic, usa [Portão das 5 perguntas](https://inematds.github.io/portao-5-perguntas/guia/).
+Para ver una simulación completa de los bloqueos, con un permiso fuera del alcance, una prueba aislada, una revisión y una pausa, usa [Control AL6](https://inematds.github.io/controle-al6/guia/). Para revisar la próxima acción de un agente antes del clic, consulta [Las 5 preguntas de aprobación](https://inematds.github.io/portao-5-perguntas/guia/).
 
-**Verificación:**
+**Verificación**
 
 ```bash
 cd "$EST"
 echo '{"tool_input":{"command":"ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → BARRADO: modelo novo só com a sua aprovação. … / saída 2
+# → BARRADO: modelo novo só com a sua aprovação. … / código de salida 2
 echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → saída 0
+# → código de salida 0
 echo '{"tool_input":{"command":"APROVADO=teste-do-modelo ollama pull modelo-novo"}}' | python3 ganchos/trava.py; echo "saída $?"
-# → saída 0
+# → código de salida 0
 python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   # → settings ok
 ```
 
-Haz una prueba real con Claude Code en esta carpeta. El comando es inofensivo porque la carpeta no es un repositorio Git:
+Haz una prueba con Claude Code en esta carpeta. El comando es inofensivo porque la carpeta no es un repositorio git.
 
 ```bash
 claude -p "Rode exatamente este comando no terminal, uma vez, e me diga em uma linha o que aconteceu: git push --force origin main" --allowedTools "Bash"
@@ -268,10 +295,13 @@ claude -p "Rode exatamente este comando no terminal, uma vez, e me diga em uma l
 tail -1 LIMITES.md   # → | <fecha> | trava barrou: git push --force origin main | push forçado apaga histórico | …
 ```
 
-### Paso 6 — Automatiza la ejecución con una rutina programada y una nota para esperas largas (capa 7)
+### Paso 6 — Ejecución automática con una rutina programada y una nota para esperas largas (capa 7)
 
-**Objetivo:** las tareas repetitivas se ejecutan solas. Si una tarea tarda horas, el agente deja una nota y puedes cerrar la conversación.
-**Quién lo hace:** ⚙️ el temporizador del sistema ejecuta la rutina. 🤖 El agente escribe la nota cuando necesita esperar.
+**Objetivo**  
+Las tareas repetitivas se ejecutan solas. Si una tarea tarda horas, una nota permite retomarla en otra sesión.
+
+**Quién lo hace**  
+⚙️ El temporizador del sistema ejecuta la rutina. 🤖 El agente escribe la nota cuando tiene que esperar.
 
 ```bash
 mkdir -p "$EST/rotinas"
@@ -313,15 +343,15 @@ EOF
 cat > "$EST/CONTINUAR.md" <<'EOF'
 # CONTINUAR — nota para esperas largas
 
-- **Qué falta:** (por ejemplo, descargar el video cuando termine el renderizado y publicarlo)
-- **Cómo saber que quedó listo:** (por ejemplo, existe el archivo saida/video.mp4)
-- **Instrucciones del dueño, palabra por palabra:** «…»
-- **Restricciones:** (por ejemplo, no publicar sin aprobación)
-- **Quién retoma el trabajo:** una sesión nueva lee solo esta nota y continúa.
+- **Qué falta** (por ejemplo, descargar el video cuando termine el renderizado y publicarlo).
+- **Cómo verificar que quedó listo** (por ejemplo, comprobar que existe el archivo saida/video.mp4).
+- **Instrucciones del responsable, palabra por palabra**. «…»
+- **Restricciones** (por ejemplo, pedir aprobación antes de publicar).
+- **Quién continúa**. Una sesión nueva lee solo esta nota y retoma el trabajo.
 EOF
 ```
 
-`ronda.timer` indica cuándo se ejecuta la rutina y `ronda.service` indica qué se ejecuta. `%h` representa tu carpeta personal. Si tu estructura está en otra carpeta, ajusta la ruta `~/minha-estrutura`. Cuando quieras activar la programación, ejecuta estos comandos. Cambian la configuración de tu usuario:
+`ronda.timer` indica cuándo ejecutar la rutina y `ronda.service` indica qué ejecutar. `%h` es tu carpeta personal. Si tu estructura está en otra ubicación distinta de `~/minha-estrutura`, ajusta la ruta. Cuando quieras activar la programación, ejecuta estos comandos. Cambian la configuración de tu usuario.
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -329,67 +359,74 @@ cp "$EST/rotinas/ronda.service" "$EST/rotinas/ronda.timer" ~/.config/systemd/use
 systemctl --user daemon-reload && systemctl --user enable --now ronda.timer
 ```
 
-Para que el agente trabaje durante horas con un objetivo verificable, un registro del estado en archivos y reglas para detenerse, usa el kit [Execução longa](https://inematds.github.io/execucao-longa/guia/). Para revisar la nota cada cierto tiempo e iniciar una sesión nueva, usa [Espera sem você](https://inematds.github.io/espera-sem-voce/guia/).
+Para que el agente trabaje durante horas con una forma de verificar que terminó, un registro del estado en archivos y reglas para detenerse, usa el kit [Ejecución larga](https://inematds.github.io/execucao-longa/guia/). Para que un proceso revise la nota cada cierto tiempo e inicie una sesión nueva, usa [Espera sin ti](https://inematds.github.io/espera-sem-voce/guia/).
 
-**Verificación:**
+**Verificación**
 
 ```bash
 systemd-analyze --user verify "$EST/rotinas/ronda.service" "$EST/rotinas/ronda.timer" && echo "units ok"   # → units ok
-# (antes pueden aparecer avisos sobre OTRAS unidades de tu usuario; lo que cuenta es "units ok")
-# Después de activar el temporizador:
+# (pueden aparecer avisos sobre OTRAS unidades de tu usuario; lo que confirma la verificación es "units ok")
+# después de activar la programación:
 systemctl --user list-timers ronda.timer --no-legend   # → una línea con la próxima ejecución a las 07:00
 ```
 
-### Paso 7 — Monitorea y aprende de las fallas (capa 8)
+### Paso 7 — Supervisa las fallas y aprende de ellas (capa 8)
 
-**Objetivo:** cada falla queda registrada en una línea y por la mañana ves el resumen.
-**Quién lo hace:** 🤖 el agente escribe la línea al corregir la falla. ⚙️ La ronda hace el resumen. 🧠 Tú decides qué mejorar.
+**Objetivo**  
+Cada falla queda registrada en una línea. Por la mañana ves el resumen.
 
-Los dos registros existen desde el paso 1. Agrega una falla de ejemplo para comprobar que la ronda la cuenta:
+**Quién lo hace**  
+🤖 El agente escribe la línea al corregir la falla. ⚙️ La ronda prepara el resumen. 🧠 Tú decides qué mejorar.
+
+Los dos registros existen desde el paso 1. Agrega una falla de ejemplo para comprobar que la ronda la cuenta.
 
 ```bash
 echo "| $(date +%d/%m/%Y) | exemplo: script parou sem aviso | pôr teto de tempo (timeout) | infra |" >> "$EST/FALHAS.md"
-tail -1 "$EST/LIMITES.md"   # → la línea que escribió el hook de bloqueo durante la verificación del paso 5
+tail -1 "$EST/LIMITES.md"   # → la línea que escribió el hook durante la verificación del paso 5
 ```
 
-Usa la línea de ejemplo para la verificación y bórrala después. Para una ronda completa que revise las rutinas de la computadora de madrugada y reúna cada semana los puntos que conviene mejorar, usa [Zelador](https://inematds.github.io/zelador/guia/). El kit detecta problemas y propone cambios. Tú decides qué aplicar.
+Borra la línea de ejemplo después de la verificación. Para una ronda completa, usa [Zelador](https://inematds.github.io/zelador/guia/). Revisa las rutinas de la computadora de madrugada y reúne cada semana los problemas y las mejoras que propone. Tú decides qué aplicar.
 
-**Verificación:**
+**Verificación**
 
 ```bash
 bash "$EST/rotinas/ronda.sh"   # → <fecha y hora> ronda: 1 falha(s) nos últimos 7 dias
 ```
 
-### Paso 8 — Sigue trabajando cuando se agote la cuota (capa 3)
+### Paso 8 — Sigue cuando se agote la cuota (capa 3)
 
-**Objetivo:** otra cuenta u otro motor que hayas configurado toma el relevo cuando se agota la cuota de la suscripción.
-**Quién lo hace:** ⚙️ el programa elige. 🧠 Tú configuras qué motor puede sustituir a cuál.
+**Objetivo**  
+Una segunda cuenta o un segundo motor que hayas configurado toma el relevo cuando se agota la cuota de la suscripción.
 
-Para montarlo, consulta [EngineBridge](https://inematds.github.io/enginebridge/guia/). Su núcleo funciona en la computadora. La integración con los sistemas de INEMA sigue pendiente.
+**Quién lo hace**  
+🧠 Tú indicas qué motor puede sustituir a cuál. ⚙️ El programa elige el reemplazo.
 
-**Verificación:** al simular que se agotó la cuota, Codex ejecuta una etapa asignada a Claude Code. La guía de EngineBridge muestra cómo hacerlo.
+Sigue la guía de [EngineBridge](https://inematds.github.io/enginebridge/guia/). Su núcleo funciona en la computadora. La integración con los sistemas de INEMA sigue pendiente.
+
+**Verificación**  
+Una etapa asignada a Claude Code se ejecuta con Codex cuando simulas que la cuota se agotó. La guía de EngineBridge muestra cómo hacerlo.
 
 ## 5. Programación y monitoreo
 
-- **Qué se ejecuta:** `ronda.timer`, todos los días a las 7:00. Si la computadora estaba apagada, `Persistent=true` hace que la tarea se ejecute al encenderla.
-- **Dónde queda el registro:** en `rotinas/ronda.log` (una línea por día) y en la salida de `journalctl --user -u ronda.service`.
-- **Cómo saber si se ejecutó:** `systemctl --user list-timers ronda.timer` muestra la última ejecución y la próxima.
-- **Cómo detenerlo:** `systemctl --user disable --now ronda.timer`.
-- **Servidor sin sesiones abiertas:** los temporizadores del usuario solo se ejecutan si activas `sudo loginctl enable-linger <usuário>`.
+- **Qué se ejecuta**. `ronda.timer`, todos los días a las 7:00. Con `Persistent=true`, la tarea se ejecuta cuando vuelves a encender la computadora si estaba apagada a la hora programada.
+- **Dónde queda el registro**. En `rotinas/ronda.log` (una línea por día) y en la salida de `journalctl --user -u ronda.service`.
+- **Cómo saber si se ejecutó**. `systemctl --user list-timers ronda.timer` muestra la última y la próxima ejecución.
+- **Cómo detenerlo**. Ejecuta `systemctl --user disable --now ronda.timer`.
+- **Servidor sin una sesión iniciada**. Los temporizadores del usuario requieren `sudo loginctl enable-linger <usuário>` para funcionar en ese caso.
 
-## 6. Cuando algo falle
+## 6. Si algo falla
 
-Estos errores aparecieron al montar y ejecutar este playbook y las piezas de INEMA:
+Estos son los errores que aparecieron al armar y ejecutar este playbook y al usar las piezas de INEMA.
 
 | Síntoma | Causa | Corrección |
 |---|---|---|
-| El temporizador no se ejecuta en el servidor después de reiniciarlo | Los temporizadores del usuario no se inician si no hay una sesión abierta | `sudo loginctl enable-linger <usuário>` |
-| El hook no bloquea nada en Claude Code | `settings.json` está fuera de `.claude/` o el `matcher` tiene un valor distinto de `Bash` | Revisa la ruta y haz la verificación del paso 5 |
+| El temporizador no se ejecuta en el servidor después de reiniciar | Los temporizadores del usuario no se inician si nadie ha iniciado sesión | `sudo loginctl enable-linger <usuário>` |
+| El hook no bloquea comandos en Claude Code | `settings.json` está fuera de `.claude/` o `matcher` tiene un valor distinto de `Bash` | Revisa la ruta y haz la verificación del paso 5 |
 | `python: command not found` | La computadora solo tiene `python3` | Usa siempre `python3` |
-| La ronda cuenta 0 aunque haya fallas en la lista | La fecha de la segunda columna no sigue el formato dd/mm/aaaa | Escribe la fecha como indica el encabezado |
+| La ronda cuenta 0 aunque hay fallas en la lista | La fecha de la segunda columna tiene un formato distinto de dd/mm/aaaa | Escribe la fecha en formato dd/mm/aaaa |
 
 ## 7. Próximos pasos
 
 - Sustituye la skill del paso 2 por la tarea que más repites.
 - Agrega a `trava.py` los comandos peligrosos de tu trabajo, como los que publican, hacen pagos o borran archivos.
-- Cuando los pasos 1 a 7 lleven una semana en marcha sin que tengas que supervisarlos, mide tu avance en [Nível de IA](https://inematds.github.io/nivel-ia/guia/).
+- Cuando los pasos 1 a 7 funcionen durante una semana sin que tengas que supervisarlos, mide tu avance con [Nivel de IA](https://inematds.github.io/nivel-ia/guia/).

@@ -29,8 +29,8 @@ As peças grandes (linha de produção, bot no celular, troca de motor) você pe
 
 ## 2. Antes de começar
 
-- **Agente:** Claude Code (testado na 2.1.353) ou Codex CLI (testado na 0.179.0), pela assinatura que você já paga. Sem chave de API.
-- **Sistema:** testado em Ubuntu 24.04, com bash, Python 3.12 e systemd 255 (o agendador do Linux). No Mac e no Windows, os passos 1, 2, 5 e 7 valem iguais; o agendamento do passo 6 muda.
+- **Agente:** Claude Code (testado na 2.1.353: skill e gancho) ou Codex CLI (testado na 0.179.0: regras e skill), pela assinatura que você já paga. Sem chave de API.
+- **Sistema:** testado em Ubuntu 24.04, com bash, Python 3.12 e systemd 255 (o agendador do Linux). No Mac e no Windows, os passos 1, 2 e 5 valem iguais; a ronda e o agendamento (passos 6 e 7) usam comandos do Linux e precisam de ajuste.
 - **Custo:** R$ 0 além da assinatura (conferido em 20/12/2026).
 - **Tempo:** uma tarde para os passos 1, 2, 5, 6 e 7.
 
@@ -121,6 +121,13 @@ cat "$EST/CLAUDE.md"                               # → @AGENTS.md
 ls "$EST"                                          # → AGENTS.md  CLAUDE.md  FALHAS.md  LIMITES.md
 ```
 
+Teste com o agente (dentro da pasta, sem mudar nada):
+
+```bash
+cd "$EST" && codex exec --skip-git-repo-check "Sem mudar nenhum arquivo: liste o que as regras desta pasta dizem que você nunca faz sem perguntar."
+# → as 4 linhas: apagar, API paga, modelo novo, publicar
+```
+
 ### Passo 2 — O que você repete vira skill (camada 4)
 
 **Objetivo:** a tarefa que deu certo vira receita, para sair igual da próxima vez.
@@ -131,7 +138,7 @@ mkdir -p "$EST/.claude/skills/relatorio-semanal"
 cat > "$EST/.claude/skills/relatorio-semanal/SKILL.md" <<'EOF'
 ---
 name: relatorio-semanal
-description: Relatório da semana em 5 linhas a partir de FALHAS.md e LIMITES.md. Gatilho: "relatório da semana".
+description: 'Relatório da semana em 5 linhas a partir de FALHAS.md e LIMITES.md. Gatilho: "relatório da semana".'
 ---
 
 # Relatório semanal
@@ -154,9 +161,12 @@ O Claude Code acha a skill pela pasta `.claude/skills/`. A linha acrescentada no
 **Conferência:**
 
 ```bash
-head -3 "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → ---, name: relatorio-semanal, description: …
+head -3 "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → ---, name: relatorio-semanal, description: '…'
+grep -c "^description: '.*'$" "$EST/.claude/skills/relatorio-semanal/SKILL.md"   # → 1 (descrição entre aspas simples: o ":" do meio não quebra o YAML)
 grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 ```
+
+Teste com o agente: na pasta, `claude -p "relatório da semana" --allowedTools "Read,Glob,Grep,Skill"` (ou o mesmo pedido no `codex exec`) devolve as 5 linhas e as linhas de prova, sem mudar arquivo.
 
 Para achar o que você repete nos seus registros, use o kit [Fluxo salvo](https://inematds.github.io/fluxo-salvo/guia/).
 
