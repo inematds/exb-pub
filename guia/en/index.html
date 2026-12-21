@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INEMA Setup — a look inside the AI that works every day</title>
+<meta name="description" content="See how INEMA runs AI every day. Explore the layers, components, and rules, and follow a prompt through the system. Build your own setup with a free guide for each step.">
+<meta property="og:title" content="INEMA Setup: inside the AI that works every day">
+<meta property="og:description" content="Explore the layers, components, and rules. See what to build at each step. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/exb-pub/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/exb-pub/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/exb-pub/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/exb-pub/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.passos>*,.passo,.passo>*,.questao,.questao>*,.jl-txt>*{min-width:0}
+.q-img{aspect-ratio:3/2;margin:0}
+.lamina{font:700 .75rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.lamina-tab{margin:48px 0 -36px}
+.lamina-box{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.camadas9{list-style:none;padding:0;margin:24px 0 20px;display:flex;flex-direction:column;gap:6px}
+.camadas9 li{display:grid;grid-template-columns:230px 210px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:10px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--azul);background:var(--card)}
+.camadas9 li.c-voce{border-left-color:var(--fill)}
+.camadas9 b{font:800 1rem Sora,sans-serif;display:flex;gap:10px;align-items:baseline}
+.camadas9 b i{font-style:normal;color:var(--amb-t);min-width:1.1em}
+.camadas9 em{font-style:normal;font-size:.86rem;color:var(--mut)}
+.camadas9 span{font-size:.9rem}
+.tv-ped,.tv-seta,.tv-bar,.tv-ok,.tv-reg{margin:0 0 8px;font-size:.9rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.tv-seta{border:none;background:none;color:var(--mut);font-size:.82rem;padding:2px 12px}
+.tv-bar{font:800 .86rem Sora,sans-serif;color:var(--bad);border-color:var(--bad);background:var(--badbg)}
+.tv-ok{border-left:4px solid var(--fill)}
+.tv-reg{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--mut)}
+.regras8{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.regras8 li{font-size:.95rem}
+.escada4{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column-reverse;gap:6px}
+.escada4 li{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.9rem}
+.escada4 li:nth-child(1){margin-right:36%}.escada4 li:nth-child(2){margin-right:24%;margin-left:12%}.escada4 li:nth-child(3){margin-right:12%;margin-left:24%}.escada4 li:nth-child(4){margin-left:36%}
+.escada4 b{font:800 .9rem Sora,sans-serif;color:var(--amb-t);margin-right:6px}
+.escada4 em{display:block;font-style:normal;font-size:.75rem;color:var(--mut)}
+.escada4 li.cur{border-color:var(--fill)}
+.ciclo{display:flex;flex-wrap:wrap;gap:6px}
+.ciclo span{font:600 .78rem Inter,sans-serif;padding:6px 10px;border-radius:999px;border:1px solid var(--dash)}
+.ciclo span:not(:last-child):not(.fica)::after{content:" →";color:var(--mut)}
+.ciclo .fica{border-color:var(--ok);color:var(--ok)}
+.ciclo .volta{border-color:var(--bad);color:var(--bad)}
+.degraus{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.trilha8{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.trilha8 li{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:600 .84rem Inter,sans-serif}
+.trilha8 i{font-style:normal;flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--dash);font:800 .8rem Sora,sans-serif}
+.trilha8 li.on i{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+.trilha8 li.cur{border-color:var(--fill)}
+.monte8{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.monte8 li{font-size:.95rem}
+@media (max-width:820px){.camadas9 li{grid-template-columns:1fr}.camadas9 em{margin-left:1.6em}.camadas9 span{margin-left:1.6em}}
+@media (max-width:480px){.trilha8{grid-template-columns:1fr}.escada4 li:nth-child(n){margin-left:0;margin-right:0}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧭 INEMA Setup</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#visao">Overview</a><a href="#jeitos">Build your own</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">INEMA Setup</span> <span class="esp">Inside the AI that works every day</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">INEMA shows its setup.</span> <span class="l">You see every piece.</span> <span class="l"><em>Build yours step by step.</em></span></span>
+</h1>
+<p class="lead">If you start with an AI agent that does everything on its own, you end up with disconnected pieces that break in the first week. Here, you’ll see the layers and rules and follow a prompt from your phone to publication. You’ll learn what order to build your own setup in, with a free guide for every step.</p>
+</div>
+<figure class="f2"><img alt="INEMA Setup banner showing the layers, pieces, and rules inside the AI setup" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#visao">See the overview</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free. This page and the guides for each piece are open to everyone.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>To get started, all you need is Claude Code or Codex through your subscription.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured on December 20, 2026. In 30 days, 208 videos were uploaded to YouTube across 16 channels.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Humanoid robot with a black visor in front of a server rack with its lights on" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want the AI to work every day in a system you own, even when you have no questions for it.</strong> This page shows the system INEMA uses today and covers three things.</p>
+<ul class="tres-j">
+<li>An overview of the nine layers, from the person in charge to the machine.</li>
+<li>How a prompt goes from your phone to publication, including where you give your approval.</li>
+<li>The rules that hold it all together and eight steps to build your own system, each with a guide anyone can access.</li>
+</ul>
+<p class="mut">You can start by reading. To build your own system, use Claude Code or Codex with the subscription you already pay for. Both are AI agents that work on your computer.</p>
+</div>
+
+<div class="lamina-box" id="visao">
+<p class="lamina">INEMA · Overview · 01 / 07</p>
+<h2>Nine layers, from the person in charge to the machine</h2>
+<p class="sub">Each layer solves a problem. The top layers take in and organize the work. The middle layers produce it. The bottom layers keep the system running and learning. To get started, you only need layers 1, 3, and 4.</p>
+<ol class="camadas9">
+<li class="c-voce"><b><i>1</i>You</b><em>purpose, goals, limits</em><span>set the goal · approve what goes out · decide what’s risky</span></li>
+<li><b><i>2</i>Channels</b><em>where the prompt comes in</em><span>Telegram bot · Jarvis dashboard · terminal</span></li>
+<li><b><i>3</i>AI engines</b><em>what thinks and acts</em><span>Claude Code · Codex · models on your own server, only with approval</span></li>
+<li><b><i>4</i>Rules and knowledge</b><em>what the AI reads before it acts</em><span>rules file · skills (recipes) · design kit · automatic safeguards</span></li>
+<li><b><i>5</i>Production lines</b><em>tools that make the content</em><span>reels · explainer videos · voice and transcription · guides and courses</span></li>
+<li><b><i>6</i>Publishing</b><em>where the work appears</em><span>YouTube · Spanish-language publishing queue · Telegram · portal and pages · Instagram and TikTok</span></li>
+<li><b><i>7</i>Ongoing operations</b><em>what runs without you</em><span>scheduled tasks · queues · Vigia · long-running tasks</span></li>
+<li><b><i>8</i>Memory and learning</b><em>what the system needs to remember</em><span>memory · log of failures and limits · independent reviewer · handoffs · Zelador · Observador (in development)</span></li>
+<li><b><i>9</i>Infrastructure</b><em>where everything runs</em><span>server with an NVIDIA GPU · VPS · GitHub</span></li>
+</ol>
+<p class="analogia"><b>Like in everyday life:</b> Think of a restaurant. You own it and set the menu. The server brings in the order (channels). The cook (AI engines) follows the recipe (skills) and the house rules. The kitchen has stations (production lines). The dish goes out through the service counter (publishing). The kitchen log records mistakes so the team can avoid repeating them (memory).</p>
+</div>
+</div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Man wearing glasses in a home office, with an open laptop showing code in the background" class="quem-img" height="507" loading="lazy" src="../assets/quem-terminal.jpg" width="760"/>
+<h3>You already use Claude Code or Codex</h3>
+<p>You ask for something and the AI does it. Next time, you have to explain it all again. You want rules and recipes you can reuse so the AI gives you consistent results.</p>
+<p class="usa">Use layers 3 and 4 and steps 1 and 2</p></article>
+<article class="pub"><img alt="Red-haired woman in a home content studio, with a camera on a tripod in the background" class="quem-img" height="507" loading="lazy" src="../assets/quem-conteudo.jpg" width="760"/>
+<h3>You do the same work every week</h3>
+<p>Videos, reports, posts, or customer support. You want a workflow you can start from your phone, with just one approval at the end.</p>
+<p class="usa">Follow the path of a prompt and use steps 3 to 5</p></article>
+<article class="pub"><img alt="Gray-haired man with his arms crossed in an operations room, with monitors showing dashboards in the background" class="quem-img" height="507" loading="lazy" src="../assets/quem-operacao.jpg" width="760"/>
+<h3>You already have automations running</h3>
+<p>They stop when you hit your usage limit. They fail overnight and no one notices. You want them to run on their own, with someone to point out what could improve.</p>
+<p class="usa">Use the rules, the levels, and steps 6 to 8</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner showing how to set up your AI workflow, with six cards outlining the steps" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<p class="lamina">INEMA · A prompt from start to finish · 02 / 07</p>
+<h2>How a prompt goes from your phone to publication</h2>
+<p class="sub">In this real example, you send a reel topic through Telegram. You handle steps 1 and 7. At step 7, you decide whether the reel can go live.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You send the topic</h3></header>
+<div class="quem"><span class="tag">You</span><p>Send the reel topic to the Telegram bot from wherever you are.</p></div>
+<p class="porque"><span>Why</span> You can send the prompt through the app you already use, right from your phone.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The bot adds the prompt to a queue</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>The program saves the queue to a file. If the server restarts, work on the prompt picks up where it left off.</p></div>
+<p class="porque"><span>Why</span> If an outage wipes out the prompt, someone has to remember to send it again.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>The program picks the AI tool</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Each step specifies which AI tool to use, Claude Code or Codex, and which account to use. EngineBridge follows rules to make that choice. It is still being connected to the systems.</p></div>
+<p class="porque"><span>Why</span> Each step has a backup ready if a subscription reaches its usage limit.</p></article>
+<article class="passo">
+<header><span class="n">4</span><h3>The AI reads the rules before it starts</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It reads the rules file, the step-by-step instructions for making the reel, and the design kit. The kit covers colors, fonts, and design choices that were rejected before.</p></div>
+<p class="porque"><span>Why</span> It builds on what already works and avoids repeating mistakes that have been fixed.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>The production workflow makes the video</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It writes the script, generates the voice, avatar, and images, then puts the video together with captions.</p></div>
+<p class="porque"><span>Why</span> Each production workflow runs on its own and follows the same steps, so the results are consistent from day to day.</p>
+</article>
+<article class="passo">
+<header><span class="n">6</span><h3>Another AI agent reviews the video</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>A fresh AI agent reviews the hook and script, then gives the video a score.</p></div>
+<p class="porque"><span>Why</span> The writer may think it reads well. A fresh pair of eyes catches what the writer missed.</p>
+</article>
+<article class="passo">
+<header><span class="n">7</span><h3>You approve the video or ask for changes</h3></header>
+<div class="quem"><span class="tag">You</span><p>You get a preview in the bot. Approve it or say what to change, and the production workflow makes a new version.</p></div>
+<p class="porque"><span>Why</span> The AI prepares the video, and you decide whether it goes live.</p>
+</article>
+<article class="passo">
+<header><span class="n">8</span><h3>The video goes to the right channels</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It publishes the video on the channel for that topic, with a title, description, and thumbnail, or queues it for the Spanish-language channel.</p></div>
+<p class="porque"><span>Why</span> Posting by hand, one channel at a time, eats up time.</p>
+</article>
+<article class="passo">
+<header><span class="n">9</span><h3>Each failure gets a log entry</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>If something goes wrong, it records what happened, the smallest fix, and what caused the problem.</p></div>
+<p class="porque"><span>Why</span> This helps prevent the same mistake from happening again the next week.</p>
+</article>
+<article class="passo">
+<header><span class="n">10</span><h3>Vigia handles long waits</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>If a step takes hours, the AI leaves a note about what still needs to be done. Vigia checks periodically and starts a new AI chat when the step is complete.</p></div>
+<p class="porque"><span>Why</span> You can close the chat while the step runs, and the AI can pick up where it left off.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Build your own</p>
+<h2>The rules, the levels, and the order of the steps</h2>
+<p class="sub">See which rules stay in place, how far the system can go, and where to start. Each component has a public guide linked at the end.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>A safeguard blocks a risky action</span><button data-btn="" type="button">Pause</button></div>
+<p class="tv-ped" data-at="1"><b>The AI tries to</b> download a new model to test it</p>
+<p class="tv-seta" data-at="2">↓ an automatic check reviews the command</p>
+<p class="tv-bar" data-at="3">BLOCKED. A new model requires your approval.</p>
+<p class="tv-ok" data-at="4">The AI stops, tells you which model it wants to use and why, and asks for your approval</p>
+<p class="tv-reg" data-at="5">An entry goes into the limits log</p>
+</div>
+<div class="jl-txt">
+<p class="num">03 / 07 · The rules</p>
+<h3>Eight rules that keep the system on track</h3>
+<p class="bom">The components change every month. These rules stay in place. Copy them first.</p>
+<ol class="regras8">
+<li><b>A fixed subscription cost.</b> The engines run on subscriptions. Pay-per-use API access requires explicit approval for the specific service and purpose.</li>
+<li><b>Built-in safeguards.</b> An automatic check blocks risky actions like downloading a new model, using an API, or deleting something.</li>
+<li><b>Use an independent reviewer.</b> A fresh agent reviews and scores the work without seeing the original agent’s working context.</li>
+<li><b>Log every failure.</b> Record what broke, the smallest fix, and the cause. Record anything you couldn’t do in the limits log.</li>
+<li><b>Write down every step.</b> Each project lists the command for each step from start to finish and says who runs it. That could be you, a program, or an agent.</li>
+<li><b>Use one standard.</b> The same rules and skill apply whether the prompt comes from the terminal, the bot, or another agent.</li>
+<li><b>Publish through git.</b> Git tracks the project’s version history. Save and push your changes, and the site updates automatically.</li>
+<li><b>Keep the conversation moving during long waits.</b> Leave a note with what’s left to do. The Watcher waits at no extra cost, and a new session picks up the work.</li>
+</ol>
+<p class="analogia">Like in everyday life: the rules at a condo. Residents come and go, but the rules stay in place. Even a polite request won’t open the electronic gate.</p>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="9" data-ms="750"><div class="ctl"><span>Climb the levels to reach the improvement cycle</span><button data-btn="" type="button">Pause</button></div>
+<ol class="escada4">
+<li data-at="1"><b>AL3</b> Build <em>established</em></li>
+<li data-at="2"><b>AL4</b> Delegate <em>in use</em></li>
+<li data-at="3"><b>AL5</b> Run on its own <em>expanding</em></li>
+<li data-at="4"><b>AL6</b> Improve with you <em>in research</em></li>
+</ol>
+<div class="ciclo">
+<span data-at="5">You set the goal</span><span data-at="6">The AI acts and measures</span><span data-at="7">It finds and tests an improvement</span><span class="fica" data-at="8">Better? Keep it</span><span class="volta" data-at="9">Worse? Undo it and log it</span>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">04 / 07 · The levels</p>
+<h3>Each autonomy level uses a different part of the system</h3>
+<p class="bom">AL stands for autonomy level. It tells you how much of the work the AI handles. At AL1 and AL2, you get to know the AI and start using it. The system starts at AL3.</p>
+<ul class="degraus">
+<li><b>AL3 · Build</b> with AI engines, rules, skills, and production workflows.</li>
+<li><b>AL4 · Delegate</b> through channels like bots and dashboards. Use queues, approval gates, and an independent reviewer.</li>
+<li><b>AL5 · Run on its own.</b> Use scheduled routines, the Watcher, and long-running tasks. Switch engines when the quota runs out and publish automatically.</li>
+<li><b>AL6 · Improve with you.</b> Log failures and run tests you can undo. The Caretaker spots problems and suggests improvements. You decide what to change. The Observer is still in development.</li>
+</ul>
+<p class="analogia">Like in everyday life: a new driver learns to drive (AL3), then takes the company car on an assigned route (AL4). Next, they drive the route on their own (AL5). They can suggest a better route (AL6), and traffic laws still apply.</p>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="8" data-ms="650"><div class="ctl"><span>Build it step by step</span><button data-btn="" type="button">Pause</button></div>
+<ol class="trilha8">
+<li data-at="1"><i>1</i>Agent with rules</li>
+<li data-at="2"><i>2</i>Skill for a recurring task</li>
+<li data-at="3"><i>3</i>First production workflow</li>
+<li data-at="4"><i>4</i>Channel on your phone</li>
+<li data-at="5"><i>5</i>Safeguards and approval</li>
+<li data-at="6"><i>6</i>Routines and long-running tasks</li>
+<li data-at="7"><i>7</i>Monitor and learn</li>
+<li data-at="8"><i>8</i>Backup engine</li>
+</ol>
+</div>
+<div class="jl-txt">
+<p class="num">05 / 07 · Build your own</p>
+<h3>Build your own in eight steps</h3>
+<p class="bom">Start with the first step. Each step works on its own and sets up the next one.</p>
+<ol class="monte8">
+<li><b>Set up an agent in the terminal with a rules file.</b> Spell out what it can do, what’s off-limits, and how you like to work. See the <a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Modular Agent</a> guide.</li>
+<li><b>Turn a recurring task into a skill.</b> Save the steps that worked so the AI can follow them next time. See the <a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">Saved Workflow</a> guide.</li>
+<li><b>Build your first production workflow.</b> Pick something you deliver every week and automate it from start to finish. See the guides for <a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">Explicavideos</a> · <a href="https://inematds.github.io/r7ex/guia/" target="_blank" rel="noopener">r7ex</a>.</li>
+<li><b>Set up a channel for requests from your phone.</b> A bot with a queue lets you send requests and track progress from anywhere. See the <a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a> guide.</li>
+<li><b>Add safeguards and require approval.</b> The AI prepares the work, and you give the go-ahead. Once those safeguards are in place, let it run on its own. See the guides for <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">AL6 Controls</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">5-Question Approval Gate</a>.</li>
+<li><b>Let the system run on its own.</b> Schedule recurring work. For tasks that take hours, set a goal with a clear way to verify completion. See the guides for <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Long-Running Tasks</a> · <a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Unattended Waiting</a>.</li>
+<li><b>Monitor the system and learn from failures.</b> Keep a failure log and set up an overnight check that reports back in the morning. See the <a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Caretaker</a> guide.</li>
+<li><b>Keep running when the quota runs out.</b> Set up a second account or choose a backup engine to take over. See the <a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a> guide.</li>
+</ol>
+<p class="mut">Check your autonomy level before and after with <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">AI Level</a> · <a href="https://inematds.github.io/visao-al6/guia/" target="_blank" rel="noopener">AL6 Vision</a>.</p>
+<p class="analogia">Like in everyday life: building a house. Start with the foundation, then add the walls and roof. The door goes in before the alarm.</p>
+</div>
+</article>
+</div>
+<p class="lamina lamina-tab">INEMA · The components · 06 / 07</p>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th>Component</th><th>What it does</th><th>Layer</th><th>Public guide</th></tr></thead>
+<tbody>
+<tr><th>Jarvis (openpcbotv3)</th><td>Personal assistant you can access through Telegram or the dashboard, with a queue, memory, and tools</td><td>Channels</td><td><a href="https://inematds.github.io/openpcbotv3/guia/" target="_blank" rel="noopener">openpcbotv3</a></td></tr>
+<tr><th>inemaccbot</th><td>Send video and transcription requests from your phone. The queue picks up where it left off.</td><td>Channels</td><td><a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a></td></tr>
+<tr><th>EngineBridge</th><td>Chooses the engine for each step and switches to the designated backup when the quota runs out. Integration with the other systems is still pending.</td><td>Engines</td><td><a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">enginebridge</a></td></tr>
+<tr><th>Skills</th><td>Reusable instructions the AI follows the same way each time. Saved Workflow finds tasks you do repeatedly.</td><td>Rules and knowledge</td><td><a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">Saved Workflow</a></td></tr>
+<tr><th>INEMA Design</th><td>Colors, fonts, writing style, and a record of choices that were rejected</td><td>Rules and knowledge</td><td><a href="https://inematds.github.io/inema-design/guia/" target="_blank" rel="noopener">inema-design</a></td></tr>
+<tr><th>r7ex · rtex</th><td>Production workflows for vertical reels with an avatar</td><td>Production</td><td><a href="https://inematds.github.io/r7ex/guia/" target="_blank" rel="noopener">r7ex</a> · <a href="https://inematds.github.io/rtex/guia/" target="_blank" rel="noopener">rtex</a></td></tr>
+<tr><th>Explicavideos</th><td>Explainer videos with an avatar, scenes, and captions</td><td>Production</td><td><a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">explicavideos</a></td></tr>
+<tr><th>yt-pubx</th><td>Publishes to YouTube with a title, description, and thumbnail</td><td>Publishing</td><td><a href="https://inematds.github.io/yt-pubx/guia/" target="_blank" rel="noopener">yt-pubx</a></td></tr>
+<tr><th>Long-Running Tasks</th><td>Keeps an agent on track while it works for hours</td><td>Operations</td><td><a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Long-Running Tasks</a></td></tr>
+<tr><th>Watcher</th><td>Waits for a long step to finish, then starts a new session</td><td>Operations</td><td><a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Unattended Waiting</a></td></tr>
+<tr><th>Caretaker</th><td>Runs overnight checks and suggests improvements each week. You decide what to change.</td><td>Learning</td><td><a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Caretaker</a></td></tr>
+<tr><th>Safeguards</th><td>The AI prepares the work, and you approve what gets released</td><td>Rules and knowledge</td><td><a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">AL6 Controls</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">Approval Gate</a></td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Important questions</p>
+<h2>Three questions before you build your own</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Do I need a server with a GPU to get started?</h3>
+<p class="sub">No. Steps 1 through 3 run on the computer you already have with a Claude Code or Codex subscription. You only need a server if you want things to run while your computer is off.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Open laptop on a desk with a small glowing yellow cube beside it" height="507" loading="lazy" src="../assets/q-comeco.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>What INEMA uses today</h3>
+<p>A server with an NVIDIA GPU, virtual private servers (VPS) rented online, and GitHub. The GPU runs models on the server itself. New models require approval because running out of memory can cause crashes.</p>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a restaurant starts on a home stove. It moves to a commercial kitchen when there are too many orders to handle at home.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Won’t the bill skyrocket if the AI runs on its own?</h3>
+<p class="sub">No, as long as the AI runs through your subscription. A subscription costs a flat fee each month. An API charges based on usage, so a task that runs all night can rack up charges without anyone noticing.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What keeps costs under control</h3>
+<ul class="lista sim">
+<li><div><strong>AI through your subscription</strong><span>Claude Code and Codex run on the account you already pay for.</span></div></li>
+<li><div><strong>API use requires approval</strong><span>Approval applies to a specific service and purpose. Having an API key on file doesn’t give you permission to use it.</span></div></li>
+<li><div><strong>Automatic download block</strong><span>It stops commands that would download a new model before they run.</span></div></li>
+</ul>
+</div>
+<figure class="q-img"><img alt="Usage meter with its needle in the green zone" height="507" loading="lazy" src="../assets/q-custo.jpg" width="760"/></figure>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> some internet plans charge a flat rate, while others charge by the megabyte. With a flat rate, your kid can stream all night without running up the bill.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>What if the AI makes a mistake and publishes it on its own?</h3>
+<p class="sub">It only publishes what you approve. An independent reviewer checks the work first. Then it waits for your approval before going live.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Closed parking garage gate with a red light and a car stopped in front of it" height="507" loading="lazy" src="../assets/q-portao.jpg" width="760"/></figure>
+<div class="bloco">
+<h3>Who decides what</h3>
+<ul class="lista">
+<li><div><strong>The AI prepares the content</strong><span>It creates the script, images, video, and post copy.</span></div></li>
+<li><div><strong>The reviewer checks the work</strong><span>A fresh AI agent scores it and flags problems.</span></div></li>
+<li><div><strong>You give the go-ahead</strong><span>You approve the preview or ask for changes.</span></div></li>
+<li><div><strong>The Caretaker suggests improvements</strong><span>It flags what to improve that week without making changes on its own.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> a print shop prints a proof and waits for you to sign off before printing a thousand copies.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you start</p>
+<h2>What you need and what this page doesn’t promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>Claude Code or Codex.</strong><span>These AI agents can read and write files and run programs on your computer. They always ask for your permission. They’re included in the Claude or ChatGPT subscription you already pay for.</span></div></li>
+<li><div><strong>A computer and a dedicated folder.</strong><span>The INEMA setup runs on Linux. Each step’s kit tells you where it was tested.</span></div></li>
+<li><div><strong>A task you do every week.</strong><span>You’ll use it to build your first skill and your first production workflow.</span></div></li>
+</ul>
+<p class="mut">The guides cost R$ 0 (checked on December 20, 2026).</p>
+</div>
+<div class="bloco">
+<h3>What this page doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>To install the entire INEMA setup for you.</strong><span>It shows you how the pieces fit together and what order to tackle them in. Each piece has its own kit and guide.</span></div></li>
+<li><div><strong>That everything is ready.</strong><span>Observador is still in development. We’re still connecting EngineBridge to the systems.</span></div></li>
+<li><div><strong>That you’ll get the same results.</strong><span>The numbers in Measured show what we recorded in the INEMA setup over one day. Your results may vary.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a new folder dedicated to your AI setup.</p></li>
+<li><p>Paste the prompt. The AI asks a few questions about how you use AI today. Then it tells you your level and which step to start with.</p></li>
+<li><p>Say yes to step 1. The AI helps you write a rules file that spells out what it can do, what it can't do, and how you like things done.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. All you need to do is copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the guide at https://inematds.github.io/exb-pub/guia/ and the README and PLAYBOOK in the https://github.com/inematds/exb-pub repository. They show the nine layers of INEMA's AI setup and the eight steps for building your own. Ask me up to five questions about how I use AI today. Then tell me in plain language which level I'm at (AL1 to AL6) and which of the eight steps I should start with. Open the public guide for that step. Wait for me to say yes before installing or changing anything. Once I say yes, do step 1 in this folder. Create a rules file that covers what you can do, what you must ask me before doing (deleting files, using a paid API, or publishing), and how I like the work done. When you're done, show me the file and tell me the next step.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">You can learn how it works right here without installing anything. To learn more about a component, open its guide from the component table.</p></div>
+<div class="bloco"><h3>Where can I download it?</h3><p class="mut">Each component has its own repository. You can get each one directly from its repository. The overview and playbook are at <a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">github.com/inematds/exb-pub</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You'll find the commands and files in the <a href="https://github.com/inematds/exb-pub/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build from scratch, see the <a href="https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Watch the project in action</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<p class="lamina">INEMA · The setup in numbers · 07 / 07</p>
+<h2>How big is the setup? A count from December 20, 2026</h2>
+<div class="numeros">
+<div class="numero"><b>1,385</b><span>projects in the daily project index. Of those, 515 link to a public guide.</span></div>
+<div class="numero"><b>119</b><span>scheduled tasks on the server (system timers).</span></div>
+<div class="numero"><b>156</b><span>skills. In every session, 73 are active and 83 are kept in reserve.</span></div>
+<div class="numero"><b>11% → 61%</b><span>of work led by AI over 90 days, according to the November 2026 AI Level assessment.</span></div>
+<div class="numero"><b>208</b><span>videos uploaded to YouTube in 30 days. Of those, 198 are public and 10 are scheduled.</span></div>
+<div class="numero"><b>16</b><span>YouTube channels with at least one upload in those 30 days.</span></div>
+</div>
+<p class="sub fonte">Sources: the project index, the list of system timers, the skill folders, the YouTube publishing history (November 20 to December 20, 2026), and the AI Level guide. The README lists the commands to run the counts again.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. You say what you want and approve the work. The AI writes the files and runs the commands, always asking for permission first. It helps to know how to open a folder and read what’s inside.</p></details>
+<details><summary>Can I use just Codex or just Claude Code?</summary><p>Yes. INEMA uses both, but every step works with either one. Step 8 adds a backup for when you hit your usage limit.</p></details>
+<details><summary>Are Jarvis, Zelador, and Vigia for sale?</summary><p>No. They’re parts of INEMA. The table of parts links to an open kit and a free guide for each one.</p></details>
+<details><summary>How long does it take to set up?</summary><p>It depends on what you already have. You can finish step 1 in an afternoon. Take the remaining steps one at a time, once the previous step works without you watching over it.</p></details>
+<details><summary>What do AL1 through AL6 mean?</summary><p>They’re levels of autonomy. At AL1, you do the work yourself. By AL5, the AI runs on its own. At AL6, the AI suggests improvements for you to approve. See the full scale in the <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">AI Levels</a> guide.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Which layer is your setup missing today?</h2>
+<p>Read the INEMA Setup guide and the guides for each step for free at inema.club, right in your browser.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="#visao">Overview</a><a href="https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build from scratch (playbook)</a><a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">GitHub repository</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>INEMA Setup · an INEMA guide</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='exb-pub-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
