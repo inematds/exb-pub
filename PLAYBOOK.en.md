@@ -362,7 +362,7 @@ echo "| $(date +%d/%m/%Y) | example: the script stopped without warning | set a 
 tail -1 "$EST/LIMITES.md"   # → the line the hook wrote during the check in step 5
 ```
 
-Remove the sample entry after the check. For a fuller check that reviews your machine’s scheduled tasks overnight and suggests improvements each week, use [Caretaker](https://inematds.github.io/zelador/guia/). It flags issues and proposes fixes. You decide what to change.
+Remove the sample entry after the check. For a fuller check that reviews your machine’s scheduled tasks overnight and suggests improvements each week, use [Zelador (the caretaker)](https://inematds.github.io/zelador/guia/). It flags issues and proposes fixes. You decide what to change.
 
 **Check your work**
 
