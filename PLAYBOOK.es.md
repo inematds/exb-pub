@@ -6,15 +6,15 @@ Este es el «Playbook» de las tres visiones de INEMA. El **Roadmap** (para ente
 
 ## 1. Lo que vas a construir
 
-Una carpeta `minha-estrutura` con la base de las capas 1, 4, 7 y 8 de la guía. Funciona con Claude Code y con Codex e incluye lo siguiente:
+Una carpeta `minha-estrutura` con la base de las capas 1, 4, 7 y 8 de la guía. Funciona con Claude Code y con Codex. Las reglas y las recetas quedan en tus archivos y puedes cambiar de agente. La carpeta incluye lo siguiente:
 
 - un **archivo de reglas** que ambos agentes leen antes de actuar (paso 1);
 - una **skill**, la receta para una tarea que repites (paso 2);
-- un **bloqueo técnico**, con un hook que detiene comandos peligrosos antes de ejecutarlos y registra el caso (paso 5);
+- un **bloqueo técnico**, con un hook que detiene comandos peligrosos antes de ejecutarlos y registra el caso (paso 5). En Claude Code el bloqueo es automático. En Codex, usa el modo que te pide aprobación;
 - los **registros de fallas y límites** y una **ronda diaria** programada que resume lo que falló (pasos 6 y 7);
 - la **nota** para esperas largas, que permite que una sesión nueva retome el trabajo donde quedó.
 
-Las piezas grandes (línea de producción, bot para el celular y cambio de motor) ya están listas en los kits de INEMA. Los pasos 3, 4 y 8 te indican dónde encontrarlas.
+Las piezas grandes (proyectos listos para adaptar, bot para el celular y cambio de motor) ya están listas en los kits de INEMA. Los pasos 3, 4 y 8 te indican dónde encontrarlas.
 
 ```
  tú ──► AGENTS.md (reglas) ──► agente (Claude Code o Codex)
@@ -110,7 +110,7 @@ cat > "$EST/LIMITES.md" <<'EOF'
 EOF
 ```
 
-Codex lee `AGENTS.md` directamente. Claude Code lee `CLAUDE.md` y la línea `@AGENTS.md` hace que importe el mismo archivo. Así ambos siguen las mismas reglas. Crea aquí los registros de fallas y límites, porque las reglas indican que debes usarlos desde el primer día.
+Codex lee `AGENTS.md` directamente. Claude Code lee `CLAUDE.md` y la línea `@AGENTS.md` hace que importe el mismo archivo. Así ambos siguen las mismas reglas. Los registros de fallas y límites se crean aquí, porque las reglas piden escribir en ellos desde el primer día.
 
 **Prompt para el agente** (si prefieres que escriba el archivo contigo)
 
@@ -174,23 +174,33 @@ grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 
 Para probar con el agente, ejecuta `claude -p "informe semanal" --allowedTools "Read,Glob,Grep,Skill"` en la carpeta o haz el mismo pedido con `codex exec`. Debe devolverte las 5 líneas y las líneas que usó como prueba, sin modificar archivos.
 
-Para encontrar en tus registros las tareas que repites, usa el kit [Flujo guardado](https://inematds.github.io/fluxo-salvo/guia/).
+Para encontrar en tus registros las tareas que repites, usa el kit [Flujo guardado](https://inematds.github.io/fluxo-salvo/guia/es/).
 
-### Paso 3 — Tu primera línea de producción (capa 5)
+### Paso 3 — Tu primer proyecto listo para usar (capa 5)
 
 **Objetivo**  
-Completa una entrega de la semana de principio a fin con el mismo flujo.
+Arma tu propio proyecto a partir de un ejemplo que ya funciona.
 
 **Quién lo hace**  
-🤖 El agente arma la línea a partir de un kit listo. 🧠 Tú apruebas el resultado.
+🤖 El agente analiza el ejemplo, lo adapta y lo prueba. 🧠 Tú eliges el ejemplo y apruebas el resultado.
 
-Elige la línea que más se parezca a tu entrega y sigue su guía.
-[Explicavideos](https://inematds.github.io/explicavideos/guia/) (video explicativo) ·
-[r7ex](https://inematds.github.io/r7ex/guia/) (reels) ·
-[Agente por piezas](https://inematds.github.io/agente-por-pecas-kit/guia/) (agente de uso general).
+Este paso se hace con uno de los kits. Elige el ejemplo que más se acerque a lo que necesitas.
+
+[diez soluciones para armar](https://inematds.github.io/exb-kit/guia/es/) ·
+[Explicavideos](https://inematds.github.io/explicavideos/guia/es/) (video explicativo) ·
+[r7ex](https://inematds.github.io/r7ex/guia/es/) (reels) ·
+[Agente por piezas](https://inematds.github.io/agente-por-pecas-kit/guia/es/) (agente de uso general).
+
+Luego pega este pedido en tu IA con la dirección del ejemplo.
+
+```text
+Lee este proyecto: <dirección del repositorio o de la guía>.
+Compáralo con lo que necesito: <una frase>.
+Dime qué sirve tal como está, qué hay que adaptar y qué no sirve. Espera mi aprobación antes de copiar o instalar algo.
+```
 
 **Verificación**  
-El mismo pedido produce la entrega dos veces seguidas sin que tengas que volver a explicarlo.
+El proyecto pasa una prueba que puedes repetir. El mismo pedido produce la segunda entrega sin que tengas que volver a explicarlo.
 
 ### Paso 4 — Un canal para hacer pedidos desde el celular (capa 2)
 
@@ -200,7 +210,7 @@ Haz pedidos desde cualquier lugar y sigue su avance en una cola que los conserva
 **Quién lo hace**  
 🧠 Tú creas el bot en Telegram. ⚙️ El bot recibe y gestiona los pedidos.
 
-Sigue la guía de [inemaccbot](https://inematds.github.io/inemaccbot/guia/).
+Sigue la guía de [inemaccbot](https://inematds.github.io/inemaccbot/guia/es/).
 
 **Verificación**  
 Un pedido que envías desde el celular aparece en la cola y recibes el archivo de vuelta.
@@ -272,18 +282,18 @@ EOF
 
 En Claude Code, `settings.json` activa el hook para cada comando de terminal. `PreToolUse` significa que se ejecuta antes de usar la herramienta. En Codex, usa el modo que te pide aprobación antes de ejecutar comandos. Puedes usar `trava.py` para revisar un comando a mano, como en la verificación de abajo.
 
-Para ver una simulación completa de los bloqueos, con un permiso fuera del alcance, una prueba aislada, una revisión y una pausa, usa [Control AL6](https://inematds.github.io/controle-al6/guia/). Para revisar la próxima acción de un agente antes del clic, consulta [Las 5 preguntas de aprobación](https://inematds.github.io/portao-5-perguntas/guia/).
+Para ver una simulación completa de los bloqueos, con un permiso fuera del alcance, una prueba aislada, una revisión y una pausa, usa [Control AL6](https://inematds.github.io/controle-al6/guia/es/). Para revisar la próxima acción de un agente antes del clic, consulta [Filtro de las 5 preguntas](https://inematds.github.io/portao-5-perguntas/guia/es/).
 
 **Verificación**
 
 ```bash
 cd "$EST"
 echo '{"tool_input":{"command":"ollama pull modelo-nuevo"}}' | python3 ganchos/trava.py; echo "salida $?"
-# → BLOQUEADO: modelo nuevo solo con tu aprobación. … / código de salida 2
+# → BLOQUEADO: modelo nuevo solo con tu aprobación. … / salida 2
 echo '{"tool_input":{"command":"ls -la"}}' | python3 ganchos/trava.py; echo "salida $?"
-# → código de salida 0
+# → salida 0
 echo '{"tool_input":{"command":"APROVADO=prueba-del-modelo ollama pull modelo-nuevo"}}' | python3 ganchos/trava.py; echo "salida $?"
-# → código de salida 0
+# → salida 0
 python3 -m json.tool .claude/settings.json > /dev/null && echo "settings ok"   # → settings ok
 ```
 
@@ -359,7 +369,7 @@ cp "$EST/rotinas/ronda.service" "$EST/rotinas/ronda.timer" ~/.config/systemd/use
 systemctl --user daemon-reload && systemctl --user enable --now ronda.timer
 ```
 
-Para que el agente trabaje durante horas con una forma de verificar que terminó, un registro del estado en archivos y reglas para detenerse, usa el kit [Ejecución larga](https://inematds.github.io/execucao-longa/guia/). Para que un proceso revise la nota cada cierto tiempo e inicie una sesión nueva, usa [Espera sin ti](https://inematds.github.io/espera-sem-voce/guia/).
+Para que el agente trabaje durante horas con una forma de verificar que terminó, un registro del estado en archivos y reglas para detenerse, usa el kit [Ejecución prolongada](https://inematds.github.io/execucao-longa/guia/es/). Para que un proceso revise la nota cada cierto tiempo e inicie una sesión nueva, usa [Espera sin ti](https://inematds.github.io/espera-sem-voce/guia/es/).
 
 **Verificación**
 
@@ -385,7 +395,7 @@ echo "| $(date +%d/%m/%Y) | ejemplo: el script se detuvo sin avisar | poner un l
 tail -1 "$EST/LIMITES.md"   # → la línea que escribió el hook durante la verificación del paso 5
 ```
 
-Borra la línea de ejemplo después de la verificación. Para una ronda completa, usa [Zelador](https://inematds.github.io/zelador/guia/). Revisa las rutinas de la computadora de madrugada y reúne cada semana los problemas y las mejoras que propone. Tú decides qué aplicar.
+Borra la línea de ejemplo después de la verificación. Para una ronda completa, usa [Zelador](https://inematds.github.io/zelador/guia/es/). Revisa las rutinas de la computadora de madrugada y reúne cada semana las mejoras que vale la pena hacer. Señala qué falló y corrige los problemas sencillos en una copia del proyecto, con pruebas y un revisor. Te consulta lo que requiere una decisión tuya.
 
 **Verificación**
 
@@ -401,7 +411,7 @@ Una segunda cuenta o un segundo motor que hayas configurado toma el relevo cuand
 **Quién lo hace**  
 🧠 Tú indicas qué motor puede sustituir a cuál. ⚙️ El programa elige el reemplazo.
 
-Sigue la guía de [EngineBridge](https://inematds.github.io/enginebridge/guia/). Su núcleo funciona en la computadora. La integración con los sistemas de INEMA sigue pendiente.
+Sigue la guía de [EngineBridge](https://inematds.github.io/enginebridge/guia/es/). Su núcleo funciona en la computadora. La integración con los sistemas de INEMA sigue pendiente.
 
 **Verificación**  
 Una etapa asignada a Claude Code se ejecuta con Codex cuando simulas que la cuota se agotó. La guía de EngineBridge muestra cómo hacerlo.
@@ -429,4 +439,4 @@ Estos son los errores que aparecieron al armar y ejecutar este playbook y al usa
 
 - Sustituye la skill del paso 2 por la tarea que más repites.
 - Agrega a `trava.py` los comandos peligrosos de tu trabajo, como los que publican, hacen pagos o borran archivos.
-- Cuando los pasos 1 a 7 funcionen durante una semana sin que tengas que supervisarlos, mide tu avance con [Nivel de IA](https://inematds.github.io/nivel-ia/guia/).
+- Cuando los pasos 1 a 7 funcionen durante una semana sin que tengas que supervisarlos, mide tu nivel con [Nivel de IA](https://inematds.github.io/nivel-ia/guia/es/).

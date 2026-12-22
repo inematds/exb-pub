@@ -1,12 +1,12 @@
-# INEMA Setup — inside the AI system that works every day
+# INEMA Setup — the system that turns ideas into finished projects
 
-[![INEMA Setup: a look inside](guia/assets/banner-en.jpg)](https://inematds.github.io/exb-pub/guia/en/)
+[![INEMA Setup: you set the vision, the system builds](guia/assets/banner-en.jpg)](https://inematds.github.io/exb-pub/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
-This presentation walks through the AI setup INEMA uses every day. It covers nine layers, from the person making decisions down to the machine. It traces a request from phone to publication and explains the eight rules that keep the system running and the levels of autonomy from AL3 to AL6. It’s for anyone who uses Claude Code or Codex, or wants to get started and build their own agent setup. It gives you eight steps in order, each with a public guide. You can read it on its own. To build the setup, all you need is the agent included in your subscription.
+This is the architecture INEMA uses to produce projects. You set the vision, and the system builds, publishes, and promotes what you make. The rules, recipes, and projects live in regular files. The AI is interchangeable. Today, Claude Code and Codex work with the same materials. The guide covers nine layers and follows a real project from idea to promotion. It shows which parts already work with more than one AI and which still depend on a specific one. It’s for anyone who uses Claude Code or Codex, or wants to get started and build their own agent setup. It gives you eight steps in order, each with a public guide. You can read it on its own. To build the setup, all you need is the agent included in your subscription.
 
 **Prompt to paste into your AI (Claude Code or Codex)**
 
@@ -20,60 +20,63 @@ Full guide (landing page, overview, and build steps) **https://inematds.github.i
 
 | View | Where | What it covers |
 |---|---|---|
-| **Roadmap** (understand the setup) | [the guide](https://inematds.github.io/exb-pub/guia/en/) | layers, the path of a request, rules, autonomy levels, and the eight steps |
-| **Playbook** (build from scratch) | [PLAYBOOK.en.md](PLAYBOOK.en.md) | from an empty folder to a minimal setup with rules, a skill, a guardrail, logs, and a scheduled check |
+| **Roadmap** (understand the setup) | [the guide](https://inematds.github.io/exb-pub/guia/en/) | layers, the path of a project, independence from any one AI, rules, autonomy levels, and the 8 steps |
+| **Playbook** (build from scratch) | [PLAYBOOK.en.md](PLAYBOOK.en.md) | from an empty folder to a minimal setup with rules, a skill, a safeguard, logs, and a scheduled check |
 | **Kit** (ready-to-use components) | the table below | each component has its own repository and guide |
 
 ### The components and their public guides
 
 | Step | Component | Layer | Guide |
 |---|---|---|---|
-| 1 | Modular Agent | Engines, Rules | https://inematds.github.io/agente-por-pecas-kit/guia/ |
-| 2 | Saved Workflows (skills) | Rules and Knowledge | https://inematds.github.io/fluxo-salvo/guia/ |
-| 3 | Explicavideos · r7ex · rtex | Production Pipelines | https://inematds.github.io/explicavideos/guia/ · https://inematds.github.io/r7ex/guia/ · https://inematds.github.io/rtex/guia/ |
-| 4 | inemaccbot · Jarvis (openpcbotv3) | Channels | https://inematds.github.io/inemaccbot/guia/ · https://inematds.github.io/openpcbotv3/guia/ |
-| 5 | AL6 Controls · Five-Question Gate | Rules and Knowledge | https://inematds.github.io/controle-al6/guia/ · https://inematds.github.io/portao-5-perguntas/guia/ |
-| 6 | Long-Running Tasks · Unattended Waiting (Vigia) | Continuous Operation | https://inematds.github.io/execucao-longa/guia/ · https://inematds.github.io/espera-sem-voce/guia/ |
-| 7 | Zelador (flags issues and suggests fixes for you to approve) | Memory and Learning | https://inematds.github.io/zelador/guia/ |
-| 8 | EngineBridge (core ready, system integrations pending) | Engines | https://inematds.github.io/enginebridge/guia/ |
-| — | INEMA Design · yt-pubx | Rules · Publishing | https://inematds.github.io/inema-design/guia/ · https://inematds.github.io/yt-pubx/guia/ |
-| before and after | AI Level · AL6 Overview | measure your autonomy level | https://inematds.github.io/nivel-ia/guia/ · https://inematds.github.io/visao-al6/guia/ |
+| 1 | Modular Agent | Engines, Rules | https://inematds.github.io/agente-por-pecas-kit/guia/en/ |
+| 2 | Saved Workflow (skills) | Rules and knowledge | https://inematds.github.io/fluxo-salvo/guia/en/ |
+| 3 | Ten solutions to build (exb-kit) · Explicavideos · r7ex · rtex | Building | https://inematds.github.io/exb-kit/guia/en/ · https://inematds.github.io/explicavideos/guia/en/ · https://inematds.github.io/r7ex/guia/en/ · https://inematds.github.io/rtex/guia/en/ |
+| 4 | inemaccbot · Jarvis (openpcbotv3) | Channels | https://inematds.github.io/inemaccbot/guia/en/ · https://inematds.github.io/openpcbotv3/guia/en/ |
+| 5 | AL6 Controls · Five-Question Gate | Rules and knowledge | https://inematds.github.io/controle-al6/guia/en/ · https://inematds.github.io/portao-5-perguntas/guia/en/ |
+| 6 | Long-Running Tasks · Unattended Waiting (Vigia) | Ongoing operations | https://inematds.github.io/execucao-longa/guia/en/ · https://inematds.github.io/espera-sem-voce/guia/en/ |
+| 7 | Zelador (flags issues, fixes simple ones in a copy, and leaves decisions to you) | Memory and learning | https://inematds.github.io/zelador/guia/en/ |
+| 8 | EngineBridge (core ready, system integrations pending) | Engines | https://inematds.github.io/enginebridge/guia/en/ |
+| — | INEMA Design · yt-pubx | Rules · Delivery and promotion | https://inematds.github.io/inema-design/guia/en/ · https://inematds.github.io/yt-pubx/guia/en/ |
+| before and after | AI Level · AL6 Overview | measure your autonomy level | https://inematds.github.io/nivel-ia/guia/en/ · https://inematds.github.io/visao-al6/guia/en/ |
 
-**Applied to business:** the same framework in seven businesses, with retail tested end to end: [INEMA framework for business](https://inematds.github.io/exb-negocios/guia/en/).
+**Applied to business:** the same setup in seven businesses, with retail tested end to end: [INEMA Setup for business](https://inematds.github.io/exb-negocios/guia/en/).
 
-**Where can I download it?** Each component lives in its own repository. This repository, https://github.com/inematds/exb-pub, contains the guide and the playbook.
+**Where can I download it?** The setup has no installer. Each component lives in its own repository. This repository, https://github.com/inematds/exb-pub, contains the guide and the playbook.
 
 ---
 
 ## Technical setup
 
-The guide is a static page and opens directly in a browser.
+There’s nothing to install in this repository. The guide is a static page.
 
-- **View the guide on your computer.** Open `guia/index.html` in your browser, or run `python3 -m http.server` from the repository root and go to `http://localhost:8000/guia/`.
-- **Build your own minimal setup.** Follow the [PLAYBOOK.en.md](PLAYBOOK.en.md). Tested on December 20, 2026, with Ubuntu 24.04, Python 3.12, systemd 255, Claude Code 2.1.353, and Codex CLI 0.179.0. In Claude Code, the guardrail hook blocked `git push --force` and logged the attempt in `LIMITES.md`.
+- **View the guide on your computer.** Open `guia/en/index.html` in your browser, or run `python3 -m http.server` from the repository root and go to `http://localhost:8000/guia/en/`.
+- **Build your own minimal setup.** Follow the [PLAYBOOK.en.md](PLAYBOOK.en.md). Tested on December 20, 2026, with Ubuntu 24.04, Python 3.12, systemd 255, Claude Code 2.1.353, and Codex CLI 0.179.0. In Claude Code, the safeguard hook blocked `git push --force` and logged the attempt in `LIMITES.md`.
 
 ### Files
 
 | File | Purpose |
 |---|---|
-| `guia/index.html`, `guia/en/`, `guia/es/` | the guide in Portuguese, English, and Spanish (one static page per language) |
+| `index.html` | redirects the short address `inematds.github.io/exb-pub` to the guide |
+| `guia/index.html`, `guia/en/`, `guia/es/` | the guide in Portuguese, English, and Spanish (one page per language, no build step) |
 | `guia/assets/` | banners (one per language), the hero photo, and photos for the profiles and questions |
 | `capa/capa.png` | cover image for the portal catalog |
 | `PLAYBOOK.md` | how to build the minimal setup, from an empty folder to the first day of operation |
 | `README.md`, `README.en.md`, `README.es.md` | this document in all three languages |
 
-### How the guide’s numbers were counted (December 20, 2026)
+### How the guide’s numbers were counted (November 20 to December 20, 2026)
 
 The figures in the “Measured” section come from INEMA’s own setup. To reproduce the counts, use the same machine.
 
 | Figure | Command |
 |---|---|
+| 195 repositories in 30 days, 191 public | `gh repo list inematds --limit 3000 --json createdAt,visibility,isFork`, excluding forks and filtering `createdAt` from November 20 to December 20, 2026 |
+| 5,879 steps in 30 days (3,999 Codex, 1,225 Claude, 655 through an authorized API) | filter lines in the projects’ `ia-execucoes*.jsonl` files by `data` within the period, remove duplicates, and count by `motor` and `tipo`. Terminal conversations are excluded |
+| 7 of the 41 steps ran on both engines | in the same files, count steps with entries for both `claude` and `codex` during the period |
 | 1,385 projects in the index | `sed -n 3p ~/projetos/wifi/projetos.md` (the daily index header shows the total) |
 | 515 with public guide links | `grep -c 'github.io/.*/guia' ~/projetos/wifi/projetos.md` (counts lines with guide links without checking whether the guides are live) |
 | 119 scheduled routines | `systemctl --user list-timers --all --no-legend \| wc -l` |
-| 73 active skills + 83 in reserve | `ls -d ~/.claude/skills/*/ \| wc -l` and `ls -d ~/projetos/skills-reserva/.claude/skills/*/ \| wc -l` |
-| 208 videos in 30 days (198 public, 10 scheduled) across 16 channels | filter lines in `~/.local/share/yt-pubx/historico.jsonl` by `data` from November 20 to December 20, 2026, tally by `privacy.privacyStatus`, and count distinct `canal` values |
-| 11% → 61% in 90 days | sample measurement from the [AI Level](https://inematds.github.io/nivel-ia/guia/) kit (November 2026) |
+| 208 videos in 30 days | count lines in `~/.local/share/yt-pubx/historico.jsonl` with `data` from November 20 to December 20, 2026 |
+| 11% → 61% in 90 days (Nei’s work) | sample measurement from the [AI Level](https://inematds.github.io/nivel-ia/guia/en/) kit (November 2026) |
 
 ## The process from start to finish
 

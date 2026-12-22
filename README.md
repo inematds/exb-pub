@@ -1,12 +1,12 @@
-# Estrutura INEMA — a IA que trabalha todo dia, vista por dentro
+# Estrutura INEMA — o engenho que transforma ideia em projeto pronto
 
-[![Estrutura INEMA: por dentro da estrutura](guia/assets/banner.jpg)](https://inematds.github.io/exb-pub/guia/)
+[![Estrutura INEMA: você dá a visão, o sistema constrói](guia/assets/banner.jpg)](https://inematds.github.io/exb-pub/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
-Esta é a visão geral da estrutura de IA que o INEMA usa todos os dias, no formato de apresentação: nove camadas (de quem decide até a máquina), o caminho de um pedido do celular até a publicação, as oito regras que seguram tudo e os degraus de autonomia AL3 a AL6. Serve para quem já usa o Claude Code ou o Codex, ou quer começar, e quer montar a própria estrutura de agentes. Entrega a ordem para montar a sua, em oito passos, com um guia aberto em cada passo. É só ler; para montar, basta o agente da sua assinatura.
+Esta é a arquitetura que o INEMA usa para produzir projetos: você dá a visão, e o sistema constrói, publica e divulga. As regras, as receitas e os projetos ficam em arquivos comuns, e a IA é uma peça que se troca: hoje o Claude Code e o Codex trabalham em cima do mesmo material. O guia mostra as nove camadas, o caminho de um projeto real da ideia à divulgação, o que já funciona com mais de uma IA e o que ainda não. Serve para quem já usa o Claude Code ou o Codex, ou quer começar, e quer montar a própria estrutura. Entrega a ordem em oito passos, com um guia aberto em cada um. É só ler; para montar, basta o agente da sua assinatura.
 
 **Pedido para colar na sua IA (Claude Code ou Codex):**
 
@@ -20,7 +20,7 @@ Guia completo (landing + visão geral + a ordem de montar): **https://inematds.g
 
 | Visão | Onde | O que traz |
 |---|---|---|
-| **Roadmap** (entender) | [o guia](https://inematds.github.io/exb-pub/guia/) | camadas, caminho de um pedido, regras, degraus, os 8 passos |
+| **Roadmap** (entender) | [o guia](https://inematds.github.io/exb-pub/guia/) | camadas, caminho de um projeto, independência de IA, regras, degraus, os 8 passos |
 | **Playbook** (construir do zero) | [PLAYBOOK.md](PLAYBOOK.md) | da pasta vazia à estrutura mínima: regras, skill, trava, registros, ronda agendada |
 | **Kit** (as peças prontas) | a tabela abaixo | cada peça tem o seu repositório e o seu guia |
 
@@ -30,13 +30,13 @@ Guia completo (landing + visão geral + a ordem de montar): **https://inematds.g
 |---|---|---|---|
 | 1 | Agente por peças | Motores, Regras | https://inematds.github.io/agente-por-pecas-kit/guia/ |
 | 2 | Fluxo salvo (skills) | Regras e saber | https://inematds.github.io/fluxo-salvo/guia/ |
-| 3 | Explicavideos · r7ex · rtex | Linhas de produção | https://inematds.github.io/explicavideos/guia/ · https://inematds.github.io/r7ex/guia/ · https://inematds.github.io/rtex/guia/ |
+| 3 | Dez soluções para montar (exb-kit) · Explicavideos · r7ex · rtex | Construção | https://inematds.github.io/exb-kit/guia/ · https://inematds.github.io/explicavideos/guia/ · https://inematds.github.io/r7ex/guia/ · https://inematds.github.io/rtex/guia/ |
 | 4 | inemaccbot · Jarvis (openpcbotv3) | Canais | https://inematds.github.io/inemaccbot/guia/ · https://inematds.github.io/openpcbotv3/guia/ |
 | 5 | Controle AL6 · Portão das 5 perguntas | Regras e saber | https://inematds.github.io/controle-al6/guia/ · https://inematds.github.io/portao-5-perguntas/guia/ |
 | 6 | Execução longa · Espera sem você (Vigia) | Operação contínua | https://inematds.github.io/execucao-longa/guia/ · https://inematds.github.io/espera-sem-voce/guia/ |
-| 7 | Zelador (aponta e propõe; você decide) | Memória e aprendizado | https://inematds.github.io/zelador/guia/ |
+| 7 | Zelador (aponta, conserta o que é simples numa cópia; o que é decisão vai para você) | Memória e aprendizado | https://inematds.github.io/zelador/guia/ |
 | 8 | EngineBridge (núcleo pronto; ligação aos sistemas pendente) | Motores | https://inematds.github.io/enginebridge/guia/ |
-| — | INEMA Design · yt-pubx | Regras · Publicação | https://inematds.github.io/inema-design/guia/ · https://inematds.github.io/yt-pubx/guia/ |
+| — | INEMA Design · yt-pubx | Regras · Entrega e divulgação | https://inematds.github.io/inema-design/guia/ · https://inematds.github.io/yt-pubx/guia/ |
 | antes e depois | Nível de IA · Visão AL6 | medir o degrau | https://inematds.github.io/nivel-ia/guia/ · https://inematds.github.io/visao-al6/guia/ |
 
 **Aplicado a negócios:** a mesma estrutura em sete negócios, com o Comércio testado de ponta a ponta: [Estrutura INEMA nos negócios](https://inematds.github.io/exb-negocios/guia/).
@@ -56,24 +56,27 @@ Não há nada para instalar neste repositório: o guia é uma página estática.
 
 | Arquivo | Para que serve |
 |---|---|
+| `index.html` | leva o endereço curto `inematds.github.io/exb-pub` para o guia |
 | `guia/index.html`, `guia/en/`, `guia/es/` | o guia em PT, EN e ES (página única, sem build) |
 | `guia/assets/` | banners (um por idioma), foto da hero, fotos dos perfis e das questões |
 | `capa/capa.png` | capa do catálogo (portal) |
 | `PLAYBOOK.md` | construção da estrutura mínima, da pasta vazia ao primeiro dia rodando |
 | `README.md`, `README.en.md`, `README.es.md` | este texto nos três idiomas |
 
-### Como os números do guia foram contados (20/12/2026)
+### Como os números do guia foram contados (20/11 a 20/12/2026)
 
 Os números da seção "Medido" são da estrutura do INEMA, contados na máquina dela. Para recontar, na mesma máquina:
 
 | Número | Comando |
 |---|---|
+| 195 repositórios em 30 dias, 191 públicos | `gh repo list inematds --limit 3000 --json createdAt,visibility,isFork`, sem forks, com `createdAt` de 20/11 a 20/12/2026 |
+| 5.879 etapas em 30 dias (3.999 Codex, 1.225 Claude, 655 por API autorizada) | linhas dos arquivos `ia-execucoes*.jsonl` dos projetos com `data` no período, sem repetição, contadas por `motor` e `tipo`; conversas no terminal não entram |
+| 7 das 41 etapas nos dois motores | nos mesmos arquivos, etapas com registro de `claude` e de `codex` no período |
 | 1.385 projetos no índice | `sed -n 3p ~/projetos/wifi/projetos.md` (o cabeçalho do índice diário traz o total) |
 | 515 com link de guia público | `grep -c 'github.io/.*/guia' ~/projetos/wifi/projetos.md` (conta linhas com link de guia, não guias conferidos no ar) |
 | 119 rotinas agendadas | `systemctl --user list-timers --all --no-legend \| wc -l` |
-| 73 skills ativas + 83 na reserva | `ls -d ~/.claude/skills/*/ \| wc -l` e `ls -d ~/projetos/skills-reserva/.claude/skills/*/ \| wc -l` |
-| 208 vídeos em 30 dias (198 públicos, 10 agendados), 16 canais | linhas de `~/.local/share/yt-pubx/historico.jsonl` com `data` de 20/11 a 20/12/2026; contar `privacy.privacyStatus` e `canal` distintos |
-| 11% → 61% em 90 dias | exemplo de medição do kit [Nível de IA](https://inematds.github.io/nivel-ia/guia/) (novembro de 2026) |
+| 208 vídeos em 30 dias | linhas de `~/.local/share/yt-pubx/historico.jsonl` com `data` de 20/11 a 20/12/2026 |
+| 11% → 61% em 90 dias (trabalho do Nei) | exemplo de medição do kit [Nível de IA](https://inematds.github.io/nivel-ia/guia/) (novembro de 2026) |
 
 ## O processo, do início ao fim
 

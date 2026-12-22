@@ -1,20 +1,20 @@
-# Playbook — build your basic setup, from an empty folder to your first day up and running
+# Playbook — build your minimal setup, from an empty folder to your first day up and running
 
 **🇺🇸 English** · [Guide](https://inematds.github.io/exb-pub/guia/en/) · [README](README.en.md)
 
-This is the Playbook for INEMA’s three views. The **Roadmap** helps you understand the setup and is in the [guide](https://inematds.github.io/exb-pub/guia/en/). The **Kit** contains the components, each in its own repository. See the table at the end of the [README](README.en.md).
+This is the Playbook, one of INEMA’s three views. The **Roadmap** helps you understand the setup and is in the [guide](https://inematds.github.io/exb-pub/guia/en/). The **Kit** contains the components, each in its own repository. See the table at the end of the [README](README.en.md).
 
 ## 1. What you’ll build
 
-A `minha-estrutura` folder with the basics of layers 1, 4, 7, and 8 from the guide. It works with Claude Code and Codex.
+A `minha-estrutura` folder with the basics of layers 1, 4, 7, and 8 from the guide. It works with Claude Code and Codex. You keep the rules and instructions in your own files, so you can switch agents.
 
 - a **rules file** both agents read before acting (step 1);
 - a **skill** with instructions for a task you repeat (step 2);
-- a **safety hook** that blocks dangerous commands before they run and logs the attempt (step 5);
-- **failure and limitation logs** and a scheduled **daily check** that summarizes failures (steps 6 and 7);
+- a **safeguard hook** that blocks dangerous commands before they run and logs the attempt (step 5). The hook runs automatically in Claude Code. In Codex, use the mode that asks for your approval;
+- **failure and limits logs** and a scheduled **daily check** that summarizes failures (steps 6 and 7);
 - a **handoff note** for long waits, so a new session can pick up where the previous one stopped.
 
-The bigger components are ready to use in the INEMA kits. Steps 3, 4, and 8 point you to the production workflow, the mobile bot, and engine switching.
+The bigger components are ready to use in the INEMA kits. Steps 3, 4, and 8 point you to projects you can adapt, the mobile bot, and engine switching.
 
 ```
  you ──► AGENTS.md (rules) ──► agent (Claude Code or Codex)
@@ -31,7 +31,7 @@ The bigger components are ready to use in the INEMA kits. Steps 3, 4, and 8 poin
 
 - **Agent** — Claude Code (skill and hook tested on 2.1.353) or Codex CLI (rules and skill tested on 0.179.0). Use your existing subscription. No API key required.
 - **System** — Tested on Ubuntu 24.04 with bash, Python 3.12, and systemd 255 (the Linux scheduler). On Mac and Windows, steps 1, 2, and 5 are the same. The daily check and scheduling in steps 6 and 7 use Linux commands and need adjustments.
-- **Cost** — R$0 beyond your subscription (checked December 20, 2026).
+- **Cost** — $0 beyond your subscription (checked December 20, 2026).
 - **Time** — One afternoon for steps 1, 2, 5, 6, and 7.
 
 ## 3. The final folder tree
@@ -41,7 +41,7 @@ minha-estrutura/
 ├── AGENTS.md                         house rules that Codex reads
 ├── CLAUDE.md                         one line that tells Claude Code to read AGENTS.md
 ├── .claude/
-│   ├── settings.json                 enables the safety hook in Claude Code
+│   ├── settings.json                 enables the safeguard hook in Claude Code
 │   └── skills/relatorio-semanal/
 │       └── SKILL.md                  instructions for the task you repeat
 ├── ganchos/
@@ -96,7 +96,7 @@ printf '@AGENTS.md\n' > "$EST/CLAUDE.md"
 cat > "$EST/FALHAS.md" <<'EOF'
 # FALHAS — what broke (newest first)
 
-| date | what broke | smallest fix | cause (prompt or infrastructure) |
+| date (DD/MM/YYYY) | what broke | smallest fix | cause (prompt or infrastructure) |
 |---|---|---|---|
 EOF
 cat > "$EST/LIMITES.md" <<'EOF'
@@ -107,7 +107,7 @@ cat > "$EST/LIMITES.md" <<'EOF'
 EOF
 ```
 
-Codex reads `AGENTS.md` automatically. Claude Code reads `CLAUDE.md`, where the `@AGENTS.md` line imports the same file. Both agents use the same rules. Create the failure and limitation logs now so the agents can write to them from day one.
+Codex reads `AGENTS.md` automatically. Claude Code reads `CLAUDE.md`, where the `@AGENTS.md` line imports the same file. Both agents use the same rules. Create the failure and limits logs now so the agents can write to them from day one.
 
 **Prompt for the agent** if you want help writing the rules:
 
@@ -168,30 +168,40 @@ grep -c "relatorio-semanal" "$EST/AGENTS.md"               # → 1
 
 To test with the agent, run `claude -p "weekly report" --allowedTools "Read,Glob,Grep,Skill"` from the folder or make the same request in `codex exec`. The agent returns the five lines and the entries it used without changing any files.
 
-To find recurring tasks in your records, use the [Saved Workflow](https://inematds.github.io/fluxo-salvo/guia/) kit.
+To find recurring tasks in your records, use the [Saved Workflow](https://inematds.github.io/fluxo-salvo/guia/en/) kit.
 
-### Step 3 — Your first production workflow (layer 5)
+### Step 3 — Your first working project (layer 5)
 
-**Goal** — Use the same workflow from start to finish for a weekly deliverable.
-**Who does it** — 🤖 The agent sets up the workflow from an existing kit. 🧠 You approve the result.
+**Goal** — Build your own project from an example that already works.
+**Who does it** — 🤖 The agent reviews, adapts, and tests the example. 🧠 You choose the example and approve the result.
 
-Pick the workflow that best fits your deliverable and follow its guide:
-[Explicavideos](https://inematds.github.io/explicavideos/guia/) (explainer videos) ·
-[r7ex](https://inematds.github.io/r7ex/guia/) (reels) ·
-[Modular Agent](https://inematds.github.io/agente-por-pecas-kit/guia/) (general-purpose agent).
+You won’t build this step here. Start with the example that best fits your needs.
 
-**Check your work** — Submit the same request twice. The deliverable comes through both times without any additional explanation.
+[Ten solutions to build](https://inematds.github.io/exb-kit/guia/en/) ·
+[Explicavideos](https://inematds.github.io/explicavideos/guia/en/) (explainer videos) ·
+[r7ex](https://inematds.github.io/r7ex/guia/en/) (reels) ·
+[Modular Agent](https://inematds.github.io/agente-por-pecas-kit/guia/en/) (general-purpose agent).
+
+Paste this into your AI assistant with the link to the example.
+
+```text
+Review this project: <link to the repository or guide>.
+Compare it with what I need: <one sentence>.
+Tell me what works as is, what needs to be adapted, and what doesn’t fit. Wait for my approval before copying or installing anything.
+```
+
+**Check your work** — The project passes a test you can repeat. Submit the same request again and confirm you get the second deliverable without any additional explanation.
 
 ### Step 4 — A way to make requests from your phone (layer 2)
 
 **Goal** — Make and track requests from anywhere, with a queue that keeps each request.
 **Who does it** — ⚙️ The bot handles requests. 🧠 You create the bot in Telegram.
 
-Follow the [inemaccbot](https://inematds.github.io/inemaccbot/guia/) guide.
+You won’t build this step here either. Follow the [inemaccbot](https://inematds.github.io/inemaccbot/guia/en/) guide.
 
 **Check your work** — Send a request from your phone. It appears in the queue, and the bot sends back the file.
 
-### Step 5 — Safety checks and approval before commands run (layer 4)
+### Step 5 — Safeguards and approval before the AI runs on its own (layer 4)
 
 **Goal** — A program blocks dangerous commands before they run.
 **Who does it** — ⚙️ The hook checks each command before it runs. 🧠 You decide when to allow it.
@@ -255,7 +265,7 @@ EOF
 
 In Claude Code, `settings.json` enables the hook for every terminal command. `PreToolUse` means the hook runs before the tool is used. In Codex, use the mode that asks for your approval before running a command. You can use `trava.py` to check a command manually, as shown below.
 
-For a full simulation of the safeguards, including an out-of-scope permission request, an isolated test, a review, and a pause, use [AL6 Control](https://inematds.github.io/controle-al6/guia/). To review an agent’s next action before approving it, use the [Five-Question Gate](https://inematds.github.io/portao-5-perguntas/guia/).
+For a full simulation of the safeguards, including an out-of-scope permission request, an isolated test, a review, and a pause, use [AL6 Controls](https://inematds.github.io/controle-al6/guia/en/). To review an agent’s next action before approving it, use the [Five-Question Gate](https://inematds.github.io/portao-5-perguntas/guia/en/).
 
 **Check your work**
 
@@ -339,7 +349,7 @@ cp "$EST/rotinas/ronda.service" "$EST/rotinas/ronda.timer" ~/.config/systemd/use
 systemctl --user daemon-reload && systemctl --user enable --now ronda.timer
 ```
 
-To keep an agent on track for hours, use the [Long-Running Tasks](https://inematds.github.io/execucao-longa/guia/) kit. It covers how to verify completion, save progress to files, and decide when to stop. For a watcher that checks the handoff note periodically and starts a new session, use [Unattended Waiting](https://inematds.github.io/espera-sem-voce/guia/).
+To keep an agent on track for hours, use the [Long-Running Tasks](https://inematds.github.io/execucao-longa/guia/en/) kit. It covers how to verify completion, save progress to files, and decide when to stop. For a watcher that checks the handoff note periodically and starts a new session, use [Unattended Waiting](https://inematds.github.io/espera-sem-voce/guia/en/).
 
 **Check your work**
 
@@ -362,7 +372,7 @@ echo "| $(date +%d/%m/%Y) | example: the script stopped without warning | set a 
 tail -1 "$EST/LIMITES.md"   # → the line the hook wrote during the check in step 5
 ```
 
-Remove the sample entry after the check. For a fuller check that reviews your machine’s scheduled tasks overnight and suggests improvements each week, use [Zelador (the caretaker)](https://inematds.github.io/zelador/guia/). It flags issues and proposes fixes. You decide what to change.
+Remove the sample entry after the check. For a fuller check that reviews your machine’s scheduled tasks overnight and summarizes suggested improvements each week, use [Zelador (the caretaker)](https://inematds.github.io/zelador/guia/en/). It flags failures, makes simple fixes in a copy of the project, and runs tests and a review. It brings decisions to you.
 
 **Check your work**
 
@@ -375,7 +385,7 @@ bash "$EST/rotinas/ronda.sh"   # → <date and time> check: 1 failure(s) in the 
 **Goal** — A designated backup account or engine takes over when the subscription quota runs out.
 **Who does it** — ⚙️ The program picks the backup. 🧠 You specify which engine can take over for which.
 
-See the [EngineBridge](https://inematds.github.io/enginebridge/guia/) guide for setup. Its core runs locally. Integration with INEMA’s live systems is still pending.
+See the [EngineBridge](https://inematds.github.io/enginebridge/guia/en/) guide for setup. Its core runs locally. Integration with INEMA’s live systems is still pending.
 
 **Check your work** — Simulate an exhausted quota. A step assigned to Claude Code runs in Codex. The EngineBridge guide shows how.
 
@@ -402,4 +412,4 @@ These issues came up while setting up and running this playbook and the INEMA co
 
 - Replace the skill from step 2 with the task you repeat most often.
 - Add the dangerous commands from your work to `trava.py`, including commands that publish, spend money, or delete files.
-- Once steps 1 through 7 have been running for a week without your supervision, see where you land on the [AI Level](https://inematds.github.io/nivel-ia/guia/) scale.
+- Once steps 1 through 7 have been running for a week without your supervision, see where you land on the [AI Level](https://inematds.github.io/nivel-ia/guia/en/) scale.

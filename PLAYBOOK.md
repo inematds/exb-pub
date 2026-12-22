@@ -6,15 +6,15 @@ Este é o "Playbook" das três visões do INEMA. O **Roadmap** (entender) está 
 
 ## 1. O que você vai construir
 
-Uma pasta `minha-estrutura` com o esqueleto das camadas 1, 4, 7 e 8 do guia, que funciona com o Claude Code e com o Codex:
+Uma pasta `minha-estrutura` com o esqueleto das camadas 1, 4, 7 e 8 do guia, que funciona com o Claude Code e com o Codex. As regras e as receitas ficam em arquivos seus, e o agente pode ser trocado:
 
 - um **arquivo de regras** que os dois agentes leem antes de agir (passo 1);
 - uma **skill**, a receita de uma tarefa que você repete (passo 2);
-- uma **trava técnica**: um gancho que barra comando perigoso antes de rodar e anota o caso (passo 5);
+- uma **trava técnica**: um gancho que barra comando perigoso antes de rodar e anota o caso (passo 5; automática no Claude Code, no Codex vale o modo que pede a sua aprovação);
 - os **registros de falhas e de limites** e uma **ronda diária** agendada que resume o que falhou (passos 6 e 7);
 - o **bilhete** de espera longa, para uma sessão nova continuar de onde a outra parou.
 
-As peças grandes (linha de produção, bot no celular, troca de motor) você pega pronta nos kits do INEMA: os passos 3, 4 e 8 apontam para eles.
+As peças grandes (projetos prontos para adaptar, bot no celular, troca de motor) você pega pronta nos kits do INEMA: os passos 3, 4 e 8 apontam para eles.
 
 ```
  você ──► AGENTS.md (regras) ──► agente (Claude Code ou Codex)
@@ -170,17 +170,26 @@ Teste com o agente: na pasta, `claude -p "relatório da semana" --allowedTools "
 
 Para achar o que você repete nos seus registros, use o kit [Fluxo salvo](https://inematds.github.io/fluxo-salvo/guia/).
 
-### Passo 3 — A sua primeira linha de produção (camada 5)
+### Passo 3 — O seu primeiro projeto pronto (camada 5)
 
-**Objetivo:** uma entrega da semana feita de ponta a ponta pelo mesmo caminho.
-**Quem faz:** 🤖 o agente monta a partir de um kit pronto; 🧠 você aprova o resultado.
+**Objetivo:** um projeto seu, feito a partir de um exemplo que já funciona.
+**Quem faz:** 🤖 o agente analisa o exemplo, adapta e testa; 🧠 você escolhe o exemplo e aprova o resultado.
 
-Este passo não é construído aqui. Escolha a linha mais perto da sua entrega e siga o guia dela:
+Este passo não é construído aqui. Escolha o exemplo mais perto do que você precisa:
+[dez soluções para montar](https://inematds.github.io/exb-kit/guia/) ·
 [Explicavideos](https://inematds.github.io/explicavideos/guia/) (vídeo explicativo) ·
 [r7ex](https://inematds.github.io/r7ex/guia/) (reels) ·
 [Agente por peças](https://inematds.github.io/agente-por-pecas-kit/guia/) (agente de uso geral).
 
-**Conferência:** a entrega sai duas vezes seguidas pelo mesmo pedido, sem você explicar de novo.
+Depois cole na sua IA, com o endereço do exemplo:
+
+```text
+Leia este projeto: <endereço do repositório ou do guia>.
+Compare com o que eu preciso: <uma frase>.
+Diga o que serve como está, o que tem de ser adaptado e o que não serve. Não copie nem instale nada antes do meu sim.
+```
+
+**Conferência:** o projeto passa num teste que você consegue repetir, e a segunda entrega sai pelo mesmo pedido, sem você explicar de novo.
 
 ### Passo 4 — Um canal para pedir pelo celular (camada 2)
 
@@ -362,7 +371,7 @@ echo "| $(date +%d/%m/%Y) | exemplo: script parou sem aviso | pôr teto de tempo
 tail -1 "$EST/LIMITES.md"   # → a linha que a trava escreveu na conferência do passo 5
 ```
 
-A linha de exemplo serve para a conferência; apague-a depois. Para uma ronda completa, que olha as rotinas da máquina de madrugada e junta toda semana o que vale melhorar, use o [Zelador](https://inematds.github.io/zelador/guia/): ele aponta e propõe, quem decide é você.
+A linha de exemplo serve para a conferência; apague-a depois. Para uma ronda completa, que olha as rotinas da máquina de madrugada e junta toda semana o que vale melhorar, use o [Zelador](https://inematds.github.io/zelador/guia/): ele aponta o que falhou, conserta o que é simples numa cópia do projeto (com testes e revisor) e leva a você o que é decisão.
 
 **Conferência:**
 

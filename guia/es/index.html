@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estructura INEMA — así funciona por dentro la IA de todos los días</title>
-<meta name="description" content="Descubre cómo funciona la estructura de IA que INEMA usa todos los días: sus capas, piezas y reglas, y el recorrido de un pedido. Aprende a armar la tuya en orden, con una guía abierta para cada paso.">
-<meta property="og:title" content="Estructura INEMA: así funciona por dentro la IA de todos los días">
-<meta property="og:description" content="Capas, piezas, reglas y los pasos para armar la tuya en orden. Gratis en inema.club.">
+<title>Estructura INEMA — el sistema que convierte una idea en un proyecto listo</title>
+<meta name="description" content="Conoce la arquitectura que usa INEMA para construir, publicar y difundir proyectos con Claude Code y Codex. Puedes cambiar la IA y armar tu propia estructura en ocho pasos.">
+<meta property="og:title" content="Tú das la visión. El sistema construye, publica y difunde.">
+<meta property="og:description" content="Conoce la arquitectura de INEMA por dentro y elige la IA que prefieras. Gratis en inema.club.">
 <meta property="og:image" content="https://inematds.github.io/exb-pub/guia/assets/banner-es.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/exb-pub/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/exb-pub/guia/en/">
@@ -337,6 +337,17 @@
 .frase cite{display:block;margin-top:12px;font:400 .9rem Inter,sans-serif;color:var(--mut);font-style:normal}
 @media (max-width:900px){.cinco{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.cinco{grid-template-columns:1fr}.frase{padding:20px;font-size:1.1rem}}
+.troca{max-width:760px;margin:24px 0}
+.fica-seu,.et{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.fica-seu{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fica-seu li{padding:9px 10px;border-radius:10px;border:1px solid var(--fill);text-align:center;font:700 .84rem Sora,sans-serif}
+.et li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.9rem}
+.et li>span{flex:1 1 130px}
+.et b{font:700 .8rem Sora,sans-serif;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.et .cx{border-color:var(--azul)}.et .cl{border-color:var(--ok)}
+.et li:has(.entra.on) .sai{opacity:.45;text-decoration:line-through}
+.rot{display:none}
+@media (max-width:640px){.tabela-wrap.tab-ind{overflow:visible;background-image:none;padding-top:0}.tabela-wrap.tab-ind::before,.tabela-wrap.tab-ind::after{display:none}.tab-ind table,.tab-ind tbody,.tab-ind tr,.tab-ind th,.tab-ind td{display:block;width:auto;min-width:0}.tab-ind table{min-width:0}.tab-ind thead{display:none}.tab-ind tr{padding:12px 0;border-bottom:1px solid var(--line)}.tab-ind th,.tab-ind td{border:0;padding:3px 14px}.tab-ind .rot{display:inline;color:var(--amb-t)}}
 </style>
 </head>
 <body>
@@ -348,66 +359,64 @@
     <span class="sep" aria-hidden="true">-</span>
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
-  <nav class="menu" aria-label="Secciones"><a href="#visao">Vista general</a><a href="#jeitos">Arma la tuya</a><a href="#semana">En 7 días</a><a href="#importantes">Temas clave</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <nav class="menu" aria-label="Secciones"><a href="#visao">Arquitectura</a><a href="#passos">Proyecto</a><a href="#independencia">Independencia</a><a href="#jeitos">Arma la tuya</a><a href="#comecar">Práctica</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
 </div></div>
 
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Estructura INEMA</span> <span class="esp">La IA que trabaja todos los días, vista por dentro</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">INEMA abre su estructura.</span> <span class="l">La ves pieza por pieza.</span> <span class="l"><em>Arma la tuya en orden.</em></span></span>
+<span class="marcao"><span class="nm">Estructura INEMA</span> <span class="esp">El sistema que convierte una idea en un proyecto listo</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tú das la visión.</span> <span class="l">El sistema construye y difunde.</span> <span class="l"><em>Con la IA que elijas.</em></span></span>
 </h1>
-<p class="lead">Si empiezas por el agente que hace todo solo, terminas con piezas sueltas: sin reglas, sin registro y sin un paso para dar tu visto bueno. Aquí ves las capas, las reglas y el recorrido de un pedido desde el celular hasta la publicación. También tienes el orden para armar tu propia estructura, con una guía abierta para cada paso.</p>
+<p class="lead">INEMA creó 195 proyectos en GitHub en 30 días. GitHub es el sitio donde se guardan el código y las páginas. Guardamos las reglas, las recetas y los proyectos en nuestros propios archivos. Claude Code y Codex ya trabajan con ellos. Aquí puedes ver cómo funciona la estructura por dentro y en qué orden armar la tuya.</p>
 </div>
-<figure class="f2"><img alt="Banner de Estructura INEMA: la estructura de IA por dentro, con capas, piezas y reglas" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Banner de Estructura INEMA: vista interna de un sistema con un módulo de IA que puedes cambiar" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
 <a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
 <a class="btn ghost" href="#visao">Ver la vista general</a>
 </div>
 <ul class="fatos">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Esta página y las guías de cada pieza son de acceso abierto.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Esta página y las guías de cada pieza son de libre acceso.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para empezar, solo necesitas Claude Code o Codex con tu suscripción.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido el 20 de diciembre de 2026: 208 videos subidos a YouTube en 30 días, en 16 canales.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Usamos dos motores de IA a diario. En 30 días, completamos 3.999 etapas de trabajo con Codex y 1.225 con Claude, mediante la suscripción.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Robot humanoide con visor negro frente a un rack de servidores con las luces encendidas" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Robot humanoide con visor negro frente a un gabinete de servidores con luces encendidas" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
 
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">En una frase</p>
-<p class="frase"><strong>Quieres que la IA trabaje todos los días con una estructura propia, más allá de responder a tus preguntas.</strong> Esta página muestra la estructura que usa hoy el INEMA e incluye:</p>
+<p class="frase"><strong>Quieres crear mucho más sin depender de una sola empresa de IA.</strong> Esta página muestra el sistema que usa INEMA para lograrlo:</p>
 <ul class="tres-j">
-<li>la visión general: nueve capas, desde quien decide hasta la máquina;</li>
-<li>el recorrido de un pedido, desde el celular hasta la publicación, con los puntos donde das tu aprobación;</li>
-<li>las reglas que sostienen todo y los ocho pasos para armar tu estructura, cada uno con una guía abierta.</li>
+<li>la arquitectura: nueve capas, con la IA en una de ellas para que puedas cambiarla;</li>
+<li>el recorrido de un proyecto: desde la idea hasta que está listo, publicado y difundido;</li>
+<li>qué funciona ya con más de una IA, qué falta y cómo montar tu propio sistema en ocho pasos.</li>
 </ul>
-<p class="mut">Solo tienes que leer. Para armar tu estructura, usa Claude Code o Codex. Son agentes de IA que trabajan en tu computadora con la suscripción que ya pagas.</p>
+<p class="mut">Solo tienes que leer. Para montar el sistema, usa Claude Code o Codex. Son agentes de IA que trabajan en tu computadora con la suscripción que ya pagas.</p>
 </div>
 
 <div class="lamina-box" id="visao">
-<p class="lamina">INEMA · Visión general · 01 / 07</p>
-<h2>Nueve capas, desde quien decide hasta la máquina</h2>
-<p class="sub">Cada capa resuelve un problema. Las de arriba reciben y organizan el trabajo. Las del medio producen. Las de abajo permiten que todo siga funcionando y que el sistema siga aprendiendo. Para empezar, solo necesitas las capas 1, 3 y 4.</p>
+<p class="lamina">INEMA · Vista general · 01 / 07</p>
+<h2>Nueve capas, desde quien toma las decisiones hasta la máquina</h2>
+<p class="sub">Cada capa resuelve un problema. La IA es solo la capa 3. Las otras ocho son tuyas y siguen funcionando cuando cambias de motor. Para empezar, solo necesitas las capas 1, 3 y 4.</p>
 <ol class="camadas9">
-<li class="c-voce"><b><i>1</i>Tú</b><em>propósito, objetivos, límites</em><span>defines el objetivo · apruebas lo que se publica · decides qué es arriesgado</span></li>
-<li><b><i>2</i>Canales</b><em>por dónde llega el pedido</em><span>bot en Telegram · panel Jarvis (tu asistente personal en una pantalla del navegador) · terminal</span></li>
-<li><b><i>3</i>Motores de IA</b><em>quién piensa y ejecuta</em><span>Claude Code · Codex · modelos en tu propio servidor, solo con tu aprobación</span></li>
+<li class="c-voce"><b><i>1</i>Tú</b><em>propósito, objetivos, límites</em><span>defines el objetivo · apruebas lo que se entrega · decides qué implica un riesgo</span></li>
+<li><b><i>2</i>Canales</b><em>por donde llega la instrucción</em><span>bot en Telegram · panel de Jarvis (el asistente personal que ves en el navegador) · terminal</span></li>
+<li><b><i>3</i>Motores de IA</b><em>quienes piensan y ejecutan: la parte que puedes cambiar</em><span>Claude Code · Codex · modelos en tu propio servidor, solo con aprobación</span></li>
 <li><b><i>4</i>Reglas y conocimiento</b><em>lo que la IA lee antes de actuar</em><span>archivo de reglas · skills (recetas) · kit de diseño · bloqueos automáticos</span></li>
-<li><b><i>5</i>Líneas de producción</b><em>motores que crean el contenido</em><span>reels · video explicativo · voz y transcripción · guías y cursos</span></li>
-<li><b><i>6</i>Publicación</b><em>dónde aparece el trabajo</em><span>YouTube · cola en español (publica un video a la vez en el canal en español) · Telegram · portal y páginas · Instagram y TikTok</span></li>
-<li><b><i>7</i>Operación continua</b><em>lo que funciona sin tu intervención</em><span>rutinas programadas · colas · Vigia (retoma por sí solo el trabajo que quedó en espera) · ejecución prolongada (tareas que duran horas, con una revisión en cada paso)</span></li>
-<li><b><i>8</i>Memoria y aprendizaje</b><em>lo que hay que conservar</em><span>memoria · registro de fallas y límites · revisor independiente · traspaso de tareas (un resumen para que en la próxima sesión sigas donde te quedaste) · Zelador (señala qué falló y propone cómo arreglarlo) · Observador (en desarrollo)</span></li>
-<li><b><i>9</i>Infraestructura</b><em>dónde funciona todo</em><span>servidor con GPU NVIDIA · VPS (un servidor alquilado en internet) · GitHub (donde se guardan tu código y tus páginas)</span></li>
+<li><b><i>5</i>Construcción</b><em>donde la idea se convierte en un proyecto</em><span>agentes y sistemas · kits · cursos y guías · videos</span></li>
+<li><b><i>6</i>Entrega y difusión</b><em>donde queda el proyecto y cómo encontrarlo</em><span>GitHub (código y guía) · inema.pro (la colección donde puedes buscar) · inema.club (la puerta de entrada) · videos y redes (para explicarlo y difundirlo)</span></li>
+<li><b><i>7</i>Operación continua</b><em>lo que funciona sin tu intervención</em><span>rutinas programadas · colas · Vigia (reanuda por sí solo el trabajo que quedó en espera) · ejecución prolongada (tareas que duran horas, con una revisión en cada etapa)</span></li>
+<li><b><i>8</i>Memoria y aprendizaje</b><em>lo que no se puede perder</em><span>memoria · registro de fallas y límites · revisor independiente · relevo (un resumen para que la siguiente sesión retome el trabajo donde se quedó) · Zelador (señala las fallas, arregla lo sencillo y te avisa del resto) · Observador (en desarrollo)</span></li>
+<li><b><i>9</i>Infraestructura</b><em>donde funciona todo</em><span>servidor con GPU NVIDIA · VPS (servidor alquilado en internet) · GitHub (donde se guardan el código y las páginas)</span></li>
 </ol>
-<p class="analogia"><b>Como en el día a día:</b> imagina un restaurante. Eres quien dirige el restaurante y decide el menú. El mesero lleva el pedido (canales). El cocinero prepara el plato (motores de IA) siguiendo la receta (skills) y las reglas de la casa. La cocina tiene estaciones de trabajo (líneas de producción). El plato sale por el mostrador (publicación). En el cuaderno de la cocina queda anotado lo que salió mal para evitar que se repita (memoria).</p>
+<p class="analogia"><b>Como en el día a día:</b> imagina un restaurante. Eres el dueño y decides qué va en el menú. El mesero lleva el pedido (canales). El cocinero (motores) prepara el plato siguiendo la receta (skills) y las reglas de la casa. La cocina tiene estaciones de trabajo (construcción) y el plato sale por el mostrador (entrega). En el cuaderno de cocina se anota lo que salió mal para evitar que vuelva a pasar (memoria). Si cambia el cocinero, el menú, las recetas y el cuaderno se quedan en el restaurante.</p>
 </div>
 </div></section>
-
-
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Para quién</p>
@@ -415,110 +424,144 @@
 <div class="publicos">
 <article class="pub"><img alt="Hombre con lentes en su oficina en casa, con una laptop abierta que muestra código al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-terminal.jpg" width="760"/>
 <h3>Ya usas Claude Code o Codex</h3>
-<p>Haces un pedido, la IA lo hace y la próxima vez tienes que explicar todo de nuevo. Quieres guardar reglas y recetas para que la IA trabaje siempre de la misma forma.</p>
-<p class="usa">Usa las capas 3 y 4 y los pasos 1 y 2</p></article>
-<article class="pub"><img alt="Mujer pelirroja en su estudio de creación de contenido en casa, con una cámara sobre un trípode al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-conteudo.jpg" width="760"/>
-<h3>Entregas lo mismo cada semana</h3>
-<p>Videos, informes, publicaciones, atención al cliente. Quieres un proceso que puedas iniciar desde el celular y que solo tengas que aprobar el resultado final.</p>
-<p class="usa">Usa el recorrido de un pedido y los pasos 3 a 5</p></article>
-<article class="pub"><img alt="Hombre de cabello canoso con los brazos cruzados en una sala de operaciones, con monitores que muestran paneles de control al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-operacao.jpg" width="760"/>
+<p>Pides algo y la IA lo hace. La próxima vez tienes que volver a explicar todo. Quieres guardar reglas y pasos para que la IA trabaje siempre de la misma manera.</p>
+<p class="usa">Usa: las capas 3 y 4 y los pasos 1 y 2</p></article>
+<article class="pub"><img alt="Mujer pelirroja en su estudio de grabación en casa, con una cámara en un trípode al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-conteudo.jpg" width="760"/>
+<h3>Preparas el mismo tipo de entrega cada semana</h3>
+<p>Un informe, una propuesta, un sistema, una clase, un video. Quieres un proceso que puedas iniciar desde el celular y que solo tengas que aprobar al final.</p>
+<p class="usa">Usa: el recorrido de un proyecto y los pasos 3 a 5</p></article>
+<article class="pub"><img alt="Hombre de pelo canoso con los brazos cruzados en una sala de operaciones, con monitores que muestran paneles al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-operacao.jpg" width="760"/>
 <h3>Ya tienes automatizaciones en marcha</h3>
-<p>Se detienen cuando se agota la cuota, fallan de madrugada y nadie se da cuenta. Quieres que funcionen solas y que alguien te diga qué mejorar.</p>
-<p class="usa">Usa las reglas, los niveles y los pasos 6 a 8</p></article>
+<p>Se detienen cuando se agota la cuota. Fallan de madrugada y nadie se da cuenta. Quieres que funcionen solas y que alguien te diga qué puedes mejorar.</p>
+<p class="usa">Usa: las reglas, los niveles y los pasos 6 a 8</p></article>
 </div>
 </div></section>
 
-
-
 <section id="passos"><div class="wrap">
-<figure class="largo topo-sec"><img alt="Banner para armar tu sistema de IA, con seis tarjetas que muestran los pasos" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<figure class="largo topo-sec"><img alt="Banner que invita a armar tu estructura de IA, con seis tarjetas que muestran los pasos" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Cómo funciona</p>
-<p class="lamina">INEMA · Un pedido de principio a fin · 02 / 07</p>
-<h2>El recorrido de un pedido, del celular a la publicación</h2>
-<p class="sub">Un ejemplo real. Envías por Telegram el tema de un reel. El paso 1 es tuyo. En el paso 7 eliges cómo dar tu aprobación. Puedes darla con el pedido o pedir que el proceso se detenga y te muestre la vista previa antes de publicar.</p>
+<p class="lamina">INEMA · Un proyecto de principio a fin · 02 / 07</p>
+<h2>El recorrido de un proyecto, de la idea a la difusión</h2>
+<p class="sub">Un ejemplo real es <a href="https://inematds.github.io/zelador/guia/es/" target="_blank" rel="noopener">Zelador</a>, un programa que revisa de madrugada si fallaron tus rutinas. Los pasos muestran cómo funciona el sistema y los resultados son de Zelador.</p>
 <div class="passos">
 <article class="passo">
-<header><span class="n">1</span><h3>Envías el tema</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Escribes el tema del reel en el bot de Telegram, estés donde estés.</p></div>
-<p class="porque"><span>Por qué</span> El pedido llega por el canal que ya usas. Puedes enviarlo desde el celular.</p>
+<header><span class="n">1</span><h3>Defines el objetivo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Explicas qué problema quieres resolver, para quién y qué debes evitar. Puedes hacerlo desde la terminal o el celular.</p></div>
+<p class="porque"><span>Por qué</span> La IA construye rápido. Lo que no sabe es qué vale la pena construir.</p>
 </article>
 <article class="passo">
-<header><span class="n">2</span><h3>El bot guarda el pedido en una cola</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>La cola se guarda en un archivo. Si el servidor se reinicia, el proceso sigue desde donde quedó.</p></div>
-<p class="porque"><span>Por qué</span> Si una falla borra el pedido, alguien tiene que acordarse de volver a enviarlo.</p>
+<header><span class="n">2</span><h3>La IA busca piezas y ejemplos que ya funcionan</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Busca entre los proyectos existentes, analiza cada uno y te dice qué sirve, qué se puede adaptar y qué conviene descartar.</p></div>
+<p class="porque"><span>Por qué</span> Un ejemplo que funciona enseña más que una explicación. Antes preguntabas en un grupo y esperabas. Ahora le das el ejemplo a tu sistema.</p>
 </article>
 <article class="passo">
-<header><span class="n">3</span><h3>Se elige el motor</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Cada paso indica qué motor usa, Claude Code o Codex, y con qué cuenta. EngineBridge aplica las reglas para elegir el motor y la cuenta. Su integración con los sistemas sigue en curso.</p></div>
-<p class="porque"><span>Por qué</span> Si se agota la cuota de una suscripción, el paso ya tiene definida una alternativa.</p>
+<header><span class="n">3</span><h3>Cada etapa tiene su motor</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Un archivo de configuración indica qué motor se encarga de cada etapa, Claude Code o Codex, y qué modelo usa.</p></div>
+<p class="porque"><span>Por qué</span> Para cambiar de IA basta con editar una línea, sin rehacer el sistema.</p>
 </article>
 <article class="passo">
-<header><span class="n">4</span><h3>La IA lee las reglas antes de actuar</h3></header>
-<div class="quem"><span class="tag ia">La IA</span><p>Lee el archivo de reglas, la guía paso a paso del reel y el kit de diseño, que reúne los colores, las tipografías y las decisiones de diseño que ya se rechazaron.</p></div>
-<p class="porque"><span>Por qué</span> Así aprovecha el trabajo anterior y evita repetir errores que ya se corrigieron.</p>
+<header><span class="n">4</span><h3>La IA lee las reglas y las recetas</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Abre el archivo de reglas, la receta paso a paso y el registro de lo que ya se rechazó. Los dos motores usan el mismo material.</p></div>
+<p class="porque"><span>Por qué</span> Conservas tu forma de trabajar sin depender de una conversación con la IA.</p>
 </article>
 <article class="passo">
-<header><span class="n">5</span><h3>La línea de producción crea el video</h3></header>
-<div class="quem"><span class="tag ia">La IA</span><p>Escribe el guion, genera la voz, el avatar y las imágenes, y arma el video con subtítulos.</p></div>
-<p class="porque"><span>Por qué</span> Cada línea funciona por su cuenta y sigue pasos fijos. Así, el video se produce de la misma forma todos los días.</p>
+<header><span class="n">5</span><h3>Se construye y se prueba el proyecto</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Escribe el programa, las pruebas y las instrucciones de uso. Zelador tiene 70 pruebas que cualquiera puede ejecutar (verificado el 22 de diciembre de 2026).</p></div>
+<p class="porque"><span>Por qué</span> Sin pruebas, el proyecto queda en promesa.</p>
 </article>
 <article class="passo">
-<header><span class="n">6</span><h3>Otro agente revisa el video</h3></header>
-<div class="quem"><span class="tag ia">La IA</span><p>Un agente nuevo revisa el gancho inicial y el texto del video, y les da un puntaje.</p></div>
-<p class="porque"><span>Por qué</span> Quien escribió el texto suele darlo por bueno. Otra persona puede detectar detalles que al autor se le pasaron.</p>
+<header><span class="n">6</span><h3>Otro agente revisa el proyecto</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Un agente que no participó en el desarrollo revisa el proyecto y le asigna un puntaje. Si no lo aprueba, el proyecto vuelve para que lo corrijan.</p></div>
+<p class="porque"><span>Por qué</span> A quien hizo el trabajo le cuesta ver sus propios errores.</p>
 </article>
 <article class="passo">
-<header><span class="n">7</span><h3>Apruebas en el pedido o al ver la vista previa</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Si el pedido ya indica el canal y el formato, cuenta como tu aprobación. Si pediste una pausa, el bot te muestra la vista previa. Puedes aprobarla o escribir qué quieres cambiar, y la línea de producción vuelve a preparar el video.</p></div>
-<p class="porque"><span>Por qué</span> La IA prepara el video. La aprobación depende de ti y puedes darla antes o después de verlo.</p>
+<header><span class="n">7</span><h3>Das tu aprobación</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Tu instrucción puede servir como aprobación. También puedes pedir que se detenga para revisar el resultado antes de publicarlo.</p></div>
+<p class="porque"><span>Por qué</span> La IA prepara el proyecto y la decisión de publicarlo queda en tus manos.</p>
 </article>
 <article class="passo">
-<header><span class="n">8</span><h3>El video sale en los canales adecuados</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Publica el video en el canal correspondiente al tema, con título, descripción y portada, o lo agrega a la cola del canal en español.</p></div>
-<p class="porque"><span>Por qué</span> Publicar a mano en cada canal lleva tiempo.</p>
+<header><span class="n">8</span><h3>Se publica el proyecto</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>El código y la guía se suben a GitHub, y el proyecto se agrega a la colección de inema.pro. La guía de Zelador salió en tres idiomas.</p></div>
+<p class="porque"><span>Por qué</span> Queda listo para reutilizarlo. En el paso 2 de otro proyecto, puedes tomarlo como punto de partida o alguien más puede hacerlo.</p>
 </article>
 <article class="passo">
-<header><span class="n">9</span><h3>Cada falla se anota en una línea</h3></header>
-<div class="quem"><span class="tag ia">La IA</span><p>Si algo falla, anota qué pasó, cuál es la corrección más sencilla y qué causó la falla.</p></div>
-<p class="porque"><span>Por qué</span> Así se evita repetir el mismo error la semana siguiente.</p>
+<header><span class="n">9</span><h3>El video explica y difunde el proyecto</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Otra parte del sistema crea el video del proyecto y lo publica en el canal dedicado al tema. El de Zelador dura 4 minutos.</p></div>
+<p class="porque"><span>Por qué</span> El proyecto es el producto. El video ayuda a que la gente lo descubra.</p>
 </article>
 <article class="passo">
-<header><span class="n">10</span><h3>Vigia se encarga de las esperas largas</h3></header>
-<div class="quem"><span class="tag prog">El programa</span><p>Si un paso tarda horas, la IA deja una nota con lo que falta. Vigia revisa el avance cada cierto tiempo y abre una nueva conversación con la IA cuando el paso termina.</p></div>
-<p class="porque"><span>Por qué</span> Puedes cerrar la conversación durante la espera y retomar el trabajo después.</p>
+<header><span class="n">10</span><h3>Cada falla queda anotada en una línea</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Anota qué falló, cuál fue el cambio mínimo para arreglarlo y qué causó la falla. Los dos motores leen ese registro.</p></div>
+<p class="porque"><span>Por qué</span> Así, cada IA puede evitar los errores que ya cometió la otra.</p>
 </article>
 </div>
+</div></section>
+
+<section id="independencia"><div class="wrap">
+<p class="kicker">Independencia</p>
+<h2>La IA es una pieza. El sistema es tuyo.</h2>
+<p class="sub">Si guardas todo en una herramienta, tienes que empezar de cero cuando cambia su precio, sus reglas o su calidad. Aquí, lo importante queda en archivos comunes que cualquier agente puede leer.</p>
+<div class="scan troca" data-cena="7" data-ms="900"><div class="ctl"><span>Cambia el motor de una etapa y conserva el resto</span><button data-btn="" type="button">Pausar</button></div>
+<ul class="fica-seu"><li data-at="1">Reglas</li><li data-at="1">Recetas</li><li data-at="1">Proyecto y memoria</li></ul>
+<ol class="et"><li data-at="2"><span>Construir</span><b class="cx">Codex</b></li><li data-at="3"><span>Revisar</span><b class="cl">Claude Code</b></li><li data-at="4"><span>Escribir la guía</span><b class="cx sai">Codex</b><b class="cl entra" data-at="5">→ Claude Code</b></li></ol>
+<p class="tv-ok" data-at="6">Cambiaste una línea de la configuración</p>
+<p class="tv-reg" data-at="7">Vuelve a probar y revisar esa etapa</p>
+</div>
+<div class="tabela-wrap tab-ind"><table class="tabela">
+<thead><tr><th>Lo que es tuyo</th><th>Dónde se guarda</th><th>Al cambiar de IA</th></tr></thead>
+<tbody>
+<tr><th>Reglas</th><td>un archivo de texto. La versión de Codex se genera a partir de la de Claude Code</td><td><b class="rot">Al cambiar de IA:</b> el otro motor lee las mismas reglas</td></tr>
+<tr><th>Recetas (skills)</th><td>una carpeta vinculada a los dos motores</td><td><b class="rot">Al cambiar de IA:</b> la receta principal es la misma. Algunas recetas todavía son exclusivas de uno de los motores</td></tr>
+<tr><th>Elección del modelo</th><td>una tabla central con niveles: máximo, uso general, ejecución y menor costo</td><td><b class="rot">Al cambiar de IA:</b> cambias la tabla y los sistemas vinculados adoptan el cambio</td></tr>
+<tr><th>Etapas</th><td>un archivo por proyecto que indica el motor de cada etapa</td><td><b class="rot">Al cambiar de IA:</b> puedes cambiar el motor de una etapa y conservar las demás</td></tr>
+<tr><th>Proyectos y memoria</th><td>carpetas con git (el historial de versiones), fallas y decisiones por escrito</td><td><b class="rot">Al cambiar de IA:</b> se conserva todo</td></tr>
+</tbody></table></div>
+<div class="duas">
+<div class="bloco"><h3>Ya funciona</h3>
+<ul class="lista sim">
+<li><div><strong>Dos motores todos los días</strong><span>Codex y Claude Code se reparten el trabajo según el motor que elegiste para cada etapa.</span></div></li>
+<li><div><strong>La misma etapa en ambos motores</strong><span>en 30 días, 7 de las 41 etapas registradas se ejecutaron con ambos motores.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>Lo que falta</h3>
+<ul class="lista">
+<li><div><strong>Cambio automático en todas las etapas</strong><span>cuando se agota la cuota, todavía decides si cambias de motor. EngineBridge ya tiene lista la función que hace el cambio según las reglas. Falta conectarlo a los sistemas.</span></div></li>
+<li><div><strong>El mismo bloqueo en ambos motores</strong><span>en el playbook, el bloqueo automático de comandos peligrosos solo está activo en Claude Code. En Codex, la protección depende de la solicitud de aprobación.</span></div></li>
+<li><div><strong>El mismo resultado</strong><span>cada IA escribe a su manera. Si cambias el motor de una etapa, vuelve a probarla y revisarla.</span></div></li>
+<li><div><strong>Piezas que dependen de un solo proveedor</strong><span>hoy las imágenes se generan con Codex y el avatar con HeyGen.</span></div></li>
+</ul></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> piensa en el enchufe de tu casa. Puedes conectar un aparato de otra marca sin cambiar el cableado.</p>
 </div></section>
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Arma tu propia estructura</p>
 <h2>Las reglas, los niveles y el orden de los pasos</h2>
-<p class="sub">Qué se mantiene, hasta dónde llega la estructura y por dónde empezar. Al final encontrarás las piezas y la guía abierta de cada una.</p>
+<p class="sub">Qué se mantiene, hasta dónde llega la estructura y por dónde empezar. Al final están las piezas, cada una con su guía abierta.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>Un bloqueo detiene una acción peligrosa</span><button data-btn="" type="button">Pausar</button></div>
+<div class="scan" data-cena="5" data-ms="900"><div class="ctl"><span>Una acción riesgosa choca con el bloqueo</span><button data-btn="" type="button">Pausar</button></div>
 <p class="tv-ped" data-at="1"><b>La IA intenta:</b> descargar un modelo nuevo para probarlo</p>
-<p class="tv-seta" data-at="2">↓ un control automático revisa el comando</p>
-<p class="tv-bar" data-at="3">BLOQUEADO: los modelos nuevos requieren tu aprobación</p>
-<p class="tv-ok" data-at="4">La IA se detiene, explica qué modelo quiere usar y para qué, y pide tu aprobación</p>
-<p class="tv-reg" data-at="5">Se agrega una línea al registro de límites</p>
+<p class="tv-seta" data-at="2">↓ un hook automático revisa el comando</p>
+<p class="tv-bar" data-at="3">BLOQUEADO: un modelo nuevo requiere tu aprobación</p>
+<p class="tv-ok" data-at="4">La IA se detiene y te pide aprobación. Te dice qué modelo quiere usar y para qué</p>
+<p class="tv-reg" data-at="5">Se añade una línea al registro de límites</p>
 </div>
 <div class="jl-txt">
 <p class="num">03 / 07 · Las reglas</p>
 <h3>Ocho reglas para que la estructura siga funcionando</h3>
 <p class="bom">Las piezas cambian cada mes. Estas reglas se mantienen y son lo primero que debes copiar.</p>
 <ol class="regras8">
-<li><b>Costo fijo con la suscripción.</b> Los motores funcionan con la suscripción. Una API es un servicio que se cobra por uso. Solo se usa con autorización explícita para ese servicio y ese fin.</li>
-<li><b>Bloqueo técnico.</b> Un control automático bloquea acciones de riesgo como descargar un modelo nuevo, usar una API o borrar algo. Así, el cumplimiento no depende de la buena voluntad de la IA.</li>
-<li><b>Otra persona o agente revisa el trabajo.</b> Un agente nuevo revisa el resultado y le da un puntaje sin conocer el contexto de quien lo hizo.</li>
-<li><b>Cada falla queda en una línea.</b> Anota qué falló, la corrección más pequeña y la causa. Lo que no se pudo hacer va al registro de límites.</li>
-<li><b>El proceso se escribe paso a paso.</b> Cada proyecto indica el comando de cada paso, de principio a fin, y quién lo ejecuta. Puede ser tú, un programa o un agente.</li>
-<li><b>Un solo estándar.</b> El pedido puede llegar desde la terminal, el bot u otro agente. El resultado sigue la misma regla y la misma skill.</li>
-<li><b>Publicar es guardar los cambios en git y enviarlos.</b> Git guarda el historial de versiones del proyecto. Cuando guardas y envías los cambios, el sitio se actualiza solo.</li>
-<li><b>Las esperas largas dejan libre la conversación.</b> Una nota dice qué falta. Vigia espera sin generar gastos y una sesión nueva retoma el trabajo.</li>
+<li><b>Costo fijo con la suscripción.</b> Los motores funcionan con la suscripción. Para usar una API (un servicio que cobra por uso), hace falta una autorización explícita para ese servicio y ese fin.</li>
+<li><b>Bloqueo técnico, no solo una petición.</b> Lo peligroso (un modelo nuevo, una API, borrar) lo bloquea un hook automático (un programa que revisa el comando antes de ejecutarlo), no la buena voluntad de la IA. En el playbook, el hook solo está activo en Claude Code. En Codex, usa el modo que te pide aprobación.</li>
+<li><b>La revisión la hace otro agente.</b> Un agente nuevo, sin el contexto de quien hizo el trabajo, lo revisa y le da un puntaje.</li>
+<li><b>Cada falla se registra en una línea.</b> Anota qué falló, la corrección mínima y la causa. Lo que no se pudo hacer va en el registro de límites.</li>
+<li><b>El proceso está escrito paso a paso.</b> Cada proyecto explica, de principio a fin, qué comando se usa en cada paso y quién lo ejecuta. Puede ser un programa, un agente o puedes hacerlo tú.</li>
+<li><b>Un solo estándar.</b> La instrucción puede llegar desde la terminal, el bot u otro agente. El resultado sigue la misma regla y la misma skill.</li>
+<li><b>Para publicar, guarda los cambios en git.</b> Git guarda el historial de versiones del proyecto. Cuando guardas y envías los cambios, el sitio se actualiza solo.</li>
+<li><b>Una espera larga no detiene la conversación.</b> Se deja una nota con lo que falta. Vigia espera sin generar gastos y una sesión nueva retoma el trabajo.</li>
 </ol>
-<p class="analogia">Como en el día a día: el reglamento de un condominio. Los residentes cambian y el reglamento sigue vigente. El portón electrónico no se abre solo porque alguien se lo pida con amabilidad.</p>
+<p class="analogia">Como en el día a día: el reglamento de un condominio. Los vecinos cambian, el reglamento sigue vigente y el portón automático no se abre solo porque alguien lo pidió por favor.</p>
 </div>
 </article>
 <article class="jeito-l">
@@ -526,32 +569,32 @@
 <ol class="escada4">
 <li data-at="1"><b>AL3</b> Construir <em>consolidado</em></li>
 <li data-at="2"><b>AL4</b> Delegar <em>en funcionamiento</em></li>
-<li data-at="3"><b>AL5</b> Funcionar solo <em>en expansión</em></li>
+<li data-at="3"><b>AL5</b> Funcionar por su cuenta <em>en expansión</em></li>
 <li data-at="4"><b>AL6</b> Mejorar contigo <em>en investigación</em></li>
 </ol>
 <div class="ciclo">
-<span data-at="5">Fijas tu objetivo</span><span data-at="6">Ejecuta y mide</span><span data-at="7">Encuentra y prueba una mejora</span><span class="fica" data-at="8">¿Mejoró? Aplica el cambio</span><span class="volta" data-at="9">¿Empeoró? Revierte y registra</span>
+<span data-at="5">Tu objetivo</span><span data-at="6">Ejecuta y mide</span><span data-at="7">Detecta y prueba una mejora</span><span class="fica" data-at="8">¿Mejoró? La conserva</span><span class="volta" data-at="9">¿Empeoró? Revierte el cambio y lo registra</span>
 </div>
 </div>
 <div class="jl-txt">
 <p class="num">04 / 07 · Los niveles</p>
 <h3>Cada nivel de autonomía usa una parte de la estructura</h3>
-<p class="bom">AL indica el nivel de autonomía. Mide cuánto trabajo lleva adelante la IA. En AL1 y AL2 aprendes a conocer y usar la IA. La estructura empieza en AL3.</p>
+<p class="bom">AL indica el nivel de autonomía, es decir, qué parte del trabajo dirige la IA. En AL1 haces todo por tu cuenta. En AL2 la IA te ayuda. La estructura empieza en AL3.</p>
 <ul class="degraus">
-<li><b>AL3 · Construir:</b> motores de IA, reglas, skills y líneas de producción.</li>
-<li><b>AL4 · Delegar:</b> canales como bots y paneles, colas de tareas, controles de aprobación y revisión independiente.</li>
-<li><b>AL5 · Funcionar solo:</b> rutinas programadas, Vigia, ejecución prolongada, cambio de motor cuando se agota la cuota y publicación automática.</li>
-<li><b>AL6 · Mejorar contigo:</b> registro de fallas y pruebas con cambios que se pueden revertir. Zelador detecta oportunidades de mejora y propone cambios. La decisión es tuya. Observador sigue en desarrollo.</li>
+<li><b>AL3 · Construir:</b> motores de IA, reglas y skills, proyectos listos para usar.</li>
+<li><b>AL4 · Delegar:</b> canales (bots y panel), colas de tareas, pasos de aprobación y un revisor independiente.</li>
+<li><b>AL5 · Funcionar por su cuenta:</b> rutinas programadas, Vigia, ejecución prolongada, un motor de respaldo definido de antemano para cuando se agote la cuota y publicación automática.</li>
+<li><b>AL6 · Mejorar contigo:</b> registro de fallas y pruebas que permiten revertir cambios. Zelador corrige los problemas sencillos en una copia y te consulta las decisiones. Observador aún está en desarrollo.</li>
 </ul>
-<p class="analogia">Como en el día a día: un conductor nuevo. Primero aprende a manejar (AL3). Luego conduce el auto de la empresa por una ruta asignada (AL4). Después hace el recorrido por su cuenta (AL5). Puede sugerir una ruta mejor (AL6). Las reglas de tránsito las decide la autoridad.</p>
+<p class="analogia">Como en el día a día: alguien que empieza a manejar. Primero aprende (AL3), luego conduce el auto de la empresa por una ruta definida (AL4) y después hace el recorrido por su cuenta (AL5). Puede sugerir una ruta mejor (AL6), pero no cambiar las reglas de tránsito.</p>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="8" data-ms="650"><div class="ctl"><span>El orden para armar la estructura, paso a paso</span><button data-btn="" type="button">Pausar</button></div>
+<div class="scan" data-cena="8" data-ms="650"><div class="ctl"><span>Cómo armar tu estructura paso a paso</span><button data-btn="" type="button">Pausar</button></div>
 <ol class="trilha8">
 <li data-at="1"><i>1</i>Agente con reglas</li>
 <li data-at="2"><i>2</i>Skill para tareas repetidas</li>
-<li data-at="3"><i>3</i>Primera línea de producción</li>
+<li data-at="3"><i>3</i>Primer proyecto</li>
 <li data-at="4"><i>4</i>Canal en el celular</li>
 <li data-at="5"><i>5</i>Bloqueos y aprobación</li>
 <li data-at="6"><i>6</i>Rutinas y ejecución prolongada</li>
@@ -561,20 +604,20 @@
 </div>
 <div class="jl-txt">
 <p class="num">05 / 07 · Arma tu propia estructura</p>
-<h3>Arma tu propia estructura en ocho pasos</h3>
-<p class="bom">Empieza por el primer paso. Cada uno funciona por sí solo y prepara el siguiente.</p>
+<h3>Ocho pasos para armar tu propia estructura</h3>
+<p class="bom">Empieza por el primer paso. Cada paso funciona por sí solo y prepara el siguiente.</p>
 <ol class="monte8">
-<li><b>Un agente en la terminal con un archivo de reglas.</b> Define qué puede hacer, cuáles son sus límites y cómo prefieres que trabaje. Guía: <a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Agente por piezas</a></li>
-<li><b>Convierte lo que repites en una skill.</b> Si una tarea salió bien, guarda los pasos para que la próxima vez salga igual. Guía: <a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">Flujo guardado</a></li>
-<li><b>Tu primera línea de producción.</b> Automatiza de principio a fin una entrega que haces todas las semanas. Guías: <a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">Explicavideos</a> · <a href="https://inematds.github.io/r7ex/guia/" target="_blank" rel="noopener">r7ex</a></li>
-<li><b>Un canal para hacer pedidos desde el celular.</b> Con un bot y una cola de tareas, puedes hacer pedidos desde cualquier lugar y seguir el avance. Guía: <a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a></li>
-<li><b>Configura los bloqueos y la aprobación antes de dejar que la IA funcione sola.</b> La IA prepara el resultado y tú lo apruebas. Con esos controles en su lugar, puedes dejarla trabajar sin vigilarla. Guías: <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">Control AL6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">Control de 5 preguntas</a></li>
-<li><b>Deja que funcione solo.</b> Programa las tareas repetitivas. Para las que duran horas, define un objetivo y cómo comprobar que se cumplió. Guías: <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Ejecución prolongada</a> · <a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">Espera sin supervisión</a></li>
-<li><b>Vigila y aprende de las fallas.</b> Lleva un registro de fallas y configura una revisión que te avise por la mañana. Guía: <a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Zelador</a></li>
-<li><b>Sigue trabajando cuando se agote la cuota.</b> Deja configurada una segunda cuenta o un motor de respaldo. Guía: <a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a></li>
+<li><b>Un agente en la terminal con un archivo de reglas.</b> Define qué puede hacer, qué tiene prohibido y cómo prefieres que trabaje. Consulta la guía <a href="https://inematds.github.io/agente-por-pecas-kit/guia/es/" target="_blank" rel="noopener">Agente por piezas</a></li>
+<li><b>Convierte lo que repites en una skill.</b> Si una tarea salió bien, guarda los pasos como receta para repetirla la próxima vez. Consulta la guía <a href="https://inematds.github.io/fluxo-salvo/guia/es/" target="_blank" rel="noopener">Flujo guardado</a></li>
+<li><b>Tu primer proyecto listo para usar.</b> Elige un ejemplo que ya funcione. Pídele a la IA que lo analice y lo adapte a tu caso. Luego pruébalo. Consulta las guías <a href="https://inematds.github.io/exb-kit/guia/es/" target="_blank" rel="noopener">diez soluciones para armar</a> · <a href="https://inematds.github.io/explicavideos/guia/es/" target="_blank" rel="noopener">Explicavideos</a>, si vas a trabajar con video</li>
+<li><b>Un canal para enviar instrucciones desde el celular.</b> Con un bot y una cola de tareas, puedes enviar instrucciones desde cualquier lugar y seguir el avance. Consulta la guía de <a href="https://inematds.github.io/inemaccbot/guia/es/" target="_blank" rel="noopener">inemaccbot</a></li>
+<li><b>Bloqueos y aprobación antes de automatizar.</b> La IA prepara el trabajo y das tu aprobación. Entonces puedes dejar que el sistema funcione sin supervisión. Consulta las guías <a href="https://inematds.github.io/controle-al6/guia/es/" target="_blank" rel="noopener">Control AL6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/es/" target="_blank" rel="noopener">Filtro de las 5 preguntas</a></li>
+<li><b>Deja que funcione por su cuenta.</b> Programa las tareas repetitivas. Para las que tardan horas, define un objetivo y cómo comprobar que se cumplió. Consulta las guías <a href="https://inematds.github.io/execucao-longa/guia/es/" target="_blank" rel="noopener">Ejecución prolongada</a> · <a href="https://inematds.github.io/espera-sem-voce/guia/es/" target="_blank" rel="noopener">Espera sin ti</a></li>
+<li><b>Vigila y aprende de las fallas.</b> Lleva un registro de fallas y programa una ronda que te avise por la mañana. Consulta la guía de <a href="https://inematds.github.io/zelador/guia/es/" target="_blank" rel="noopener">Zelador</a></li>
+<li><b>Sigue trabajando cuando se agote la cuota.</b> Define de antemano qué segunda cuenta o motor de respaldo seguirá con el trabajo. Consulta la guía de <a href="https://inematds.github.io/enginebridge/guia/es/" target="_blank" rel="noopener">EngineBridge</a></li>
 </ol>
-<p class="mut">Mide tu nivel antes y después: <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">Nivel de IA</a> · <a href="https://inematds.github.io/visao-al6/guia/" target="_blank" rel="noopener">Visión AL6</a></p>
-<p class="analogia">Como en el día a día: una casa. Primero los cimientos, luego las paredes y el techo. Para instalar la alarma, primero necesitas la puerta.</p>
+<p class="mut">Mide tu nivel de autonomía antes y después con estas guías. <a href="https://inematds.github.io/nivel-ia/guia/es/" target="_blank" rel="noopener">Nivel de IA</a> · <a href="https://inematds.github.io/visao-al6/guia/es/" target="_blank" rel="noopener">Visión AL6</a></p>
+<p class="analogia">Como en el día a día: construir una casa. Primero los cimientos, luego las paredes y después el techo. La alarma se instala cuando ya hay puerta.</p>
 </div>
 </article>
 </div>
@@ -583,117 +626,114 @@
 <table class="tabela">
 <thead><tr><th>Pieza</th><th>Qué hace</th><th>Capa</th><th>Guía abierta</th></tr></thead>
 <tbody>
-<tr><th>Jarvis (openpcbotv3)</th><td>Asistente personal en Telegram o en el panel, con cola de tareas, memoria y herramientas</td><td>Canales</td><td><a href="https://inematds.github.io/openpcbotv3/guia/" target="_blank" rel="noopener">openpcbotv3</a></td></tr>
-<tr><th>inemaccbot</th><td>Recibe pedidos para crear videos o transcribir desde el celular. Su cola permite retomar las tareas.</td><td>Canales</td><td><a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a></td></tr>
-<tr><th>EngineBridge</th><td>Elige el motor de cada etapa y usa el motor de respaldo configurado cuando se agota la cuota. La conexión con los sistemas sigue pendiente.</td><td>Motores</td><td><a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">enginebridge</a></td></tr>
-<tr><th>Skills</th><td>La IA sigue estos pasos siempre de la misma forma. Flujo guardado detecta las tareas que repites.</td><td>Reglas y conocimiento</td><td><a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">fluxo-salvo</a></td></tr>
-<tr><th>INEMA Design</th><td>Colores, tipografías, estilo de escritura y decisiones de diseño que ya se descartaron</td><td>Reglas y conocimiento</td><td><a href="https://inematds.github.io/inema-design/guia/" target="_blank" rel="noopener">inema-design</a></td></tr>
-<tr><th>r7ex · rtex</th><td>Líneas de producción de reels verticales con avatar</td><td>Producción</td><td><a href="https://inematds.github.io/r7ex/guia/" target="_blank" rel="noopener">r7ex</a> · <a href="https://inematds.github.io/rtex/guia/" target="_blank" rel="noopener">rtex</a></td></tr>
-<tr><th>Explicavideos</th><td>Video explicativo con avatar, escenas y subtítulos</td><td>Producción</td><td><a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">explicavideos</a></td></tr>
-<tr><th>yt-pubx</th><td>Publica en YouTube con título, descripción y miniatura</td><td>Publicación</td><td><a href="https://inematds.github.io/yt-pubx/guia/" target="_blank" rel="noopener">yt-pubx</a></td></tr>
-<tr><th>Ejecución prolongada</th><td>El agente trabaja durante horas y mantiene el objetivo</td><td>Operación</td><td><a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">execucao-longa</a></td></tr>
-<tr><th>Vigia</th><td>Espera a que termine la etapa larga y abre una sesión nueva para retomar el trabajo</td><td>Operación</td><td><a href="https://inematds.github.io/espera-sem-voce/guia/" target="_blank" rel="noopener">espera-sem-voce</a></td></tr>
-<tr><th>Zelador</th><td>Hace una revisión de madrugada y propone mejoras cada semana. Tú decides.</td><td>Aprendizaje</td><td><a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">zelador</a></td></tr>
-<tr><th>Bloqueos</th><td>La IA prepara el resultado y tú decides si se puede entregar</td><td>Reglas y conocimiento</td><td><a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">controle-al6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">control de aprobación</a></td></tr>
+<tr><th>Jarvis (openpcbotv3)</th><td>Asistente personal en Telegram o en el panel, con cola de tareas, memoria y herramientas</td><td>Canales</td><td><a href="https://inematds.github.io/openpcbotv3/guia/es/" target="_blank" rel="noopener">openpcbotv3</a></td></tr>
+<tr><th>inemaccbot</th><td>Recibe solicitudes de video y transcripción desde el celular. La cola permite retomar las tareas pendientes</td><td>Canales</td><td><a href="https://inematds.github.io/inemaccbot/guia/es/" target="_blank" rel="noopener">inemaccbot</a></td></tr>
+<tr><th>EngineBridge</th><td>Elige el motor de cada etapa y usa el motor de respaldo definido de antemano cuando se agota la cuota (aún falta conectarlo a los sistemas)</td><td>Motores</td><td><a href="https://inematds.github.io/enginebridge/guia/es/" target="_blank" rel="noopener">enginebridge</a></td></tr>
+<tr><th>Skills</th><td>Son recetas que la IA sigue siempre de la misma forma. Flujo guardado detecta las tareas que repites</td><td>Reglas y conocimiento</td><td><a href="https://inematds.github.io/fluxo-salvo/guia/es/" target="_blank" rel="noopener">fluxo-salvo</a></td></tr>
+<tr><th>INEMA Design</th><td>Colores, tipografías, estilo de escritura y decisiones de diseño que ya se rechazaron</td><td>Reglas y conocimiento</td><td><a href="https://inematds.github.io/inema-design/guia/es/" target="_blank" rel="noopener">inema-design</a></td></tr>
+<tr><th>r7ex · rtex</th><td>Crean reels verticales con avatar para difusión</td><td>Construcción</td><td><a href="https://inematds.github.io/r7ex/guia/es/" target="_blank" rel="noopener">r7ex</a> · <a href="https://inematds.github.io/rtex/guia/es/" target="_blank" rel="noopener">rtex</a></td></tr>
+<tr><th>Explicavideos</th><td>Crea videos explicativos con avatar, escenas y subtítulos</td><td>Construcción</td><td><a href="https://inematds.github.io/explicavideos/guia/es/" target="_blank" rel="noopener">explicavideos</a></td></tr>
+<tr><th>yt-pubx</th><td>Publica en YouTube con título, descripción y miniatura</td><td>Entrega y difusión</td><td><a href="https://inematds.github.io/yt-pubx/guia/es/" target="_blank" rel="noopener">yt-pubx</a></td></tr>
+<tr><th>Ejecución prolongada</th><td>Permite que un agente trabaje durante horas sin perder de vista el objetivo</td><td>Operación</td><td><a href="https://inematds.github.io/execucao-longa/guia/es/" target="_blank" rel="noopener">execucao-longa</a></td></tr>
+<tr><th>Vigia</th><td>Espera a que termine la etapa larga y activa una sesión nueva</td><td>Operación</td><td><a href="https://inematds.github.io/espera-sem-voce/guia/es/" target="_blank" rel="noopener">espera-sem-voce</a></td></tr>
+<tr><th>Zelador</th><td>Revisa de madrugada, corrige problemas sencillos y cada semana te presenta lo que requiere tu decisión</td><td>Aprendizaje</td><td><a href="https://inematds.github.io/zelador/guia/es/" target="_blank" rel="noopener">zelador</a></td></tr>
+<tr><th>Bloqueos</th><td>La IA prepara el trabajo y tú decides qué se autoriza</td><td>Reglas y conocimiento</td><td><a href="https://inematds.github.io/controle-al6/guia/es/" target="_blank" rel="noopener">controle-al6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/es/" target="_blank" rel="noopener">portao-5-perguntas</a></td></tr>
 </tbody>
 </table>
 </div>
 </div></section>
+
 <section id="semana"><div class="wrap">
 <p class="kicker">En 7 días</p>
-<h2>De cero a tu propia estructura en siete días</h2>
-<p class="sub">La próxima demostración de INEMA: una persona empieza de cero y monta su propia estructura de IA, una pieza por día. Los ocho pasos anteriores caben en esta semana.</p>
+<h2>El plan que vamos a probar: de cero a una estructura en siete días</h2>
+<p class="sub">En la próxima demostración de INEMA, una persona empezará de cero y armará su propia estructura de IA, una parte por día. El plan todavía está por probarse. La demostración mostrará si los ocho pasos caben en una semana.</p>
 <ol class="dias7">
-<li><span class="dia">Día 1</span><h3>Reglas y entorno</h3><p>Una carpeta solo para esto, el agente en la terminal y el archivo de reglas: qué puede hacer, qué no puede hacer y cómo prefieres que trabaje.</p><span class="passo-ref">Paso 1 · <a href="https://inematds.github.io/agente-por-pecas-kit/guia/" target="_blank" rel="noopener">Agente por piezas</a></span></li>
-<li><span class="dia">Día 2</span><h3>Conocimientos y skills</h3><p>Lo que sabes queda en archivos que la IA lee antes de empezar, y la tarea que repites se convierte en una skill.</p><span class="passo-ref">Paso 2 · <a href="https://inematds.github.io/fluxo-salvo/guia/" target="_blank" rel="noopener">Flujo guardado</a></span></li>
-<li><span class="dia">Día 3</span><h3>Primer motor de producción</h3><p>Tu primera línea de producción: una entrega de la semana hecha de principio a fin, desde la petición hasta el archivo final.</p><span class="passo-ref">Paso 3 · <a href="https://inematds.github.io/explicavideos/guia/" target="_blank" rel="noopener">Explicavideos</a> · <a href="https://inematds.github.io/r7ex/guia/" target="_blank" rel="noopener">r7ex</a></span></li>
-<li><span class="dia">Día 4</span><h3>Comunicación desde el celular</h3><p>Un bot con cola de tareas: haces peticiones desde donde estés y sigues el progreso sin abrir la computadora.</p><span class="passo-ref">Paso 4 · <a href="https://inematds.github.io/inemaccbot/guia/" target="_blank" rel="noopener">inemaccbot</a></span></li>
-<li><span class="dia">Día 5</span><h3>Delegación y aprobación</h3><p>La IA prepara y tú das el visto bueno: un bloqueo para las acciones de riesgo y un revisor que no ha escrito la pieza.</p><span class="passo-ref">Paso 5 · <a href="https://inematds.github.io/controle-al6/guia/" target="_blank" rel="noopener">Control AL6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/" target="_blank" rel="noopener">Control de 5 preguntas</a></span></li>
-<li><span class="dia">Día 6</span><h3>Ejecución autónoma y recuperación</h3><p>Rutinas programadas, tareas de varias horas con una comprobación de que han terminado y un motor de reserva para cuando se agote la cuota.</p><span class="passo-ref">Pasos 6 y 8 · <a href="https://inematds.github.io/execucao-longa/guia/" target="_blank" rel="noopener">Ejecución prolongada</a> · <a href="https://inematds.github.io/enginebridge/guia/" target="_blank" rel="noopener">EngineBridge</a></span></li>
-<li><span class="dia">Día 7</span><h3>Seguimiento y mejora continua</h3><p>El registro de fallas, una ronda de supervisión que te avisa por la mañana y una lista semanal de mejoras.</p><span class="passo-ref">Paso 7 · <a href="https://inematds.github.io/zelador/guia/" target="_blank" rel="noopener">Zelador</a></span></li>
-<li class="fim"><span class="dia">Después</span><h3>Medir y contarlo todo</h3><p>Medir el nivel antes del día 1 y después del día 7, y publicar toda la experiencia, incluidas las dificultades del camino.</p><span class="passo-ref">Medida · <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">Nivel de IA</a></span></li>
+<li><span class="dia">Día 1</span><h3>Reglas y entorno</h3><p>Una carpeta solo para esto, un agente en la terminal y un archivo con las reglas sobre qué puede hacer, qué tiene prohibido y cómo prefieres trabajar.</p><span class="passo-ref">Paso 1 · <a href="https://inematds.github.io/agente-por-pecas-kit/guia/es/" target="_blank" rel="noopener">Agente por piezas</a></span></li>
+<li><span class="dia">Día 2</span><h3>Conocimiento y skills</h3><p>Guardas lo que sabes en archivos que la IA lee antes de empezar. La tarea que repites se convierte en una skill.</p><span class="passo-ref">Paso 2 · <a href="https://inematds.github.io/fluxo-salvo/guia/es/" target="_blank" rel="noopener">Flujo guardado</a></span></li>
+<li><span class="dia">Día 3</span><h3>Primer proyecto</h3><p>Partes de un ejemplo ya hecho. La IA lo analiza y lo adapta para que tengas tu propio proyecto, ya probado.</p><span class="passo-ref">Paso 3 · <a href="https://inematds.github.io/exb-kit/guia/es/" target="_blank" rel="noopener">Diez soluciones para armar</a></span></li>
+<li><span class="dia">Día 4</span><h3>Comunicación desde el celular</h3><p>Un bot pone las tareas en cola. Puedes enviarle instrucciones desde donde estés y seguir el avance sin abrir la computadora.</p><span class="passo-ref">Paso 4 · <a href="https://inematds.github.io/inemaccbot/guia/es/" target="_blank" rel="noopener">inemaccbot</a></span></li>
+<li><span class="dia">Día 5</span><h3>Delegación y aprobación</h3><p>La IA prepara el trabajo y tú autorizas la ejecución. Las acciones riesgosas quedan bloqueadas y el trabajo lo revisa alguien que no lo hizo.</p><span class="passo-ref">Paso 5 · <a href="https://inematds.github.io/controle-al6/guia/es/" target="_blank" rel="noopener">Control AL6</a> · <a href="https://inematds.github.io/portao-5-perguntas/guia/es/" target="_blank" rel="noopener">Filtro de las 5 preguntas</a></span></li>
+<li><span class="dia">Día 6</span><h3>Ejecución autónoma y recuperación</h3><p>Rutinas programadas, tareas que duran horas y dejan pruebas de que terminaron, y un motor de respaldo para cuando se agota la cuota.</p><span class="passo-ref">Pasos 6 y 8 · <a href="https://inematds.github.io/execucao-longa/guia/es/" target="_blank" rel="noopener">Ejecución prolongada</a> · <a href="https://inematds.github.io/enginebridge/guia/es/" target="_blank" rel="noopener">EngineBridge</a></span></li>
+<li><span class="dia">Día 7</span><h3>Monitoreo y mejora continua</h3><p>Un registro de fallas, una ronda que te avisa por la mañana y una lista semanal de lo que puedes mejorar.</p><span class="passo-ref">Paso 7 · <a href="https://inematds.github.io/zelador/guia/es/" target="_blank" rel="noopener">Zelador</a></span></li>
+<li class="fim"><span class="dia">Después</span><h3>Medir y contar todo</h3><p>Medir el nivel antes del día 1 y después del día 7, y publicar la experiencia completa, incluidas las dificultades del camino.</p><span class="passo-ref">Escala · <a href="https://inematds.github.io/nivel-ia/guia/es/" target="_blank" rel="noopener">Nivel de IA</a></span></li>
 </ol>
-<p class="mut">Esta semana es el guion de la demostración, que aún no se ha grabado. Cuando se publique, el video aparecerá en la sección de videos de esta página.</p>
+<p class="mut">Cuando lo hagas, pasa al siguiente paso solo si el anterior funciona sin que tengas que vigilarlo. Cuando grabemos la demostración, el video aparecerá en la sección de videos de esta página.</p>
 </div></section>
-
-
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Preguntas importantes</p>
 <h2>Tres preguntas antes de armar la tuya</h2>
 <div class="questao">
 <h3 class="q-tit"><span>1</span>¿Necesito un servidor con GPU para empezar?</h3>
-<p class="sub">No. Los pasos 1 a 3 funcionan en la computadora que ya tienes, con la suscripción a Claude Code o Codex. Solo necesitas un servidor si quieres que las tareas sigan funcionando con tu computadora apagada.</p>
+<p class="sub">No. Los pasos 1 a 3 funcionan en la computadora que ya tienes, con tu suscripción a Claude Code o Codex. Solo necesitas un servidor si quieres que todo siga funcionando con tu computadora apagada.</p>
 <div class="duas">
-<figure class="q-img"><img alt="Computadora portátil abierta sobre una mesa, con un pequeño cubo de luz amarilla al lado" height="507" loading="lazy" src="../assets/q-comeco.jpg" width="760"/></figure>
+<figure class="q-img"><img alt="Computadora portátil abierta sobre una mesa, con un cubo pequeño de luz amarilla al lado" height="507" loading="lazy" src="../assets/q-comeco.jpg" width="760"/></figure>
 <div class="bloco">
-<h3>Lo que usa INEMA hoy</h3>
-<p>Un servidor con GPU NVIDIA, VPS (servidores alquilados en internet) y GitHub. La GPU ejecuta los modelos en el mismo servidor. Cada modelo nuevo requiere aprobación porque el servidor puede fallar si se queda sin memoria.</p>
+<h3>Qué usa INEMA hoy</h3>
+<p>Un servidor con GPU NVIDIA, VPS (servidores alquilados por internet) y GitHub. La GPU ejecuta modelos en el propio servidor. Cada modelo nuevo requiere aprobación, por las caídas que hubo por falta de memoria.</p>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> el restaurante empieza en la cocina de casa. La cocina industrial llega cuando ya no puedes atender tantos pedidos.</p>
+<p class="analogia"><b>Como en el día a día:</b> un restaurante empieza en la cocina de casa. La cocina industrial llega cuando ya no da abasto con los pedidos.</p>
 </div>
 <div class="questao">
 <h3 class="q-tit"><span>2</span>¿No se dispara la cuenta si la IA trabaja sola?</h3>
-<p class="sub">No, si el motor funciona con la suscripción. La suscripción tiene un precio fijo al mes. La API cobra por uso y, si una tarea se ejecuta toda la noche, el gasto puede subir sin que nadie se dé cuenta.</p>
+<p class="sub">No, si funciona con la suscripción. La suscripción cuesta lo mismo cada mes. La API cobra según el uso. Una tarea que se ejecuta toda la noche puede generar cargos sin que te des cuenta.</p>
 <div class="duas">
 <div class="bloco">
-<h3>Cómo se controla el gasto</h3>
+<h3>Qué mantiene el gasto bajo control</h3>
 <ul class="lista sim">
-<li><div><strong>Motor con suscripción</strong><span>Claude Code y Codex funcionan con la cuenta que ya pagas.</span></div></li>
-<li><div><strong>API solo con autorización</strong><span>el permiso vale para ese servicio y ese fin. Tener la clave guardada no da permiso para usarla.</span></div></li>
-<li><div><strong>Bloqueo automático</strong><span>impide que se ejecute el comando para descargar un modelo nuevo.</span></div></li>
+<li><div><strong>Uso con la suscripción</strong><span>Claude Code y Codex funcionan con la cuenta que ya pagas.</span></div></li>
+<li><div><strong>API solo con autorización</strong><span>para ese servicio y ese fin. Tener la clave guardada no te da permiso.</span></div></li>
+<li><div><strong>Bloqueo automático</strong><span>el comando que descarga un modelo nuevo se bloquea antes de ejecutarse.</span></div></li>
 </ul>
 </div>
 <figure class="q-img"><img alt="Medidor de consumo con la aguja en la zona verde" height="507" loading="lazy" src="../assets/q-custo.jpg" width="760"/></figure>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> hay planes de internet con tarifa fija y otros que cobran por megabyte. Con tarifa fija, tu hijo puede ver videos toda la noche.</p>
+<p class="analogia"><b>Como en el día a día:</b> hay planes de internet con tarifa fija y otros que cobran por megabyte. Con la tarifa fija, tu hijo puede ver videos toda la noche.</p>
 </div>
 <div class="questao">
-<h3 class="q-tit"><span>3</span>¿Y si la IA se equivoca y publica sola?</h3>
-<p class="sub">Solo publica lo que autorizas en el pedido o después de ver la vista previa, si la pediste. Antes de publicar, el contenido pasa por controles automáticos y lo revisa alguien que no lo escribió. Si el revisor lo rechaza, no se publica.</p>
+<h3 class="q-tit"><span>3</span>¿Y si la IA se equivoca y publica por su cuenta?</h3>
+<p class="sub">Solo publica lo que autorizas en la instrucción o, si pediste ver una vista previa, después de que la apruebes. Antes de publicar, el contenido pasa por controles automáticos y por un revisor independiente. Si el revisor lo rechaza, el proceso se detiene.</p>
 <div class="duas">
-<figure class="q-img"><img alt="Barrera de estacionamiento cerrada, con una luz roja y un auto detenido frente a ella" height="507" loading="lazy" src="../assets/q-portao.jpg" width="760"/></figure>
+<figure class="q-img"><img alt="Barrera de garaje cerrada con una luz roja y un auto detenido frente a ella" height="507" loading="lazy" src="../assets/q-portao.jpg" width="760"/></figure>
 <div class="bloco">
 <h3>Quién decide qué</h3>
 <ul class="lista">
 <li><div><strong>La IA prepara</strong><span>el guion, las imágenes, el video y el texto de la publicación.</span></div></li>
-<li><div><strong>Los controles automáticos verifican</strong><span>que se cumplan las reglas del proceso y que la frase inicial alcance el puntaje mínimo. Si algo falla, el contenido vuelve para que se corrija.</span></div></li>
-<li><div><strong>El revisor evalúa</strong><span>un agente nuevo aprueba o rechaza el contenido y explica por qué.</span></div></li>
-<li><div><strong>Tú autorizas</strong><span>en el pedido o al ver la vista previa si pides que el proceso se detenga.</span></div></li>
-<li><div><strong>El Zelador señala</strong><span>qué mejorar durante la semana. No hace cambios por su cuenta.</span></div></li>
+<li><div><strong>Los controles automáticos verifican</strong><span>que el contenido cumpla las reglas del proceso y que la frase de apertura alcance el puntaje mínimo. Si queda por debajo, el contenido vuelve para corregirse.</span></div></li>
+<li><div><strong>El revisor evalúa</strong><span>un agente nuevo aprueba el contenido o lo detiene y explica por qué.</span></div></li>
+<li><div><strong>Tú autorizas</strong><span>en la instrucción o en la vista previa si pediste que el proceso se detuviera.</span></div></li>
+<li><div><strong>El Zelador hace las correcciones simples</strong><span>corrige hasta tres cosas por día en una copia del proyecto. Los cambios se incorporan solo si los resultados de las pruebas se mantienen o mejoran y un revisor los aprueba. Las decisiones quedan en tus manos. El Zelador no publica.</span></div></li>
 </ul>
 </div>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> la imprenta imprime una prueba y espera tu firma antes de imprimir los mil ejemplares.</p>
+<p class="analogia"><b>Como en el día a día:</b> la imprenta imprime la prueba y espera tu firma antes de imprimir los mil ejemplares.</p>
 </div>
 </div></section>
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de empezar</p>
-<h2>Lo que necesitas y lo que esta página no promete</h2>
+<h2>Qué necesitas y qué no promete esta página</h2>
 <div class="duas">
 <div class="bloco">
-<h3>Necesitas</h3>
+<h3>Qué necesitas</h3>
 <ul class="lista sim">
-<li><div><strong>Claude Code o Codex.</strong><span>Son agentes de IA que leen y escriben archivos y ejecutan programas en tu computadora. Siempre te piden permiso. Están incluidos en la suscripción a Claude o ChatGPT que ya pagas.</span></div></li>
-<li><div><strong>Una computadora y una carpeta solo para esto.</strong><span>La estructura de INEMA funciona en Linux. Los kits de cada paso indican dónde se probaron.</span></div></li>
-<li><div><strong>Una tarea que repitas cada semana.</strong><span>Con esa tarea creas tu primera skill y tu primera línea de producción.</span></div></li>
+<li><div><strong>Claude Code o Codex.</strong><span>Son agentes de IA que leen y escriben archivos y ejecutan programas en tu computadora. Siempre te piden permiso. Están incluidos en la suscripción de Claude o ChatGPT que ya pagas.</span></div></li>
+<li><div><strong>Una computadora y una carpeta dedicada.</strong><span>La estructura de INEMA funciona en Linux. El kit de cada paso indica dónde se probó.</span></div></li>
+<li><div><strong>Una tarea que repites cada semana.</strong><span>Esa tarea se convierte en tu primera skill y tu primer proyecto.</span></div></li>
 </ul>
 <p class="mut">Las guías cuestan R$ 0 (verificado el 20 de diciembre de 2026).</p>
 </div>
 <div class="bloco">
-<h3>Esta página no promete</h3>
+<h3>Qué no promete esta página</h3>
 <ul class="lista">
-<li><div><strong>Instalar toda la estructura de INEMA.</strong><span>Te muestra el mapa y el orden de los pasos. Cada pieza tiene su propio kit y su propia guía.</span></div></li>
+<li><div><strong>Instalar toda la estructura de INEMA.</strong><span>La página te muestra cómo se organiza y en qué orden avanzar. Cada pieza tiene su propio kit y su propia guía.</span></div></li>
 <li><div><strong>Que todo esté listo.</strong><span>El Observador está en desarrollo y EngineBridge todavía se está integrando con los sistemas.</span></div></li>
-<li><div><strong>Que obtengas los mismos resultados.</strong><span>Las cifras de la sección «Medido» corresponden a lo que se registró en la estructura de INEMA durante un día. Tus resultados pueden variar.</span></div></li>
+<li><div><strong>Que obtengas las mismas cifras.</strong><span>Las cifras de la sección «Medido» son de la estructura de INEMA, se contaron en un solo día y no son una garantía.</span></div></li>
 </ul>
 </div>
 </div>
 </div></section>
-
-
 
 <section id="comecar"><div class="wrap"><div class="col">
 <p class="kicker">En la práctica</p>
@@ -701,21 +741,21 @@
 <ol class="tres">
 <li><p>Abre Claude Code o Codex en una carpeta nueva, solo para tu estructura.</p></li>
 <li><p>Pega la instrucción. La IA te hace algunas preguntas sobre cómo usas la IA hoy y te dice en qué nivel estás y por qué paso empezar.</p></li>
-<li><p>Di que sí al paso 1. La IA escribe contigo el archivo de reglas. Ahí queda claro qué puede hacer, qué no puede hacer y cómo prefieres que trabaje.</p></li>
+<li><p>Di que sí al paso 1. La IA escribe contigo el archivo de reglas: qué puede hacer, qué no puede hacer y cómo prefieres que trabaje.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>El texto es para la IA. No hace falta entenderlo, solo copiarlo.</p>
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
 </div>
-<pre id="pedidoTxt">Lee la guía https://inematds.github.io/exb-pub/guia/es/ y el repositorio https://github.com/inematds/exb-pub (README y PLAYBOOK). Ahí se explica cómo se organiza la estructura de IA de INEMA en nueve capas y en qué orden armar una estructura propia en ocho pasos. Hazme hasta cinco preguntas sobre cómo uso la IA hoy. Después, dime con palabras sencillas en qué nivel estoy (AL1 a AL6) y por cuál de los ocho pasos debo empezar. Abre la guía pública de ese paso. No instales ni cambies nada hasta que te diga que sí. Cuando te diga que sí, haz el paso 1 en esta carpeta. Crea un archivo de reglas que diga qué puedes hacer, qué nunca haces sin preguntarme (borrar archivos, usar una API de pago o publicar) y cómo prefiero que quede el trabajo. Al final, muéstrame el archivo y dime cuál es el siguiente paso.</pre>
+<pre id="pedidoTxt">Lee la guía https://inematds.github.io/exb-pub/guia/es/ y el repositorio https://github.com/inematds/exb-pub (README.es.md y PLAYBOOK.es.md). Ahí verás cómo INEMA organiza sus proyectos en nueve capas, con la IA como una pieza que se puede cambiar. También verás en qué orden armar tu propia estructura en ocho pasos. Hazme hasta cinco preguntas sobre cómo uso la IA hoy. Luego dime en palabras sencillas en qué nivel estoy (AL1 a AL6) y por cuál de los ocho pasos debo empezar. Abre la guía de ese paso. Espera a que te diga que sí antes de instalar o cambiar algo. Cuando te diga que sí, haz el paso 1 en esta carpeta. Crea un archivo de reglas que diga qué puedes hacer, qué requiere siempre mi permiso (borrar archivos, usar una API de pago o publicar) y cómo prefiero que quede el trabajo. Al final, muéstrame el archivo y dime cuál es el siguiente paso.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>¿Solo quieres entender cómo funciona, sin instalar nada?</h3><p class="mut">Con esta página basta. Si quieres conocer mejor alguna pieza, abre su guía desde la tabla de piezas.</p></div>
-<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador. La estructura se arma con piezas y cada una tiene su propio repositorio. Este repositorio contiene el mapa y el manual. Lo encuentras en <a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">github.com/inematds/exb-pub</a>.</p></div>
-<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/exb-pub/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar la estructura desde cero, consulta el <a href="https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">manual</a>.</p></div>
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona, sin instalar nada?</h3><p class="mut">Con esta página basta. Para conocer mejor alguna pieza, abre su guía en la tabla de piezas.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador. La estructura tiene varias piezas, cada una en su propio repositorio. Este repositorio contiene el mapa y el playbook. Lo encuentras en <a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">github.com/inematds/exb-pub</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/exb-pub/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar la estructura desde cero, consulta el <a href="https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
@@ -725,7 +765,11 @@
 
 
 
+
+
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
 <!-- VIDEOS:FIM -->
 </div></section>
 
@@ -736,53 +780,51 @@
 <p class="lamina">INEMA · La estructura en cifras · 07 / 07</p>
 <h2>El tamaño de la estructura al 20 de diciembre de 2026</h2>
 <div class="numeros">
-<div class="numero"><b>1.385</b><span>proyectos en el índice diario de proyectos. De ellos, 515 tienen un enlace a una guía pública.</span></div>
-<div class="numero"><b>119</b><span>tareas programadas en el servidor (temporizadores del sistema).</span></div>
-<div class="numero"><b>156</b><span>skills. Hay 73 activas en cada sesión y 83 en reserva.</span></div>
-<div class="numero"><b>11% → 61%</b><span>del trabajo a cargo de la IA en 90 días, según la medición del Nivel de IA (noviembre de 2026).</span></div>
-<div class="numero"><b>208</b><span>videos subidos a YouTube en 30 días. Ya hay 198 públicos y 10 programados.</span></div>
-<div class="numero"><b>16</b><span>canales de YouTube a los que se subió al menos un video en esos 30 días.</span></div>
+<div class="numero"><b>195</b><span>repositorios (carpetas de proyectos en GitHub) creados en 30 días. De ellos, 191 son públicos.</span></div>
+<div class="numero"><b>1.385</b><span>proyectos en el índice diario. De ellos, 515 tienen un enlace a una guía pública.</span></div>
+<div class="numero"><b>5.879</b><span>etapas registradas en 30 días. Se hicieron 3.999 en Codex, 1.225 en Claude y 655 con una API de pago, una excepción autorizada.</span></div>
+<div class="numero"><b>119</b><span>rutinas programadas en el servidor (temporizadores del sistema).</span></div>
+<div class="numero"><b>11% → 61%</b><span>del trabajo de Nei, creador de INEMA, pasó a estar a cargo de la IA en 90 días (medición del Nivel de IA en noviembre de 2026).</span></div>
+<div class="numero"><b>208</b><span>videos subidos a YouTube en 30 días para explicar y difundir el trabajo.</span></div>
 </div>
-<p class="sub fonte">Fuentes: el índice de proyectos, la lista de temporizadores del sistema, las carpetas de skills, el historial de la herramienta de publicación en YouTube (del 20 de noviembre al 20 de diciembre de 2026) y la guía del Nivel de IA. Los comandos para volver a hacer el conteo están en el README.</p>
+<p class="sub fonte">El período de 30 días va del 20 de noviembre al 20 de diciembre de 2026. Solo se cuentan las etapas que pasan por el programa que ejecuta los proyectos. Las conversaciones en la terminal quedan fuera. Los datos vienen de GitHub, del índice de proyectos, del registro de ejecuciones, de las tareas programadas del servidor, del historial de YouTube y de la guía del Nivel de IA.</p>
 </div></section>
-
-
 
 <section id="porque"><div class="wrap">
 <p class="kicker">Por qué vale la pena</p>
-<h2>Las herramientas cambian. Saber montar la estructura sigue siendo útil.</h2>
-<p class="sub">Los modelos cambiarán. Los agentes evolucionarán. Muchas de las herramientas de esta página se sustituirán. Hay cinco capacidades que seguirán siendo útiles, y la estructura te permite practicar cada una.</p>
+<h2>Las herramientas cambian. Saber construir la estructura te sigue sirviendo.</h2>
+<p class="sub">Los modelos van a cambiar. Los agentes van a evolucionar. Muchas de las herramientas de esta página serán reemplazadas. Hay cinco capacidades que siguen siendo útiles. La estructura te ayuda a practicar cada una.</p>
 <ol class="cinco">
-<li><b>Organizar</b><span>reglas, conocimientos y skills en archivos que cualquier motor puede leer.</span></li>
-<li><b>Delegar</b><span>colas, canales y líneas de producción que funcionan sin que tengas que estar pendiente.</span></li>
-<li><b>Medir</b><span>el nivel de autonomía, las puntuaciones del revisor y lo que se ha entregado.</span></li>
-<li><b>Supervisar</b><span>bloqueos, puntos de control y tu aprobación antes de la entrega.</span></li>
-<li><b>Perfeccionar</b><span>fallas registradas, pruebas que permiten dar marcha atrás y una lista semanal de mejoras.</span></li>
+<li><b>Organizar</b><span>reglas, conocimiento y skills en archivos que cualquier motor puede leer.</span></li>
+<li><b>Delegar</b><span>colas de trabajo, canales y etapas que avanzan sin que tengas que vigilarlos.</span></li>
+<li><b>Medir</b><span>el nivel de autonomía, los puntajes del revisor y lo que se entregó.</span></li>
+<li><b>Supervisar</b><span>con bloqueos, puntos de control y tu aprobación antes de entregar.</span></li>
+<li><b>Mejorar</b><span>con un registro de fallas, pruebas que permiten revertir cambios y las prioridades de la semana.</span></li>
 </ol>
-<p class="sub">Por eso la estructura puede convertirse en la columna vertebral de todo lo que hace INEMA: puedes cambiar de motor y de herramienta, y tu forma de trabajar sigue en pie.</p>
-<blockquote class="frase"><p>Aprende a construir tu propia estructura de inteligencia artificial. Ten la libertad de elegir las herramientas, la autonomía para crear y la capacidad de evolucionar con la tecnología.</p><cite>La idea detrás de la Estructura INEMA</cite></blockquote>
+<p class="sub">Por eso la estructura puede ser la base de todo lo que hace INEMA. Puedes cambiar el motor y las herramientas y seguir trabajando de la misma manera.</p>
+<blockquote class="frase"><p>Aprende a construir tu propia estructura de inteligencia artificial. Así tendrás libertad para elegir tus herramientas, autonomía para crear y capacidad para evolucionar con la tecnología.</p><cite>La idea detrás de la Estructura INEMA</cite></blockquote>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
 <h2>Preguntas antes de empezar</h2>
 <div class="faq">
+<details><summary>¿Y si quiero usar una IA distinta de Claude Code y Codex?</summary><p>Las reglas, las recetas y los proyectos son archivos de texto que otro agente también puede leer. INEMA solo evaluó esas dos IA. Si quieres probar una tercera, empieza con una etapa pequeña y compara el resultado.</p></details>
+<details><summary>¿Dónde encuentro ejemplos para darle a mi IA?</summary><p><a href="https://www.inema.pro/explorar" target="_blank" rel="noopener">inema.pro</a> tiene una página pública con proyectos y cursos. Cada uno tiene su enlace. El contenido completo de la colección está disponible para suscriptores.</p></details>
 <details><summary>¿Necesito saber programar?</summary><p>No. Dices qué quieres y das tu aprobación. La IA escribe los archivos y ejecuta los comandos, siempre con tu permiso. Ayuda saber abrir una carpeta y leer lo que aparece.</p></details>
-<details><summary>¿Puedo hacerlo solo con Codex o solo con Claude Code?</summary><p>Sí. INEMA usa los dos, pero cada paso funciona con uno solo. El segundo queda como respaldo a partir del paso 8, por si llegas al límite de uso.</p></details>
-<details><summary>¿Jarvis, Zelador y Vigia son productos que se venden?</summary><p>No. Son los nombres de las piezas de INEMA. En la tabla de piezas encontrarás un kit abierto y una guía gratis para cada una.</p></details>
-<details><summary>¿Cuánto tiempo lleva armarlo?</summary><p>Depende de lo que ya tengas. Puedes hacer el paso 1 en una tarde. Sigue con los demás, uno por uno, cuando el paso anterior ya funcione sin que tengas que vigilarlo.</p></details>
-<details><summary>¿Qué significan los niveles del AL1 al AL6?</summary><p>Son niveles de autonomía. En el AL1, haces todo por tu cuenta. En el AL5, la IA trabaja sola. En el AL6, la IA propone mejoras y tú las apruebas. La escala completa está en la guía de <a href="https://inematds.github.io/nivel-ia/guia/" target="_blank" rel="noopener">Nivel de IA</a>.</p></details>
-<details><summary>¿Sirve para mi negocio si no me dedico a crear contenido?</summary><p>Sí. La guía <a href="https://inematds.github.io/exb-negocios/guia/es/" target="_blank" rel="noopener">Estructura INEMA en los negocios</a> aplica esta misma estructura a siete tipos de negocios (comercio, educación, agricultura, ingeniería, consultoría, bienes raíces y contabilidad). Muestra qué cambia en cada caso, de qué te encargas tú y de qué se encarga el profesional. El caso de comercio se probó de principio a fin con datos ficticios.</p></details>
+<details><summary>¿Puedo hacerlo solo con Codex o solo con Claude Code?</summary><p>Sí, con una diferencia en el paso 5. El bloqueo automático del playbook solo está activo en Claude Code. En Codex, mantén activo el modo que te pide aprobación antes de cada comando. El segundo motor entra en el paso 8. Sirve de respaldo cuando alcanzas el límite de uso de tu suscripción.</p></details>
+<details><summary>¿Jarvis, Zelador y Vigia son productos que se venden?</summary><p>No. Son los nombres de las piezas de INEMA. En la tabla de piezas encuentras un kit abierto y una guía gratis para cada una.</p></details>
+<details><summary>¿Cuánto tiempo lleva armarlo?</summary><p>Depende de lo que ya tengas. El paso 1 se puede hacer en una tarde. Sigue con los demás pasos de uno en uno, cuando el anterior ya funcione sin que tengas que supervisarlo. El plan de siete días de esta página aún está por probarse.</p></details>
+<details><summary>¿Qué significan AL1 a AL6?</summary><p>Son niveles de autonomía. En AL1 haces todo por tu cuenta. En AL5 la IA trabaja sola. En AL6, la IA propone mejoras que tú apruebas. La escala completa está en la guía de <a href="https://inematds.github.io/nivel-ia/guia/es/" target="_blank" rel="noopener">Nivel de IA</a>.</p></details>
+<details><summary>¿Sirve para mi negocio si me dedico a algo distinto de crear contenido?</summary><p>Sí. La guía <a href="https://inematds.github.io/exb-negocios/guia/es/" target="_blank" rel="noopener">Estructura INEMA en los negocios</a> aplica esta misma estructura a siete tipos de negocios (comercio, escuela, agricultura, ingeniería, consultoría, bienes raíces y contabilidad). Explica qué cambia en cada uno, qué tareas te corresponden y cuáles quedan a cargo del profesional. El caso de comercio se probó de principio a fin con datos ficticios.</p></details>
 </div>
 </div></div></section>
 
-
-
 <section class="fecho"><div class="wrap">
-<h2>¿Qué capa le falta hoy a tu estructura?</h2>
+<h2>Si tu IA cambiara mañana, ¿qué seguiría siendo tuyo?</h2>
 <p>La guía de la Estructura INEMA y las guías de cada paso están gratis en inema.club, directamente en internet.</p>
 <div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
-<p class="tresv"><a href="#visao">La visión general</a><a href="https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (manual práctico)</a><a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">El repositorio en GitHub</a></p>
+<p class="tresv"><a href="#visao">La vista general</a><a href="https://github.com/inematds/exb-pub/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (playbook)</a><a href="https://github.com/inematds/exb-pub" target="_blank" rel="noopener">El repositorio en GitHub</a></p>
 </div></section>
 
 </main>
